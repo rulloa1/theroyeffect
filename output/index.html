@@ -1,0 +1,933 @@
+<!--
+Direction: “Nocturne Signal” — a premium motion-lab landing page for a speculative AI platform that feels equal parts cinematic and technical.
+Techniques: layered 3D glass cards, Type-driven composition, sectioned parallax depth, canvas starfield, animated gradients, and radiant data overlays.
+Palette: obsidian black, plum-violet, electric cyan, soft amber, and fog-white.
+Type pairing: Space Grotesk for display headlines + IBM Plex Mono for labels and metrics.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Nocturne Signal — a cinematic UI concept for an AI operating layer." />
+    <title>Nocturne Signal</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+      :root {
+        --bg: #070b17;
+        --bg-2: #110c1d;
+        --panel: rgba(15, 22, 34, 0.72);
+        --panel-strong: rgba(12, 17, 29, 0.9);
+        --line: rgba(167, 191, 255, 0.16);
+        --text: #edf3ff;
+        --muted: #a8b7d9;
+        --cyan: #7df9ff;
+        --teal: #5ee7d5;
+        --violet: #9a7dff;
+        --magenta: #ff6dcf;
+        --amber: #ffc857;
+        --glow: rgba(125, 249, 255, 0.3);
+        --shadow: rgba(2, 6, 15, 0.7);
+      }
+
+      * { box-sizing: border-box; }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'IBM Plex Mono', monospace;
+        background:
+          radial-gradient(circle at 15% 10%, rgba(154, 125, 255, 0.22), transparent 28%),
+          radial-gradient(circle at 88% 12%, rgba(125, 249, 255, 0.17), transparent 22%),
+          linear-gradient(160deg, #040816 0%, var(--bg) 35%, var(--bg-2) 100%);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        content: '';
+        position: fixed;
+        inset: 10% 8% auto auto;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(125, 249, 255, 0.12), transparent 60%);
+        filter: blur(16px);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      canvas#stars {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.75;
+      }
+
+      .shell {
+        position: relative;
+        z-index: 2;
+      }
+
+      .topbar {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 24px 32px 0;
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px 14px 16px;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 999px;
+        background: rgba(10, 13, 22, 0.36);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .brand-mark {
+        position: relative;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--cyan), var(--violet));
+        box-shadow: 0 0 28px rgba(125, 249, 255, 0.6);
+      }
+
+      .brand-mark::before,
+      .brand-mark::after {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border: 1px solid rgba(255,255,255,0.65);
+        border-radius: 50%;
+      }
+
+      .brand-mark::after {
+        inset: 10px;
+        border-color: rgba(7, 11, 23, 0.7);
+      }
+
+      .topbar nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .nav-pill {
+        border: 1px solid rgba(255,255,255,0.07);
+        background: rgba(255,255,255,0.02);
+        border-radius: 999px;
+        padding: 10px 16px;
+      }
+
+      .hero {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 56px 32px 40px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(125, 249, 255, 0.06);
+        border: 1px solid rgba(125, 249, 255, 0.28);
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 10px;
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 18px rgba(125,249,255,0.9);
+      }
+
+      h1 {
+        margin: 24px 0 18px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(4.2rem, 7vw, 8.4rem);
+        line-height: 0.86;
+        letter-spacing: -0.075em;
+        font-weight: 700;
+      }
+
+      .h1-gradient {
+        display: block;
+        background: linear-gradient(135deg, #f6f9ff 0%, #8ee9ff 20%, #9a7dff 54%, #ffc857 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lede {
+        max-width: 580px;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.85;
+        margin: 0 0 28px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 24px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.1);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 11px;
+        text-decoration: none;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, rgba(125,249,255,0.2), rgba(154,125,255,0.2));
+        box-shadow: 0 18px 46px rgba(125, 249, 255, 0.12);
+        color: var(--text);
+      }
+
+      .btn-secondary {
+        background: rgba(255,255,255,0.02);
+        color: var(--muted);
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(110px, 1fr));
+        gap: 18px;
+        max-width: 560px;
+      }
+
+      .metric {
+        padding: 18px 18px 14px;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 18px;
+        background: rgba(9, 13, 21, 0.42);
+      }
+
+      .metric strong {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 1.8rem;
+        font-weight: 600;
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .visual-column {
+        position: relative;
+      }
+
+      .visual-stage {
+        position: relative;
+        height: 640px;
+        perspective: 1500px;
+        transform-style: preserve-3d;
+        filter: drop-shadow(0 32px 80px rgba(8, 10, 18, 0.9));
+      }
+
+      .visual-ring {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        width: 580px;
+        height: 580px;
+        transform: translate(-50%, -50%) rotateX(70deg);
+        border-radius: 50%;
+        border: 1px solid rgba(125,249,255,0.18);
+        background: radial-gradient(circle, rgba(125,249,255,0.15), transparent 62%);
+        box-shadow: inset 0 0 120px rgba(125,249,255,0.1), 0 0 120px rgba(154,125,255,0.10);
+        animation: drift 14s ease-in-out infinite alternate;
+      }
+
+      .visual-ring::before,
+      .visual-ring::after {
+        content: '';
+        position: absolute;
+        inset: 8%;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .visual-ring::after {
+        inset: 20%;
+        border-color: rgba(154,125,255,0.3);
+      }
+
+      .burst {
+        position: absolute;
+        inset: 12% 8% auto auto;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,200,87,0.3), rgba(255,109,207,0.18) 28%, transparent 70%);
+        filter: blur(8px);
+        animation: pulse 8s ease-in-out infinite;
+      }
+
+      .card {
+        position: absolute;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: linear-gradient(180deg, rgba(19,26,40,0.78), rgba(10,14,22,0.8));
+        backdrop-filter: blur(18px);
+        box-shadow: 0 32px 100px rgba(0,0,0,0.45);
+        border-radius: 28px;
+        overflow: hidden;
+      }
+
+      .card-main {
+        right: 48px;
+        top: 88px;
+        width: 470px;
+        min-height: 460px;
+        background: linear-gradient(155deg, rgba(19,26,40,0.88), rgba(11,16,28,0.86));
+        border-color: rgba(125,249,255,0.12);
+        transform: rotateX(12deg) rotateY(-18deg) translateZ(30px);
+        animation: floatCard 12s ease-in-out infinite alternate;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 20px 18px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+
+      .signal-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--teal);
+        box-shadow: 0 0 18px rgba(94,231,213,0.8);
+      }
+
+      .card-top .chip {
+        border-radius: 999px;
+        padding: 8px 10px;
+        border: 1px solid rgba(125,249,255,0.24);
+        color: var(--cyan);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .signal-body {
+        padding: 22px 22px 0;
+      }
+
+      .big-value {
+        font-size: 3.2rem;
+        letter-spacing: -0.06em;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 12px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 10px;
+      }
+
+      .bars {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        align-items: end;
+        gap: 10px;
+        height: 110px;
+      }
+
+      .bars span {
+        display: block;
+        border-radius: 999px 999px 0 0;
+        background: linear-gradient(180deg, var(--cyan) 0%, var(--violet) 100%);
+        box-shadow: 0 0 18px rgba(125, 249, 255, 0.4);
+        animation: barPulse 2.8s ease-in-out infinite alternate;
+      }
+
+      .bars span:nth-child(1) { height: 25%; }
+      .bars span:nth-child(2) { height: 42%; animation-delay: .1s; }
+      .bars span:nth-child(3) { height: 58%; animation-delay: .2s; }
+      .bars span:nth-child(4) { height: 86%; animation-delay: .3s; }
+      .bars span:nth-child(5) { height: 62%; animation-delay: .4s; }
+      .bars span:nth-child(6) { height: 78%; animation-delay: .5s; }
+      .bars span:nth-child(7) { height: 100%; animation-delay: .6s; }
+
+      .path-grid {
+        position: relative;
+        height: 116px;
+        margin-top: 18px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(125,249,255,0.06), rgba(154,125,255,0.02));
+        border: 1px solid rgba(255,255,255,0.05);
+        overflow: hidden;
+      }
+
+      .path-grid::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 18px 18px;
+      }
+
+      .path-grid::after {
+        content: '';
+        position: absolute;
+        left: 10%;
+        top: 48%;
+        width: 72%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(125,249,255,0.9), rgba(255,200,87,0.9), transparent);
+        box-shadow: 0 0 18px rgba(125,249,255,0.7);
+        transform: rotate(-10deg);
+      }
+
+      .card-mini {
+        left: 28px;
+        bottom: 48px;
+        width: 240px;
+        min-height: 180px;
+        background: linear-gradient(145deg, rgba(13,19,30,0.82), rgba(10,14,22,0.9));
+        transform: rotateX(12deg) rotateY(18deg) translateZ(50px);
+        animation: floatCardAlt 11s ease-in-out infinite alternate;
+      }
+
+      .card-mini .signal-body {
+        padding: 16px 16px 0;
+      }
+
+      .mini-rows {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .mini-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .mini-line {
+        height: 10px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(125,249,255,0.9), rgba(154,125,255,0.7));
+        box-shadow: 0 0 16px rgba(125,249,255,0.4);
+      }
+
+      .mini-row:nth-child(2) .mini-line { width: 78%; }
+      .mini-row:nth-child(3) .mini-line { width: 62%; }
+
+      .section {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 24px 32px 80px;
+      }
+
+      .section-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 18px;
+      }
+
+      .info-panel,
+      .feature-grid,
+      .story-card {
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 26px;
+        background: rgba(7, 11, 20, 0.48);
+        box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+      }
+
+      .info-panel {
+        padding: 26px 22px;
+        background: linear-gradient(180deg, rgba(13,19,30,0.8), rgba(9,14,23,0.9));
+      }
+
+      .info-panel .kicker {
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 10px;
+      }
+
+      .info-panel h2 {
+        margin: 18px 0 14px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.1rem, 4vw, 3.2rem);
+        line-height: 1;
+        letter-spacing: -0.06em;
+      }
+
+      .info-panel p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding: 16px;
+        background: linear-gradient(180deg, rgba(11,15,23,0.9), rgba(10,15,23,0.7));
+      }
+
+      .story-card {
+        position: relative;
+        padding: 22px 18px 20px;
+        min-height: 220px;
+        background: linear-gradient(180deg, rgba(15, 20, 31, 0.88), rgba(10, 13, 22, 0.7));
+        transition: transform .25s ease, border-color .25s ease;
+      }
+
+      .story-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(125,249,255,0.06), transparent 32%, rgba(154,125,255,0.05));
+        pointer-events: none;
+      }
+
+      .story-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(125,249,255,0.15);
+      }
+
+      .story-card .label {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 6px 8px;
+        border-radius: 999px;
+        background: rgba(125,249,255,0.06);
+        border: 1px solid rgba(125,249,255,0.18);
+        color: var(--cyan);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .story-card h3 {
+        margin: 0 0 14px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.9rem;
+        letter-spacing: -0.05em;
+      }
+
+      .story-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .story-card .swatch {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .swatch span {
+        display: block;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.16);
+      }
+
+      footer {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 10px 32px 56px;
+        color: rgba(237,243,255,0.7);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      @keyframes drift {
+        0% { transform: translate(-50%, -48%) rotateX(70deg) scale(0.96); }
+        100% { transform: translate(-50%, -52%) rotateX(72deg) scale(1.06); }
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(0.9); opacity: 0.7; }
+        50% { transform: scale(1.1); opacity: 1; }
+      }
+
+      @keyframes floatCard {
+        0% { transform: rotateX(12deg) rotateY(-18deg) translateZ(30px) translateY(0px); }
+        100% { transform: rotateX(10deg) rotateY(-12deg) translateZ(60px) translateY(-18px); }
+      }
+
+      @keyframes floatCardAlt {
+        0% { transform: rotateX(12deg) rotateY(18deg) translateZ(50px) translateY(0px); }
+        100% { transform: rotateX(8deg) rotateY(12deg) translateZ(80px) translateY(-12px); }
+      }
+
+      @keyframes barPulse {
+        0% { filter: saturate(0.9) brightness(0.9); }
+        100% { filter: saturate(1.15) brightness(1.15); }
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .section-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .visual-stage {
+          height: 540px;
+        }
+
+        .card-main {
+          right: 20px;
+          width: min(86vw, 380px);
+        }
+      }
+
+      @media (max-width: 620px) {
+        .topbar nav {
+          display: none;
+        }
+
+        .hero,
+        .section {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .visual-stage {
+          height: 480px;
+        }
+
+        .card-mini {
+          left: 8px;
+          bottom: 32px;
+          width: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stars"></canvas>
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <span class="brand-mark"></span>
+            <span>NOCTURNE</span>
+          </div>
+          <nav aria-label="Main navigation">
+            <span>Signal</span>
+            <span>Stack</span>
+            <span class="nav-pill">Launch</span>
+          </nav>
+        </div>
+      </header>
+
+      <main class="hero">
+        <div class="hero-grid">
+          <section>
+            <div class="eyebrow">Live Intelligence</div>
+            <h1>
+              <span>Signal</span>
+              <span class="h1-gradient">afterglow</span>
+            </h1>
+            <p class="lede">
+              The AI command layer for teams operating at the edge of strategy. We turn fragmented signal into a single luminous system that moves faster than the market.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#launch">Deploy the signal</a>
+              <a class="btn btn-secondary" href="#system">See the frame</a>
+            </div>
+            <div class="metrics" aria-label="Performance metrics">
+              <div class="metric">
+                <strong>3.2x</strong>
+                <span>Signal lift</span>
+              </div>
+              <div class="metric">
+                <strong>18m</strong>
+                <span>Decision cycle</span>
+              </div>
+              <div class="metric">
+                <strong>99.2%</strong>
+                <span>Forecast clarity</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="visual-column" aria-label="Signal graph visualization">
+            <div class="visual-stage">
+              <div class="visual-ring"></div>
+              <div class="burst"></div>
+
+              <article class="card card-main" aria-label="AI signal dashboard">
+                <div class="card-top">
+                  <div class="signal-group">
+                    <span class="dot"></span>
+                    <span>Signal stream</span>
+                  </div>
+                  <div class="chip">Live</div>
+                </div>
+                <div class="signal-body">
+                  <div class="big-value">62.4K</div>
+                  <div class="meta-row">
+                    <span>Decision spread</span>
+                    <span>+18.4%</span>
+                  </div>
+                  <div class="bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="path-grid" aria-hidden="true"></div>
+                </div>
+              </article>
+
+              <article class="card card-mini" aria-label="Operator insights">
+                <div class="card-top">
+                  <div class="signal-group">
+                    <span class="dot"></span>
+                    <span>Focus</span>
+                  </div>
+                  <div class="chip">Value</div>
+                </div>
+                <div class="signal-body">
+                  <div class="big-value" style="font-size:2rem;">87.9</div>
+                  <div class="meta-row">
+                    <span>Precision</span>
+                    <span>High</span>
+                  </div>
+                  <div class="mini-rows" aria-hidden="true">
+                    <div class="mini-row"><div class="mini-line" style="width:100%;"></div><span>94%</span></div>
+                    <div class="mini-row"><div class="mini-line" style="width:72%;"></div><span>78%</span></div>
+                    <div class="mini-row"><div class="mini-line" style="width:60%;"></div><span>64%</span></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <section class="section" id="system">
+        <div class="section-grid">
+          <aside class="info-panel">
+            <div class="kicker">System</div>
+            <h2>Designed to feel inevitable.</h2>
+            <p>
+              We synthesize intelligence, motion, and trust into a single operating layer—so the human team can make sharper calls without getting buried in noise.
+            </p>
+          </aside>
+
+          <div class="feature-grid" id="launch">
+            <article class="story-card">
+              <span class="label">Sense</span>
+              <h3>Signal stack</h3>
+              <p>Collect every critical stream, triage the noise, and surface only what deserves a decision.</p>
+              <div class="swatch" aria-hidden="true">
+                <span style="background:#7df9ff"></span>
+                <span style="background:#9a7dff"></span>
+                <span style="background:#ffc857"></span>
+              </div>
+            </article>
+
+            <article class="story-card">
+              <span class="label">Model</span>
+              <h3>Adaptive flow</h3>
+              <p>Pair strategy with live simulations, so every move is weighted against momentum and risk.</p>
+              <div class="swatch" aria-hidden="true">
+                <span style="background:#5ee7d5"></span>
+                <span style="background:#ff6dcf"></span>
+                <span style="background:#edf3ff"></span>
+              </div>
+            </article>
+
+            <article class="story-card">
+              <span class="label">Launch</span>
+              <h3>Decision engine</h3>
+              <p>Turn the system into action: precise, explainable moves that stay aligned with the mission.</p>
+              <div class="swatch" aria-hidden="true">
+                <span style="background:#9a7dff"></span>
+                <span style="background:#7df9ff"></span>
+                <span style="background:#f6f9ff"></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        NOCTURNE // Operating Layer // Synthetic clarity
+      </footer>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('stars');
+      const ctx = canvas.getContext('2d');
+      const stars = [];
+      const starCount = 150;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth * window.devicePixelRatio;
+        canvas.height = window.innerHeight * window.devicePixelRatio;
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      }
+
+      function createStars() {
+        stars.length = 0;
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 2.2 + 0.6,
+            a: Math.random() * 0.8 + 0.2,
+            drift: Math.random() * 0.4 + 0.1,
+          });
+        }
+      }
+
+      function drawStars() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const star of stars) {
+          star.y += star.drift;
+          if (star.y > window.innerHeight) {
+            star.y = -10;
+            star.x = Math.random() * window.innerWidth;
+          }
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255,255,255,${star.a})`;
+          ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function animate() {
+        drawStars();
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        createStars();
+      });
+
+      resizeCanvas();
+      createStars();
+      animate();
+
+      document.addEventListener('pointermove', (event) => {
+        const x = (event.clientX / window.innerWidth - 0.5) * 18;
+        const y = (event.clientY / window.innerHeight - 0.5) * 18;
+        document.documentElement.style.setProperty('--tilt-x', `${-y}deg`);
+        document.documentElement.style.setProperty('--tilt-y', `${x}deg`);
+
+        const stage = document.querySelector('.visual-stage');
+        if (stage) {
+          stage.style.transform = `rotateX(${y * 0.7}deg) rotateY(${x * 0.9}deg)`;
+        }
+      });
+    </script>
+  </body>
+</html>
