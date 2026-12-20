@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import { KineticHeading } from "@/components/cinematic/KineticHeading";
 import { SERVICES, PROCESS_STEPS, type ServiceEntry } from "@/lib/site-content";
+
+const Ecosystem3DScene = lazy(() => import("@/components/three/Ecosystem3DScene"));
 
 const TITLE = "Services — Websites, AI Agents & Business Automation | The Roy Effect";
 const DESCRIPTION =
@@ -54,6 +56,11 @@ export const Route = createFileRoute("/services")({
 
 function ServicesPage() {
   const [category, setCategory] = useState<CategoryFilter>("ALL");
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const visibleServices: ServiceEntry[] =
     category === "ALL" ? SERVICES : SERVICES.filter((s) => s.category === category);
@@ -166,6 +173,32 @@ function ServicesPage() {
             </article>
           ))}
         </div>
+
+        <section className="mt-20 border-t border-[var(--line)] pt-14">
+          <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
+            INTERACTIVE 3D ARCHITECTURE
+          </span>
+          <h2 className="mt-3 font-display text-3xl uppercase leading-none text-[var(--ink)] md:text-4xl">
+            How every piece connects
+          </h2>
+          <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-[var(--ink-muted)]">
+            Toggle between disconnected tools and one connected system, or select any stage below to
+            see how leads move automatically.
+          </p>
+          <div className="mt-8">
+            {mounted ? (
+              <Suspense
+                fallback={
+                  <div className="flex h-[420px] items-center justify-center border border-[var(--line)] bg-[var(--ground-raised)] font-mono text-xs text-[var(--ink-muted)]">
+                    Loading 3D ecosystem…
+                  </div>
+                }
+              >
+                <Ecosystem3DScene />
+              </Suspense>
+            ) : null}
+          </div>
+        </section>
 
         <section className="mt-20 border-t border-[var(--line)] pt-14">
           <span className="font-mono text-xs font-bold tracking-widest text-[var(--gold)]">
