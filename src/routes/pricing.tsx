@@ -49,7 +49,9 @@ function PricingPage() {
     <main id="main" tabIndex={-1} className="min-h-screen bg-[var(--ground)]">
       <Toaster />
       <div className="mx-auto max-w-7xl px-5 pt-28 md:px-10 md:pt-36">
-        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">PRICING</span>
+        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
+          PRICING
+        </span>
         <KineticHeading
           text="What it costs to work together"
           triggerOnMount

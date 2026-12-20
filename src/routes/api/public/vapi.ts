@@ -1,5 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { json, timingSafeEqual } from "@/lib/http/public-endpoint";
+import type { VapiCallMessage } from "@/lib/vapi/handlers.server";
+
+interface VapiWebhookPayload {
+  message?: VapiCallMessage;
+  call?: { id?: string };
+}
 
 interface VapiToolCall {
   id?: string;
@@ -38,21 +44,22 @@ export const Route = createFileRoute("/api/public/vapi")({
           return json({ error: "Unauthorized" }, 401);
         }
 
-        let payload: any;
+        let payload: VapiWebhookPayload & Partial<VapiCallMessage>;
         try {
-          payload = await request.json();
+          payload = (await request.json()) as VapiWebhookPayload & Partial<VapiCallMessage>;
         } catch {
           return json({ error: "Invalid request body" }, 400);
         }
 
-        const message = payload?.message ?? payload;
+        const message: VapiCallMessage = payload?.message ?? payload;
         const callId: string | null = message?.call?.id ?? payload?.call?.id ?? null;
 
-        const toolCalls: VapiToolCall[] =
-          message?.toolCallList ??
+        const toolCalls = (message?.toolCallList ??
           message?.toolCalls ??
           message?.tool_calls ??
-          (message?.functionCall ? [{ id: message?.id, function: message.functionCall }] : []);
+          (message?.functionCall
+            ? [{ id: message?.id, function: message.functionCall }]
+            : [])) as VapiToolCall[];
 
         if (!Array.isArray(toolCalls) || toolCalls.length === 0) {
           // Non-tool server events (status updates, end-of-call reports) are stored, not executed.
@@ -60,7 +67,6 @@ export const Route = createFileRoute("/api/public/vapi")({
           await recordCallEvent(message, callId);
           return json({ ok: true });
         }
-
 
         const { runTool, logToolCall } = await import("@/lib/vapi/handlers.server");
 

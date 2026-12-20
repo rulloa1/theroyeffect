@@ -133,7 +133,7 @@ export const adminGetLeadDetail = createServerFn({ method: "GET" })
       db.from("voice_followups").select("*").eq("lead_id", lead.id),
     ]);
 
-    const bookingMap = new Map<string, any>();
+    const bookingMap = new Map<string, CrmBooking & { vapi_call_id?: string | null }>();
     for (const row of [...(bookingsByLead.data ?? []), ...(bookingsByEmail.data ?? [])]) {
       bookingMap.set(row.id, row);
     }
@@ -146,8 +146,8 @@ export const adminGetLeadDetail = createServerFn({ method: "GET" })
         [
           lead.vapi_call_id,
           ...bookings.map((b) => b.vapi_call_id),
-          ...(auditsRes.data ?? []).map((a: any) => a.vapi_call_id),
-          ...(followupsRes.data ?? []).map((f: any) => f.vapi_call_id),
+          ...(auditsRes.data ?? []).map((a: { vapi_call_id?: string | null }) => a.vapi_call_id),
+          ...(followupsRes.data ?? []).map((f: { vapi_call_id?: string | null }) => f.vapi_call_id),
         ].filter(Boolean) as string[],
       ),
     ];

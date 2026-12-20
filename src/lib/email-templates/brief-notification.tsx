@@ -160,9 +160,11 @@ const Email = ({
 
 export const template = {
   component: Email,
-  subject: (data: Record<string, any>) => {
+  subject: (data: Record<string, unknown>) => {
     const name = data["name"] || "website form";
-    const host = hostFromUrl(data["websiteUrl"]);
+    const host = hostFromUrl(
+      typeof data["websiteUrl"] === "string" ? data["websiteUrl"] : undefined,
+    );
     return host
       ? `Audit request — ${name} · ${host}`
       : `New brief — ${name} · ${data["projectType"] || "website form"}`;
@@ -243,7 +245,12 @@ const notesText = {
   whiteSpace: "pre-wrap" as const,
   margin: "0",
 };
-const notesEmpty = { fontSize: "14px", color: "#9ca3af", margin: "0", fontStyle: "italic" as const };
+const notesEmpty = {
+  fontSize: "14px",
+  color: "#9ca3af",
+  margin: "0",
+  fontStyle: "italic" as const,
+};
 const primaryButton = {
   display: "block",
   width: "100%",

@@ -89,7 +89,9 @@ export const runPublicRedesign = createServerFn({ method: "POST" })
     } catch (err) {
       const message = err instanceof Error ? err.message : "";
       if (/could not be resolved|not a valid URL/i.test(message)) {
-        return { error: "We couldn't find that website. Check the spelling of the address and try again." };
+        return {
+          error: "We couldn't find that website. Check the spelling of the address and try again.",
+        };
       }
       if (/not allowed|http and https|credentials/i.test(message)) {
         return { error: "That address can't be scanned. Try your business's public website." };

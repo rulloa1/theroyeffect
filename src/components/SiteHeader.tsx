@@ -6,13 +6,7 @@ import { MotionToggle } from "@/components/MotionToggle";
 import { trackAnalyticsEvent } from "@/integrations/firebase/analytics";
 
 export type NavTarget =
-  | "PROJECTS"
-  | "PROCESS"
-  | "ABOUT"
-  | "RESUME"
-  | "PRICING"
-  | "LET'S WORK"
-  | "MENU";
+  "PROJECTS" | "PROCESS" | "ABOUT" | "RESUME" | "PRICING" | "LET'S WORK" | "MENU";
 
 const NAV_LINKS = [
   { label: "WORK", to: "/work" },
@@ -62,9 +56,7 @@ export function SiteHeader({ onNavigate }: { onNavigate?: (target: NavTarget) =>
                 to={link.to}
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex min-h-11 items-center font-mono text-[11px] font-bold tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] ${
-                  active
-                    ? "text-[var(--gold)]"
-                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  active ? "text-[var(--gold)]" : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
                 {link.label}

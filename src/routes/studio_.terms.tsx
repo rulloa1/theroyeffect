@@ -30,7 +30,9 @@ function H2({ children }: { children: React.ReactNode }) {
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 font-sans text-base leading-relaxed text-[var(--ink-muted)]">{children}</p>;
+  return (
+    <p className="mt-4 font-sans text-base leading-relaxed text-[var(--ink-muted)]">{children}</p>
+  );
 }
 
 const GOLD_LINK =

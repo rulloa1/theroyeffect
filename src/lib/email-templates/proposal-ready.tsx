@@ -76,7 +76,7 @@ const footer = { color: "#737373", fontSize: "12px" };
 
 export const template: TemplateEntry = {
   component: Email,
-  subject: (data: Record<string, any>) =>
+  subject: (data: Record<string, unknown>) =>
     `Your proposal: ${data?.["project_title"] ?? "Project scope agreement"}`,
   displayName: "Proposal ready",
   previewData: {

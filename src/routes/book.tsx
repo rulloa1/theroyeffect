@@ -31,7 +31,11 @@ export const Route = createFileRoute("/book")({
 
 function BookPage() {
   return (
-    <main id="main" tabIndex={-1} className="relative flex min-h-screen flex-col overflow-x-hidden bg-[var(--ground)]">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="relative flex min-h-screen flex-col overflow-x-hidden bg-[var(--ground)]"
+    >
       <ParticleBackground />
 
       <section className="relative z-10 flex-1 px-5 pt-28 pb-20 md:px-10 md:pt-36">

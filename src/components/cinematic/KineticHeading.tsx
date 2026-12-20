@@ -79,10 +79,18 @@ export function KineticHeading({
     <Tag ref={rootRef} aria-label={text} className={className}>
       {segments.map((segment, index) => {
         if (/^\s+$/.test(segment)) {
-          return <span key={index} aria-hidden="true">{segment}</span>;
+          return (
+            <span key={index} aria-hidden="true">
+              {segment}
+            </span>
+          );
         }
         return (
-          <span key={index} aria-hidden="true" className="inline-block overflow-hidden align-bottom">
+          <span
+            key={index}
+            aria-hidden="true"
+            className="inline-block overflow-hidden align-bottom"
+          >
             <span data-kinetic-word className="inline-block will-change-transform">
               {segment}
             </span>

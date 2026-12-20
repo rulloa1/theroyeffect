@@ -70,7 +70,7 @@ const Email = ({ businessName, body, redesignUrl }: Props) => (
 
 export const template = {
   component: Email,
-  subject: (data: Record<string, any>) =>
+  subject: (data: Record<string, unknown>) =>
     (data["subject"] as string) ?? "A redesign concept for your website",
   displayName: "Redesign pitch",
   previewData: {

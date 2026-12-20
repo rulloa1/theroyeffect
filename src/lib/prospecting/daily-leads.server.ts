@@ -10,7 +10,10 @@ const MAX_LEADS_IN_EMAIL = 25;
 export function nichesForDay(date: Date): string[] {
   const day = Math.floor(date.getTime() / 86_400_000);
   const start = (day * NICHES_PER_DAY) % INDUSTRIES.length;
-  return Array.from({ length: NICHES_PER_DAY }, (_, i) => INDUSTRIES[(start + i) % INDUSTRIES.length]!.key);
+  return Array.from(
+    { length: NICHES_PER_DAY },
+    (_, i) => INDUSTRIES[(start + i) % INDUSTRIES.length]!.key,
+  );
 }
 
 export async function runDailyLeads(now = new Date()) {
@@ -30,7 +33,9 @@ export async function runDailyLeads(now = new Date()) {
   const db = supabaseAdmin as any;
   const { data } = await db
     .from("prospects")
-    .select("business_name, industry, website, phone, contact_email, has_website, signals, pain_score")
+    .select(
+      "business_name, industry, website, phone, contact_email, has_website, signals, pain_score",
+    )
     .gte("created_at", startedAt)
     .gte("pain_score", MIN_SCORE)
     .order("pain_score", { ascending: false })

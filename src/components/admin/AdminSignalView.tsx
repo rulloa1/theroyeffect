@@ -239,7 +239,11 @@ export function AdminSignalView({
   const newLeads7d = leads.filter((l) => daysSince(l.created_at) <= 7).length;
 
   const kpis = [
-    { label: "Collected this month", value: money(collectedThisMonth), sub: "Paid orders, net of refunds" },
+    {
+      label: "Collected this month",
+      value: money(collectedThisMonth),
+      sub: "Paid orders, net of refunds",
+    },
     { label: "Open balances", value: money(pendingBalance), sub: "Invoice when work is approved" },
     { label: "New leads · 7 days", value: String(newLeads7d), sub: "Across all sources" },
     { label: "Needs you now", value: String(visible.length), sub: "Items in this queue" },
@@ -266,7 +270,13 @@ export function AdminSignalView({
                     : "border-transparent text-foreground/65 hover:border-border hover:bg-card hover:text-foreground"
                 }`}
               >
-                {chip === "ALL" ? "All" : chip === "MONEY" ? "Money" : chip === "LEADS" ? "Leads" : "Delivery"}
+                {chip === "ALL"
+                  ? "All"
+                  : chip === "MONEY"
+                    ? "Money"
+                    : chip === "LEADS"
+                      ? "Leads"
+                      : "Delivery"}
               </Button>
             ))}
           </div>
@@ -278,14 +288,10 @@ export function AdminSignalView({
             className={`mb-3 rounded-sm border bg-card p-5 md:p-6 ${accentBorder[signal.accent]}`}
           >
             <div className="flex flex-wrap items-center gap-3">
-              <span
-                className={`font-mono text-[11px] font-semibold ${accentText[signal.accent]}`}
-              >
+              <span className={`font-mono text-[11px] font-semibold ${accentText[signal.accent]}`}>
                 {signal.tag}
               </span>
-              <span className="font-mono text-[11px] text-foreground/60">
-                {signal.age}
-              </span>
+              <span className="font-mono text-[11px] text-foreground/60">{signal.age}</span>
               {signal.amount && (
                 <span className={`ml-auto font-display text-2xl ${accentText[signal.accent]}`}>
                   {signal.amount}
@@ -321,9 +327,7 @@ export function AdminSignalView({
         {visible.length === 0 && (
           <div className="rounded-sm border border-dashed border-border bg-card/40 px-6 py-14 text-center">
             <p className="font-display text-2xl text-foreground">Queue clear</p>
-            <p className="mt-2 text-sm text-foreground/70">
-              Nothing needs you in this filter.
-            </p>
+            <p className="mt-2 text-sm text-foreground/70">Nothing needs you in this filter.</p>
           </div>
         )}
       </div>
@@ -333,10 +337,10 @@ export function AdminSignalView({
         {kpis.map((kpi) => (
           <div key={kpi.label} className="border-t border-border py-4">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="text-xs text-foreground/70">
-                {kpi.label}
+              <span className="text-xs text-foreground/70">{kpi.label}</span>
+              <span className="font-display text-2xl font-semibold text-foreground">
+                {kpi.value}
               </span>
-              <span className="font-display text-2xl font-semibold text-foreground">{kpi.value}</span>
             </div>
             <span className="mt-1 block text-xs text-foreground/60">{kpi.sub}</span>
           </div>
@@ -355,7 +359,9 @@ export function AdminSignalView({
               onClick={() => onNavigate("AUTOPILOT")}
               className="min-h-10 w-full rounded-sm bg-[var(--gold)] px-4 text-xs font-semibold text-background hover:bg-[var(--gold)]/90"
             >
-              {pendingDrafts.length > 0 ? `REVIEW ${pendingDrafts.length} DRAFTS` : "OPEN AUTOPILOT"}
+              {pendingDrafts.length > 0
+                ? `REVIEW ${pendingDrafts.length} DRAFTS`
+                : "OPEN AUTOPILOT"}
             </Button>
             <Button
               type="button"

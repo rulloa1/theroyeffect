@@ -95,9 +95,8 @@ function RedesignGeneratorPage() {
             See your website redesigned
           </h1>
           <p className="mt-5 max-w-[52ch] text-[var(--type-lead)] leading-relaxed text-[var(--ink-muted)]">
-            Drop in your current site. I scan it, write the redesign pitch in my cinematic
-            system, and hand you a concept page you can keep. About a minute, free, no email
-            required.
+            Drop in your current site. I scan it, write the redesign pitch in my cinematic system,
+            and hand you a concept page you can keep. About a minute, free, no email required.
           </p>
 
           <form onSubmit={submit} className="mt-10">
@@ -142,7 +141,6 @@ function RedesignGeneratorPage() {
               autoComplete="email"
               className="mt-2 w-full border border-[var(--line)] bg-transparent px-5 py-4 font-mono text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--furnace)] focus:outline-none"
             />
-
 
             <fieldset className="mt-8">
               <legend className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-faint)]">

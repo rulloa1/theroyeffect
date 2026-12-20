@@ -1028,27 +1028,22 @@ function AdminPage() {
           <div className="admin-brand flex items-center gap-4">
             <Logo variant="compact" size="md" href="/" />
             <div>
-              <span className="font-mono text-[10px] font-semibold text-primary">STUDIO COMMAND HUB</span>
-              <h1 className="font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">Dashboard</h1>
+              <span className="font-mono text-[10px] font-semibold text-primary">
+                STUDIO COMMAND HUB
+              </span>
+              <h1 className="font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+                Dashboard
+              </h1>
             </div>
           </div>
           <div className="admin-header-actions flex flex-wrap gap-2">
-            <Link
-              to="/briefs"
-              className="admin-utility-link"
-            >
+            <Link to="/briefs" className="admin-utility-link">
               Project briefs
             </Link>
-            <Link
-              to="/account"
-              className="admin-utility-link"
-            >
+            <Link to="/account" className="admin-utility-link">
               Client account
             </Link>
-            <Link
-              to="/"
-              className="admin-utility-link"
-            >
+            <Link to="/" className="admin-utility-link">
               Live site ↗
             </Link>
           </div>
@@ -1057,29 +1052,25 @@ function AdminPage() {
         {/* Quick KPI Stat Cards */}
         <div className="admin-overview mt-6 grid grid-cols-2 border-y border-border lg:grid-cols-4">
           <div className="admin-overview-item py-5 pr-4">
-            <span className="font-mono text-[11px] text-foreground/70">
-              Active Projects
-            </span>
-            <p className="mt-1 font-display text-4xl font-semibold leading-none text-foreground">{activeProjectsCount}</p>
-            <span className="mt-2 block text-xs text-foreground/60">
-              Commissions & Retainers
-            </span>
+            <span className="font-mono text-[11px] text-foreground/70">Active Projects</span>
+            <p className="mt-1 font-display text-4xl font-semibold leading-none text-foreground">
+              {activeProjectsCount}
+            </p>
+            <span className="mt-2 block text-xs text-foreground/60">Commissions & Retainers</span>
           </div>
 
           <div className="admin-overview-item py-5 pr-4">
-            <span className="font-mono text-[11px] text-foreground/70">
-              New Inquiries
-            </span>
-            <p className="mt-1 font-display text-4xl font-semibold leading-none text-primary">{unreadInquiriesCount}</p>
+            <span className="font-mono text-[11px] text-foreground/70">New Inquiries</span>
+            <p className="mt-1 font-display text-4xl font-semibold leading-none text-primary">
+              {unreadInquiriesCount}
+            </p>
             <span className="mt-2 block text-xs text-foreground/60">
               {unreadInquiriesCount === 0 ? "Inbox up to date" : "Unread client messages"}
             </span>
           </div>
 
           <div className="admin-overview-item py-5 pr-4">
-            <span className="font-mono text-[11px] text-foreground/70">
-              Pending Balances
-            </span>
+            <span className="font-mono text-[11px] text-foreground/70">Pending Balances</span>
             <p className="mt-1 font-display text-4xl font-semibold leading-none text-foreground">
               {money(pendingBalanceTotal, "USD")}
             </p>
@@ -1089,20 +1080,19 @@ function AdminPage() {
           </div>
 
           <div className="admin-overview-item py-5 pr-4">
-            <span className="font-mono text-[11px] text-foreground/70">
-              Showcase Work
-            </span>
+            <span className="font-mono text-[11px] text-foreground/70">Showcase Work</span>
             <p className="mt-1 font-display text-4xl font-semibold leading-none text-foreground">
               {(portfolioData?.projects ?? []).length}
             </p>
-            <span className="mt-2 block text-xs text-foreground/60">
-              Live portfolio items
-            </span>
+            <span className="mt-2 block text-xs text-foreground/60">Live portfolio items</span>
           </div>
         </div>
 
         {/* View Switcher Tabs */}
-        <nav aria-label="Dashboard views" className="admin-tabs mt-8 flex gap-1 overflow-x-auto border-b border-border pb-0">
+        <nav
+          aria-label="Dashboard views"
+          className="admin-tabs mt-8 flex gap-1 overflow-x-auto border-b border-border pb-0"
+        >
           {[
             { id: "SIGNAL", label: "SIGNAL HUB", icon: Radar },
             { id: "PROJECTS", label: "CURRENT PROJECTS", icon: Briefcase },

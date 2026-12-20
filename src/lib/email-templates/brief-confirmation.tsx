@@ -85,7 +85,7 @@ const Email = ({ name, projectType, message, pdfUrl, websiteUrl, notes }: Props)
 
 export const template = {
   component: Email,
-  subject: (data: Record<string, any>) =>
+  subject: (data: Record<string, unknown>) =>
     data["websiteUrl"]
       ? "Got your audit request — The Roy Effect"
       : "Got your brief — The Roy Effect",

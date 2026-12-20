@@ -13,11 +13,14 @@ const PROJECTS = [
     index: "01",
     name: "THE POWER GENIE",
     label: "Solar sales site · Live",
-    story: "A cinematic scroll-through of solar energy, from the sun to the roof, Powerwall, home and community, built to book consultations for a Sunrun solar advisor.",
+    story:
+      "A cinematic scroll-through of solar energy, from the sun to the roof, Powerwall, home and community, built to book consultations for a Sunrun solar advisor.",
     problem: "Book consultations for a Sunrun solar advisor.",
-    built: "Scroll-driven storytelling site, consultation booking flow, referral links from a back office so every referrer is tagged for payout, lead automations in n8n.",
+    built:
+      "Scroll-driven storytelling site, consultation booking flow, referral links from a back office so every referrer is tagged for payout, lead automations in n8n.",
     stack: "React, TypeScript, GSAP, Supabase, n8n, ElevenLabs.",
-    status: "Live. In progress: Smart Meter Texas usage lookup (homeowner approves sharing, usage saved to Supabase) and an AI voice agent that calls new leads.",
+    status:
+      "Live. In progress: Smart Meter Texas usage lookup (homeowner approves sharing, usage saved to Supabase) and an AI voice agent that calls new leads.",
     link: "https://thepowergenie.theroyeffect.com",
     image: powerGenieImage.url,
   },
@@ -25,9 +28,11 @@ const PROJECTS = [
     index: "02",
     name: "ROOMSYNC PRO",
     label: "Hotel operations platform · In use",
-    story: "A front-desk and property-operations console for an OYO hotel in Houston's Galleria area, replacing paper and guesswork across ~80 rooms.",
+    story:
+      "A front-desk and property-operations console for an OYO hotel in Houston's Galleria area, replacing paper and guesswork across ~80 rooms.",
     problem: "Paper and guesswork across ~80 rooms at an OYO hotel in Houston's Galleria area.",
-    built: "Suite readiness, housekeeping QC, reservations, guest ID verification, cash and folios, night audit, maintenance and DND tracking, 2-way QR guest messaging, keycard slips, mobile self check-in, an AI Desk Copilot, WhatsApp Cloud API messaging.",
+    built:
+      "Suite readiness, housekeeping QC, reservations, guest ID verification, cash and folios, night audit, maintenance and DND tracking, 2-way QR guest messaging, keycard slips, mobile self check-in, an AI Desk Copilot, WhatsApp Cloud API messaging.",
     stack: "React, TypeScript, Supabase, WhatsApp Cloud API, AI.",
     status: "In use. Private staff console.",
     note: "Screenshots on request",
@@ -48,17 +53,30 @@ const PROJECTS = [
     label: "Band website · Redesign",
     story: "A band site that feels like walking the stage.",
     problem: "A band site that feels like walking the stage.",
-    built: "Guitar-string visual system, continuous stage-level walkthrough using the band's own photos, photo-based mobile layout, lineup section (Juan, bass; Vicente, guitar; James, vocals; Chris, drums).",
+    built:
+      "Guitar-string visual system, continuous stage-level walkthrough using the band's own photos, photo-based mobile layout, lineup section (Juan, bass; Vicente, guitar; James, vocals; Chris, drums).",
     stack: "React, GSAP, Three.js.",
     status: "Band website redesign.",
   },
 ];
 
 const LAB = [
-  { title: "Live voice agents", body: "Real-time talking AI agents for client conference rooms, including custom cloned voices." },
-  { title: "Referral Hub & partner dashboard", body: "A shared hub and tailored dashboard for a sales team tracking customers and appointments." },
-  { title: "Self-improving agent workflows", body: "Agents built with Claude Code, Codex and n8n that refine their own processes." },
-  { title: "YouTube automation", body: "A faceless channel pipeline that writes, produces and posts Shorts on autopilot." },
+  {
+    title: "Live voice agents",
+    body: "Real-time talking AI agents for client conference rooms, including custom cloned voices.",
+  },
+  {
+    title: "Referral Hub & partner dashboard",
+    body: "A shared hub and tailored dashboard for a sales team tracking customers and appointments.",
+  },
+  {
+    title: "Self-improving agent workflows",
+    body: "Agents built with Claude Code, Codex and n8n that refine their own processes.",
+  },
+  {
+    title: "YouTube automation",
+    body: "A faceless channel pipeline that writes, produces and posts Shorts on autopilot.",
+  },
 ];
 
 export const Route = createFileRoute("/work/")({
@@ -70,9 +88,15 @@ export const Route = createFileRoute("/work/")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/work` },
-      { property: "og:image", content: "https://thepowergenie.theroyeffect.com/assets/brand/power-genie-og.jpg" },
+      {
+        property: "og:image",
+        content: "https://thepowergenie.theroyeffect.com/assets/brand/power-genie-og.jpg",
+      },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://thepowergenie.theroyeffect.com/assets/brand/power-genie-og.jpg" },
+      {
+        name: "twitter:image",
+        content: "https://thepowergenie.theroyeffect.com/assets/brand/power-genie-og.jpg",
+      },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/work` }],
   }),
@@ -87,9 +111,13 @@ function WorkPage() {
       className="real-work-page min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 text-[var(--ink)] md:px-10 md:pb-24 md:pt-36"
     >
       <div className="mx-auto max-w-7xl">
-        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">WORK</span>
+        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
+          WORK
+        </span>
         <h1 className="mt-3 max-w-5xl font-display text-[clamp(2.5rem,6vw,5.25rem)] uppercase leading-[0.95]">
-          REAL BUILDS.<br />REAL BUSINESSES.
+          REAL BUILDS.
+          <br />
+          REAL BUSINESSES.
         </h1>
         <p className="mt-5 max-w-2xl font-mono text-base leading-[1.6] text-[var(--ink-muted)]">
           {DESCRIPTION}
@@ -109,28 +137,62 @@ function WorkPage() {
               <div className="real-work-panel">
                 <div className="real-work-visual">
                   {project.image ? (
-                    <img src={project.image} alt="The Power Genie solar sales website preview" width={1200} height={675} loading="lazy" decoding="async" />
+                    <img
+                      src={project.image}
+                      alt="The Power Genie solar sales website preview"
+                      width={1200}
+                      height={675}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   ) : (
-                    <div className="real-work-placeholder" role="img" aria-label={`${project.name}: Screenshot coming`}>
+                    <div
+                      className="real-work-placeholder"
+                      role="img"
+                      aria-label={`${project.name}: Screenshot coming`}
+                    >
                       <span>Screenshot coming</span>
                     </div>
                   )}
                 </div>
                 <div className="real-work-facts">
-                  <div><h3>The problem</h3><p>{project.problem}</p></div>
-                  <div><h3>What I built</h3><p>{project.built}</p></div>
-                  <div><h3>Stack</h3><p>{project.stack}</p></div>
-                  <div><h3>Status</h3><p>{project.status}</p></div>
+                  <div>
+                    <h3>The problem</h3>
+                    <p>{project.problem}</p>
+                  </div>
+                  <div>
+                    <h3>What I built</h3>
+                    <p>{project.built}</p>
+                  </div>
+                  <div>
+                    <h3>Stack</h3>
+                    <p>{project.stack}</p>
+                  </div>
+                  <div>
+                    <h3>Status</h3>
+                    <p>{project.status}</p>
+                  </div>
                   {project.link ? (
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="real-work-public-link">Visit The Power Genie <ArrowUpRight className="size-4" aria-hidden="true" /></a>
-                  ) : project.note ? <p className="real-work-request">{project.note}</p> : null}
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="real-work-public-link"
+                    >
+                      Visit The Power Genie <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </a>
+                  ) : project.note ? (
+                    <p className="real-work-request">{project.note}</p>
+                  ) : null}
                 </div>
               </div>
             </details>
           ))}
         </section>
         <section className="real-work-lab" aria-labelledby="lab-heading">
-          <h2 id="lab-heading" className="font-display text-3xl leading-tight md:text-4xl">AI &amp; AUTOMATION LAB</h2>
+          <h2 id="lab-heading" className="font-display text-3xl leading-tight md:text-4xl">
+            AI &amp; AUTOMATION LAB
+          </h2>
           <div className="real-work-lab-grid">
             {LAB.map((item) => (
               <article key={item.title}>
@@ -142,7 +204,10 @@ function WorkPage() {
         </section>
         <section className="real-work-stack" aria-label="Stack">
           <h2>STACK</h2>
-          <p>React · Next.js · TypeScript · Tailwind · GSAP · Three.js · Supabase · Postgres · n8n · Docker · Stripe · Twilio · Vercel · Cloudflare</p>
+          <p>
+            React · Next.js · TypeScript · Tailwind · GSAP · Three.js · Supabase · Postgres · n8n ·
+            Docker · Stripe · Twilio · Vercel · Cloudflare
+          </p>
         </section>
         <div className="mt-10 flex flex-wrap gap-3" aria-label="Start a project">
           <Link

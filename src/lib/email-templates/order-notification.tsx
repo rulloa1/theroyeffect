@@ -63,7 +63,7 @@ const Email = ({
 
 export const template = {
   component: Email,
-  subject: (data: Record<string, any>) =>
+  subject: (data: Record<string, unknown>) =>
     `New payment — ${data["productName"] ?? "commission"} (${data["amountLabel"] ?? ""})`,
   displayName: "Order notification",
   previewData: {

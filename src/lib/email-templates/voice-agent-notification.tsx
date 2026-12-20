@@ -44,7 +44,7 @@ const Email = ({ subjectLine = "Voice agent activity", details = {} }: Props) =>
 
 export const template = {
   component: Email,
-  subject: (data: Record<string, any>) =>
+  subject: (data: Record<string, unknown>) =>
     `[Voice] ${data?.["subjectLine"] ?? "Agent activity"} — The Roy Effect`,
   displayName: "Voice agent notification",
   to: "rory@theroyeffect.com",

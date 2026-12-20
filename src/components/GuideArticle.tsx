@@ -41,7 +41,9 @@ export function GuideArticle({
   return (
     <main id="main" tabIndex={-1} className="min-h-screen bg-[var(--ground)]">
       <div className="mx-auto max-w-4xl px-5 pt-28 md:px-10 md:pt-36">
-        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">{kicker}</span>
+        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
+          {kicker}
+        </span>
         <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl">
           {title}
         </h1>
@@ -58,7 +60,9 @@ export function GuideArticle({
       {/* Closing CTA */}
       <section className="mx-auto mt-20 max-w-4xl px-5 pb-20 md:mt-24 md:px-10 md:pb-16">
         <div className="border border-[var(--gold)]/30 bg-[var(--ground-raised)] p-8 md:p-12">
-          <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">{cta.kicker}</span>
+          <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
+            {cta.kicker}
+          </span>
           <h2 className="mt-3 font-display text-3xl uppercase leading-[0.95] text-[var(--ink)] md:text-5xl">
             {cta.heading}
           </h2>
@@ -100,7 +104,9 @@ export function GuideArticle({
               <h3 className="font-display text-lg uppercase leading-tight text-[var(--ink)] group-hover:text-[var(--gold)]">
                 {r.title}
               </h3>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-[var(--ink-muted)]">{r.blurb}</p>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-[var(--ink-muted)]">
+                {r.blurb}
+              </p>
               <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
                 READ
                 <ArrowUpRight className="size-3" />
@@ -114,13 +120,7 @@ export function GuideArticle({
 }
 
 /** Standard section wrapper used inside guide articles. */
-export function GuideSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+export function GuideSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mx-auto mt-16 max-w-4xl px-5 md:mt-24 md:px-10">
       <h2 className="font-display text-3xl uppercase leading-[0.95] text-[var(--ink)] md:text-4xl">

@@ -88,7 +88,7 @@ const Email = ({
 
 export const template = {
   component: Email,
-  subject: (data: Record<string, any>) =>
+  subject: (data: Record<string, unknown>) =>
     `Your project is set up — ${data?.["productName"] ?? "The Roy Effect"}`,
   displayName: "Client welcome & kickoff",
   previewData: {

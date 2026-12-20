@@ -163,11 +163,13 @@ type BalancePayableOrder = {
   currency: string;
 };
 
+import type { SupabaseClient } from "@supabase/supabase-js";
+
 /** Orders belonging to the signed-in client that still owe a deposit balance. */
 export const listMyBalanceDue = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<{ orders: BalancePayableOrder[] }> => {
-    const db = context.supabase as unknown as { from: (t: string) => any };
+    const db = context.supabase as unknown as SupabaseClient;
     const { data } = await db
       .from("orders")
       .select("id, tier_label, product_name, balance_due_cents, balance_status, currency")
@@ -193,7 +195,7 @@ export const createBalanceCheckoutSession = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     try {
-      const db = context.supabase as unknown as { from: (t: string) => any };
+      const db = context.supabase as unknown as SupabaseClient;
       // RLS scopes orders to the signed-in client, so this also authorizes.
       const { data: order } = await db
         .from("orders")

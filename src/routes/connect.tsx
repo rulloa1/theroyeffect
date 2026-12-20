@@ -83,9 +83,15 @@ function ConnectPage() {
   const claudeCodeCommand = `claude mcp add --scope user --transport http ${SLUG} '${shownUrl.replaceAll("'", "'\\''")}'`;
 
   return (
-    <main id="main" tabIndex={-1} className="min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 md:px-10 md:pb-24 md:pt-36">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 md:px-10 md:pb-24 md:pt-36"
+    >
       <div className="mx-auto max-w-4xl">
-        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">AI ASSISTANTS</span>
+        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
+          AI ASSISTANTS
+        </span>
         <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl">
           Connect an assistant to {APP_NAME}
         </h1>
@@ -137,9 +143,7 @@ function ConnectPage() {
                     </a>
                     .
                   </>,
-                  <>
-                    Enter the name “{APP_NAME}” and paste the address above into the URL field.
-                  </>,
+                  <>Enter the name “{APP_NAME}” and paste the address above into the URL field.</>,
                   <>
                     Review the details, tick “I understand and want to continue” (ChatGPT shows this
                     for every custom connection), then click Create.

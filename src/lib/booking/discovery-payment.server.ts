@@ -27,9 +27,11 @@ export interface DiscoveryFulfilmentResult {
   message?: string;
 }
 
-async function admin() {
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+async function admin(): Promise<SupabaseClient> {
   const mod = await import("@/integrations/supabase/client.server");
-  return (mod as unknown as { supabaseAdmin: any }).supabaseAdmin;
+  return mod.supabaseAdmin as unknown as SupabaseClient;
 }
 
 /**
