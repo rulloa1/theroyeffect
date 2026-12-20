@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
+import { KineticHeading } from "@/components/cinematic/KineticHeading";
 import { SERVICES, PROCESS_STEPS } from "@/lib/site-content";
 
 const TITLE = "Design Services — Brand, UI/UX & No-Code Build | The Roy Effect";
@@ -52,9 +53,11 @@ function ServicesPage() {
     <main id="main" tabIndex={-1} className="min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 md:px-10 md:pb-24 md:pt-36">
       <div className="mx-auto max-w-5xl">
         <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">SERVICES</span>
-        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl">
-          Design &amp; build services
-        </h1>
+        <KineticHeading
+          text="Design & build services"
+          triggerOnMount
+          className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl"
+        />
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           I&apos;m Rory Ulloa — a freelance UI/UX designer and no-code developer based near Houston,
           Texas, working remotely with founders and small teams across the US. My work sits between

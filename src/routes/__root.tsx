@@ -20,6 +20,8 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { FirebaseProvider } from "@/integrations/firebase/provider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { LenisProvider } from "@/components/cinematic/LenisProvider";
+import { RouteCurtain } from "@/components/cinematic/RouteCurtain";
 
 const SQUARE_BUTTON =
   "inline-flex items-center justify-center rounded-none px-6 min-h-12 font-mono text-xs font-bold tracking-widest";
@@ -325,12 +327,15 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <FirebaseProvider>
-          {showSiteHeader ? <SiteHeader /> : null}
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-          {/* The studio hub and client portal are signed-in tools, not marketing
-              surfaces: the public footer stays off them. */}
-          {!isSignedInTool && <SiteFooter />}
+          <LenisProvider enabled={!isSignedInTool} pathname={pathname}>
+            {!isSignedInTool ? <RouteCurtain pathname={pathname} /> : null}
+            {showSiteHeader ? <SiteHeader /> : null}
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+            {/* The studio hub and client portal are signed-in tools, not marketing
+                surfaces: the public footer stays off them. */}
+            {!isSignedInTool && <SiteFooter />}
+          </LenisProvider>
         </FirebaseProvider>
       </AuthProvider>
     </QueryClientProvider>

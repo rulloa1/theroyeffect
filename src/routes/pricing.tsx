@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
+import { KineticHeading } from "@/components/cinematic/KineticHeading";
 import { Pricing } from "@/components/Pricing";
 import { PRICING_TIERS } from "@/lib/commerce-catalog";
 
@@ -49,9 +50,11 @@ function PricingPage() {
       <Toaster />
       <div className="mx-auto max-w-7xl px-5 pt-28 md:px-10 md:pt-36">
         <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">PRICING</span>
-        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl">
-          What it costs to work together
-        </h1>
+        <KineticHeading
+          text="What it costs to work together"
+          triggerOnMount
+          className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl"
+        />
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           Fixed starting points for brand, web design, full design-and-build and ongoing retainers.
           Every project is scoped and priced in writing before it starts — pay a 50% deposit to hold
