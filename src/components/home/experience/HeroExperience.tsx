@@ -4,19 +4,19 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SceneText } from "./SceneText";
 import { SCENE_ORDER, SCENE_RANGES, sceneAt, type SceneId } from "./timeline";
 import { SCENES } from "../content";
+import { useClientReducedMotion } from "@/components/cinematic/useClientReducedMotion";
+import { useMotionPaused } from "@/lib/motion-preference";
 
 const EMBLEM_SRC = "/brand/roy-effect-emblem.webp";
 const EMBLEM_SRC_SMALL = "/brand/roy-effect-emblem-512.webp";
 
 type Stage = import("./webgl/stage").Stage;
 
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 /**
  * The pinned, scroll-controlled opening. Layout mode is decided in CSS
- * (`prefers-reduced-motion`), so the server-rendered HTML is already correct
- * before any JavaScript runs; this component only adds motion and WebGL.
+ * (`prefers-reduced-motion` / `data-motion="paused"`), so the server-rendered
+ * HTML is already correct before any JavaScript runs; this component only adds
+ * motion and WebGL.
  */
 export function HeroExperience() {
   const rootRef = useRef<HTMLElement>(null);
@@ -25,15 +25,18 @@ export function HeroExperience() {
   const labelsRef = useRef<HTMLDivElement>(null);
   const indexRef = useRef<HTMLSpanElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
+  const reduced = useClientReducedMotion();
+  const paused = useMotionPaused();
+  const still = reduced || paused;
 
   // Keyboard users tabbing into the final CTAs are carried to the end of the
   // sequence so the focused control is actually on screen.
   const handleRevealFocus = useCallback(() => {
     const root = rootRef.current;
-    if (!root || prefersReducedMotion()) return;
+    if (!root || still) return;
     const end = root.offsetTop + root.offsetHeight - window.innerHeight;
     if (window.scrollY < end - 4) window.scrollTo({ top: end, behavior: "auto" });
-  }, []);
+  }, [still]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -41,7 +44,7 @@ export function HeroExperience() {
     const canvas = canvasRef.current;
     const labelHost = labelsRef.current;
     if (!root || !viewport || !canvas || !labelHost) return;
-    if (prefersReducedMotion()) return;
+    if (still) return;
 
     gsap.registerPlugin(ScrollTrigger);
     root.dataset["motion"] = "on";
@@ -50,7 +53,6 @@ export function HeroExperience() {
     let currentScene: SceneId | null = null;
 
     const lowPower = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 900;
-    const blur = lowPower ? "blur(0px)" : "blur(10px)";
 
     const ctx = gsap.context(() => {
       // ---- Time-based entrance: the first screen is never an empty black box.
@@ -58,12 +60,11 @@ export function HeroExperience() {
         .timeline({ delay: 0.15 })
         .fromTo(
           "[data-intro-char]",
-          { yPercent: 110, opacity: 0, filter: blur },
+          { yPercent: 110, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            filter: "blur(0px)",
-            duration: 1.1,
+            duration: 1.0,
             ease: "expo.out",
             stagger: 0.045,
           },
@@ -109,7 +110,7 @@ export function HeroExperience() {
       tl.to(".xp-scroll-cue", { opacity: 0, duration: 0.02 }, 0.008);
       tl.to(
         ".xp-scene--arrival",
-        { opacity: 0, y: -60, scale: 1.04, filter: blur, duration: 0.035 },
+        { opacity: 0, y: -60, scale: 1.04, duration: 0.035 },
         0.075,
       );
 
@@ -120,8 +121,8 @@ export function HeroExperience() {
         tl.fromTo(scene, { opacity: 0, y: 0 }, { opacity: 1, duration: 0.004 }, start + 0.012);
         tl.fromTo(
           `${scene} .xp-line-inner`,
-          { yPercent: 115, filter: blur },
-          { yPercent: 0, filter: "blur(0px)", duration: 0.038, stagger: 0.007 },
+          { yPercent: 115 },
+          { yPercent: 0, duration: 0.038, stagger: 0.007 },
           start + 0.014,
         );
         tl.fromTo(
@@ -131,7 +132,7 @@ export function HeroExperience() {
           start + 0.036,
         );
         if (id !== "reveal") {
-          tl.to(scene, { opacity: 0, y: -48, filter: blur, duration: 0.03 }, end - 0.034);
+          tl.to(scene, { opacity: 0, y: -48, duration: 0.03 }, end - 0.034);
         }
       }
 
@@ -209,7 +210,7 @@ export function HeroExperience() {
       delete root.dataset["motion"];
       delete root.dataset["webgl"];
     };
-  }, []);
+  }, [still]);
 
   return (
     <section
