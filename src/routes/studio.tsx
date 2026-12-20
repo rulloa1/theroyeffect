@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/SiteHeader";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 const TITLE = "The Roy Effect Studio";
@@ -35,8 +34,7 @@ function H2({ children }: { children: React.ReactNode }) {
 
 function StudioPage() {
   return (
-    <div className="min-h-screen bg-[#030014]">
-      <SiteHeader />
+    <div className="min-h-screen bg-[var(--ground)]">
       <main id="main" tabIndex={-1} className="px-5 pb-16 pt-28 md:px-10 md:pt-36">
         <article className="mx-auto max-w-3xl">
           <h1 className="font-display text-4xl leading-[0.95] text-white md:text-6xl">

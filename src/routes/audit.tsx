@@ -5,7 +5,6 @@ import { SmsConsent } from "@/components/SmsConsent";
 import { z } from "zod";
 import { Check, ArrowRight, ShieldCheck, Zap } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
-import { Logo } from "@/components/Logo";
 import { trackAnalyticsEvent } from "@/integrations/firebase/analytics";
 
 const TITLE = "Free Website Audit: a 5-Minute Video Teardown | The Roy Effect";
@@ -156,13 +155,12 @@ export function AuditPage() {
     <main
       id="main"
       tabIndex={-1}
-      className="min-h-screen bg-[var(--ground)] px-5 py-16 text-[var(--ink)] md:px-10 md:py-24"
+      className="min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 text-[var(--ink)] md:px-10 md:pb-24 md:pt-36"
     >
       <Toaster />
       <div className="mx-auto max-w-4xl">
-        {/* Top Header & Logo */}
+        {/* Top Header */}
         <div className="flex flex-col">
-          <Logo variant="stacked" size="lg" href="/" className="mb-6 self-start" />
           <span className="mt-2 font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--gold)]">
             The 5-minute audit &bull; complimentary teardown
           </span>

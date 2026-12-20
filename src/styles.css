@@ -158,9 +158,9 @@
   --ground-sunk: #060606;
   --ground-raised: #121212;
   --ink: #f2eee6;
-  --ink-muted: rgb(242 238 230 / 0.7);
-  --ink-faint: rgb(242 238 230 / 0.56);
-  --line: rgb(242 238 230 / 0.12);
+  --ink-muted: rgb(242 238 230 / 0.74);
+  --ink-faint: rgb(242 238 230 / 0.65);
+  --line: rgb(242 238 230 / 0.14);
   --gold: #dfba73;
   --furnace: #ff3333;
   --type-display: clamp(2.75rem, 7vw, 5.25rem);
@@ -184,24 +184,24 @@
   --foreground: var(--ink);
   --card: #121212;
   --card-foreground: var(--ink);
-  --popover: #333333;
-  --popover-foreground: #ffffff;
+  --popover: #171717;
+  --popover-foreground: var(--ink);
   --primary: #ff3333;
-  --primary-foreground: #000000;
-  --secondary: #333333;
-  --secondary-foreground: #ffffff;
-  --muted: #12102a;
-  --muted-foreground: rgba(255, 255, 255, 0.5);
+  --primary-foreground: #0a0a0a;
+  --secondary: #1f1f1f;
+  --secondary-foreground: var(--ink);
+  --muted: #171717;
+  --muted-foreground: rgb(242 238 230 / 0.65);
   --accent: #ff3333;
-  --accent-foreground: #000000;
+  --accent-foreground: #0a0a0a;
   --destructive: #ff4d4d;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
-  --ring: #ff3333;
+  --border: rgb(242 238 230 / 0.12);
+  --input: rgb(242 238 230 / 0.16);
+  --ring: #dfba73;
   --acid: #ff3333;
-  --drawer: #333333;
-  --energy: #88aaff;
+  --drawer: #171717;
+  --energy: #dfba73;
 }
 
 @layer base {
@@ -314,7 +314,7 @@
 }
 
 .particle-background {
-  background-color: #030014;
+  background-color: var(--ground);
   background-image:
     linear-gradient(rgba(223, 186, 115, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 51, 51, 0.03) 1px, transparent 1px);

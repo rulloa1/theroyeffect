@@ -1,6 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { createFileRoute } from "@tanstack/react-router";
 import { LEGAL_IDENTITY as L } from "@/lib/legal-identity";
 
 export const Route = createFileRoute("/privacy")({
@@ -29,28 +27,25 @@ export const Route = createFileRoute("/privacy")({
 
 function H({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mt-10 font-display text-xl uppercase tracking-tight text-white">{children}</h2>
+    <h2 className="mt-10 font-display text-xl uppercase tracking-tight text-[var(--ink)]">{children}</h2>
   );
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 font-mono text-sm leading-relaxed text-white/70">{children}</p>;
+  return <p className="mt-4 font-sans text-base leading-relaxed text-[var(--ink-muted)]">{children}</p>;
 }
 
 function UL({ children }: { children: React.ReactNode }) {
   return (
-    <ul className="mt-4 list-disc space-y-2 pl-5 font-mono text-sm leading-relaxed text-white/70">
+    <ul className="mt-4 list-disc space-y-2 pl-5 font-sans text-base leading-relaxed text-[var(--ink-muted)]">
       {children}
     </ul>
   );
 }
 
 function PrivacyPage() {
-  const navigate = useNavigate();
-
   return (
-    <div className="min-h-screen bg-[#030014]">
-      <SiteHeader onNavigate={() => void navigate({ to: "/" })} />
+    <div className="min-h-screen bg-[var(--ground)]">
       <main id="main" tabIndex={-1} className="px-5 pb-16 pt-28 md:px-10 md:pt-36">
         <article className="mx-auto max-w-3xl">
           <h1 className="font-display text-4xl uppercase leading-[0.95] text-white md:text-6xl">
@@ -141,7 +136,6 @@ function PrivacyPage() {
           </P>
         </article>
       </main>
-      <SiteFooter />
     </div>
   );
 }

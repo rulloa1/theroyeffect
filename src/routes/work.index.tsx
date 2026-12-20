@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus, ArrowUpRight } from "lucide-react";
-import { Logo } from "@/components/Logo";
 import powerGenieImage from "@/assets/power-genie-og.jpg.asset.json";
 import { SITE_URL } from "@/lib/site";
 import "@/components/work-page.css";
@@ -85,11 +84,10 @@ function WorkPage() {
     <main
       id="main"
       tabIndex={-1}
-      className="real-work-page min-h-screen bg-[var(--ground)] px-5 py-16 text-[var(--ink)] md:px-10 md:py-24"
+      className="real-work-page min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 text-[var(--ink)] md:px-10 md:pb-24 md:pt-36"
     >
       <div className="mx-auto max-w-7xl">
-        <Logo variant="compact" size="md" href="/" className="mb-12" />
-        <span className="font-mono text-xs tracking-widest text-[var(--furnace)]">WORK</span>
+        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">WORK</span>
         <h1 className="mt-3 max-w-5xl font-display text-[clamp(2.5rem,6vw,5.25rem)] uppercase leading-[0.95]">
           REAL BUILDS.<br />REAL BUSINESSES.
         </h1>

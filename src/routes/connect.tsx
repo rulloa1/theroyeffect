@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { Logo } from "@/components/Logo";
 
 const TITLE = "Connect an AI assistant — The Roy Effect";
 const DESCRIPTION =
@@ -84,19 +83,18 @@ function ConnectPage() {
   const claudeCodeCommand = `claude mcp add --scope user --transport http ${SLUG} '${shownUrl.replaceAll("'", "'\\''")}'`;
 
   return (
-    <main id="main" tabIndex={-1} className="min-h-screen bg-[#030014] px-5 py-16 md:px-10 md:py-24">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 md:px-10 md:pb-24 md:pt-36">
       <div className="mx-auto max-w-4xl">
-        <Logo variant="compact" size="md" href="/" className="mb-12" />
-        <span className="font-mono text-xs tracking-widest text-[#FF3333]">AI ASSISTANTS</span>
-        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-white md:text-6xl">
+        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">AI ASSISTANTS</span>
+        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl">
           Connect an assistant to {APP_NAME}
         </h1>
-        <p className="mt-5 max-w-2xl font-mono text-sm leading-[1.6] text-white/70">
+        <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)]">
           Add this site to ChatGPT, Claude or another AI assistant so it can look up my services and
           send me an inquiry on your behalf.
         </p>
 
-        <section className="mt-10 border border-[#DFBA73]/40 bg-white/[0.03] p-5 md:p-6">
+        <section className="mt-10 border border-[var(--gold)]/40 bg-[var(--ground-raised)] p-5 md:p-6">
           <h2 className="font-mono text-xs font-bold tracking-widest text-[#DFBA73]">
             CONNECTION ADDRESS
           </h2>

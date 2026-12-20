@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { z } from "zod";
-import { Logo } from "@/components/Logo";
 import { SmsConsent } from "@/components/SmsConsent";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
@@ -453,11 +452,10 @@ function BriefPage() {
     <main
       id="main"
       tabIndex={-1}
-      className="brief-root min-h-screen bg-[var(--ground)] px-[var(--gutter)] py-[var(--section-y)] pb-32 sm:pb-36"
+      className="brief-root min-h-screen bg-[var(--ground)] px-[var(--gutter)] pb-32 pt-28 sm:pb-36 md:pt-36"
     >
       <Toaster />
       <div className="mx-auto max-w-2xl">
-        <Logo variant="compact" size="md" href="/" className="mb-8" />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-[10px] tracking-widest text-[var(--gold)]">
             {sessionId ? "POST-PURCHASE INTAKE" : "PROJECT INTAKE"}

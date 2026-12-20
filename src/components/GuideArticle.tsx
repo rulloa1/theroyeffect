@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { Logo } from "@/components/Logo";
 
 interface GuideCta {
   kicker: string;
@@ -40,18 +39,16 @@ export function GuideArticle({
   related,
 }: GuideArticleProps) {
   return (
-    <main id="main" tabIndex={-1} className="min-h-screen bg-[#030014]">
-      <div className="mx-auto max-w-4xl px-5 pt-16 md:px-10 md:pt-24">
-        <Logo variant="compact" size="md" href="/" className="mb-10" />
-
-        <span className="font-mono text-xs tracking-widest text-[#FF3333]">{kicker}</span>
-        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.9] text-white md:text-6xl">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-[var(--ground)]">
+      <div className="mx-auto max-w-4xl px-5 pt-28 md:px-10 md:pt-36">
+        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">{kicker}</span>
+        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl">
           {title}
         </h1>
-        <p className="mt-5 max-w-2xl font-mono text-xs leading-relaxed text-white/60 md:text-sm">
+        <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           {lede}
         </p>
-        <p className="mt-4 font-mono text-[11px] tracking-widest text-white/40">
+        <p className="mt-4 font-mono text-xs tracking-widest text-[var(--ink-faint)]">
           BY RORY ULLOA — {dateLabel} — {readTime}
         </p>
       </div>
@@ -59,19 +56,19 @@ export function GuideArticle({
       {children}
 
       {/* Closing CTA */}
-      <section className="mx-auto mt-20 max-w-4xl px-5 pb-24 md:mt-28 md:px-10 md:pb-16">
-        <div className="border border-[#FF3333]/30 bg-[#FF3333]/5 p-8 md:p-12">
-          <span className="font-mono text-xs tracking-widest text-[#FF3333]">{cta.kicker}</span>
-          <h2 className="mt-3 font-display text-3xl uppercase leading-[0.9] text-white md:text-5xl">
+      <section className="mx-auto mt-20 max-w-4xl px-5 pb-20 md:mt-24 md:px-10 md:pb-16">
+        <div className="border border-[var(--gold)]/30 bg-[var(--ground-raised)] p-8 md:p-12">
+          <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">{cta.kicker}</span>
+          <h2 className="mt-3 font-display text-3xl uppercase leading-[0.95] text-[var(--ink)] md:text-5xl">
             {cta.heading}
           </h2>
-          <p className="mt-4 max-w-xl font-mono text-xs leading-relaxed text-white/60 md:text-sm">
+          <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-[var(--ink-muted)]">
             {cta.body}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to={cta.primary.to}
-              className="inline-flex items-center gap-2 bg-[#FF3333] px-6 py-4 font-mono text-xs font-bold tracking-widest text-black transition-all hover:bg-[#FF5555]"
+              className="inline-flex min-h-11 items-center gap-2 bg-[var(--furnace)] px-6 py-3 font-mono text-xs font-bold tracking-widest text-[var(--ground)] transition-colors hover:bg-[var(--ink)]"
             >
               {cta.primary.label}
               <ArrowUpRight className="size-4" />
@@ -79,7 +76,7 @@ export function GuideArticle({
             {cta.secondary ? (
               <Link
                 to={cta.secondary.to}
-                className="inline-flex items-center gap-2 border border-white/20 px-6 py-4 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#FF3333] hover:text-[#FF3333]"
+                className="inline-flex min-h-11 items-center gap-2 border border-[var(--gold)] px-6 py-3 font-mono text-xs font-bold tracking-widest text-[var(--gold)] transition-colors hover:bg-[var(--gold)] hover:text-[var(--ground)]"
               >
                 {cta.secondary.label}
               </Link>
@@ -90,7 +87,7 @@ export function GuideArticle({
 
       {/* Related guides */}
       <section className="mx-auto max-w-4xl px-5 pb-24 md:px-10 md:pb-32">
-        <h2 className="font-display text-2xl uppercase leading-[0.95] text-white md:text-3xl">
+        <h2 className="font-display text-2xl uppercase leading-[0.95] text-[var(--ink)] md:text-3xl">
           Keep reading
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -98,13 +95,13 @@ export function GuideArticle({
             <Link
               key={r.to}
               to={r.to}
-              className="group border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-[#FF3333]/50"
+              className="group border border-[var(--line)] bg-[var(--ground-raised)] p-6 transition-colors hover:border-[var(--gold)]/60"
             >
-              <h3 className="font-display text-lg uppercase leading-tight text-white group-hover:text-[#FF3333]">
+              <h3 className="font-display text-lg uppercase leading-tight text-[var(--ink)] group-hover:text-[var(--gold)]">
                 {r.title}
               </h3>
-              <p className="mt-2 font-mono text-xs leading-relaxed text-white/50">{r.blurb}</p>
-              <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] tracking-widest text-[#FF3333]">
+              <p className="mt-2 font-sans text-sm leading-relaxed text-[var(--ink-muted)]">{r.blurb}</p>
+              <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
                 READ
                 <ArrowUpRight className="size-3" />
               </span>
@@ -125,8 +122,8 @@ export function GuideSection({
   children: ReactNode;
 }) {
   return (
-    <section className="mx-auto mt-20 max-w-4xl px-5 md:mt-28 md:px-10">
-      <h2 className="font-display text-3xl uppercase leading-[0.95] text-white md:text-4xl">
+    <section className="mx-auto mt-16 max-w-4xl px-5 md:mt-24 md:px-10">
+      <h2 className="font-display text-3xl uppercase leading-[0.95] text-[var(--ink)] md:text-4xl">
         {title}
       </h2>
       <div className="mt-4">{children}</div>
@@ -136,7 +133,7 @@ export function GuideSection({
 
 export function GuideParagraph({ children }: { children: ReactNode }) {
   return (
-    <p className="max-w-2xl font-mono text-xs leading-relaxed text-white/60 md:text-sm">
+    <p className="max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)]">
       {children}
     </p>
   );

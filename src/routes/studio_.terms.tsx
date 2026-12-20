@@ -1,5 +1,4 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/SiteHeader";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 const TITLE = "The Roy Effect Studio — Terms of Service";
@@ -31,7 +30,7 @@ function H2({ children }: { children: React.ReactNode }) {
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 font-mono text-sm leading-relaxed text-white/70">{children}</p>;
+  return <p className="mt-4 font-sans text-base leading-relaxed text-[var(--ink-muted)]">{children}</p>;
 }
 
 const GOLD_LINK =
@@ -55,8 +54,7 @@ function CrossLinks() {
 
 function StudioTermsPage() {
   return (
-    <div className="min-h-screen bg-[#030014]">
-      <SiteHeader />
+    <div className="min-h-screen bg-[var(--ground)]">
       <main id="main" tabIndex={-1} className="px-5 pb-16 pt-28 md:px-10 md:pt-36">
         <article className="mx-auto max-w-3xl">
           <h1 className="font-display text-4xl leading-[0.95] text-white md:text-5xl">

@@ -19,6 +19,7 @@ import { captureClientError, initSentryClient } from "../lib/sentry/client";
 import { AuthProvider } from "@/hooks/useAuth";
 import { FirebaseProvider } from "@/integrations/firebase/provider";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 const SQUARE_BUTTON =
   "inline-flex items-center justify-center rounded-none px-6 min-h-12 font-mono text-xs font-bold tracking-widest";
@@ -305,12 +306,26 @@ function RootComponent() {
   }, []);
 
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isSignedInTool = pathname.startsWith("/admin") || pathname.startsWith("/portal");
+  const isSignedInTool =
+    pathname.startsWith("/admin") ||
+    pathname === "/portal" ||
+    (pathname.startsWith("/portal/") && pathname !== "/portal/login") ||
+    pathname.startsWith("/account") ||
+    pathname.startsWith("/briefs") ||
+    pathname.startsWith("/projects") ||
+    pathname.startsWith("/proposals");
+  const isBespokeChrome =
+    pathname === "/" ||
+    pathname.startsWith("/redesign") ||
+    pathname.startsWith("/proposal/") ||
+    pathname.startsWith("/site-report/");
+  const showSiteHeader = !isSignedInTool && !isBespokeChrome;
 
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <FirebaseProvider>
+          {showSiteHeader ? <SiteHeader /> : null}
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
           {/* The studio hub and client portal are signed-in tools, not marketing

@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Magnetic } from "@/components/refinery/Magnetic";
 import { Button } from "@/components/ui/button";
@@ -77,7 +76,6 @@ function WorkStudyPage() {
 
   return (
     <>
-      <PortfolioHeader />
       <main id="main" tabIndex={-1} className="min-h-screen bg-[var(--ground)] pt-24 text-[var(--ink)]">
         <section className="relative px-[var(--gutter)] py-[var(--section-y)]">
           <div className="mx-auto max-w-7xl">
