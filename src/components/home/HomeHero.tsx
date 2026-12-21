@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles } from "lucide-react";
 import posterSrc from "@/assets/hero-poster.jpg";
+import { useClientReducedMotion } from "@/components/cinematic/useClientReducedMotion";
+import { useMotionPaused } from "@/lib/motion-preference";
 
 const NeuralCanvas = lazy(() => import("./NeuralCanvas"));
 
@@ -16,19 +18,24 @@ export function HomeHero() {
   const [mounted, setMounted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const reduced = useClientReducedMotion();
+  const paused = useMotionPaused();
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
-    if (reduce || nav.connection?.saveData) {
+    if (reduced || paused || nav.connection?.saveData) {
       v.pause();
+      setPlaying(false);
       return;
     }
     v.play().catch(() => setPlaying(false));
-  }, []);
+  }, [paused, reduced]);
 
   return (
     <section className="hh" aria-labelledby="hh-title">

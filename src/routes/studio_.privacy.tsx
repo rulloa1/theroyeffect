@@ -1,5 +1,4 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/SiteHeader";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 const TITLE = "The Roy Effect Studio — Privacy Policy";
@@ -39,7 +38,9 @@ function H3({ children }: { children: React.ReactNode }) {
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 font-mono text-sm leading-relaxed text-white/70">{children}</p>;
+  return (
+    <p className="mt-4 font-sans text-base leading-relaxed text-[var(--ink-muted)]">{children}</p>
+  );
 }
 
 function Scope({ children }: { children: React.ReactNode }) {
@@ -67,8 +68,7 @@ function CrossLinks() {
 
 function StudioPrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#030014]">
-      <SiteHeader />
+    <div className="min-h-screen bg-[var(--ground)]">
       <main id="main" tabIndex={-1} className="px-5 pb-16 pt-28 md:px-10 md:pt-36">
         <article className="mx-auto max-w-3xl">
           <h1 className="font-display text-4xl leading-[0.95] text-white md:text-5xl">
@@ -113,8 +113,8 @@ function StudioPrivacyPage() {
             </li>
             <li>
               <Scope>https://www.googleapis.com/auth/yt-analytics.readonly</Scope>: to read basic
-              YouTube Analytics for your channel (for example views and watch time) and show them
-              in the App.
+              YouTube Analytics for your channel (for example views and watch time) and show them in
+              the App.
             </li>
           </ul>
           <H3>Facebook (Meta)</H3>
@@ -255,10 +255,7 @@ function StudioPrivacyPage() {
             </li>
             <li>
               <strong className="text-white">Facebook:</strong> go to{" "}
-              <a
-                href="https://www.facebook.com/settings?tab=business_tools"
-                className={GOLD_LINK}
-              >
+              <a href="https://www.facebook.com/settings?tab=business_tools" className={GOLD_LINK}>
                 Facebook Settings → Business Integrations
               </a>{" "}
               (or{" "}

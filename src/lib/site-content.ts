@@ -3,65 +3,124 @@
 
 export interface ServiceEntry {
   slug: string;
+  category: "WEB & BRAND" | "AI & AUTOMATION" | "GROWTH & RETAINER";
   name: string;
   summary: string;
   from: string;
+  idealFor: string;
   deliverables: string[];
 }
 
 export const SERVICES: ServiceEntry[] = [
   {
-    slug: "brand-identity",
-    name: "Brand identity & visual systems",
+    slug: "websites",
+    category: "WEB & BRAND",
+    name: "Conversion Websites (Design + Build)",
     summary:
-      "Strategy, logo system and guidelines for early-stage teams and personal brands that need a coherent look before they scale.",
-    from: "$2,500",
+      "Fast, conversion-led websites engineered to explain your offer in seconds, earn trust, and turn visitors into booked calls or paid projects.",
+    from: "$5,000",
+    idealFor: "Service businesses, founders, and firms outgrowing a generic template.",
     deliverables: [
-      "Brand strategy workshop",
-      "Logo system + variations",
-      "Color palette & typography",
-      "Written brand guidelines",
+      "UX audit & conversion architecture",
+      "High-fidelity UI design (mobile through desktop)",
+      "Production build with CMS, forms & payments",
+      "Speed optimization, analytics & technical SEO",
+      "14 days of post-launch support",
+    ],
+  },
+  {
+    slug: "ai-agents",
+    category: "AI & AUTOMATION",
+    name: "AI Voice & Chat Agents",
+    summary:
+      "24/7 AI assistants trained on your business that answer enquiries, qualify leads, and book appointments directly onto your calendar.",
+    from: "$3,500",
+    idealFor: "Teams losing leads after hours or spending hours screening unqualified calls.",
+    deliverables: [
+      "Custom AI voice or web chat agent",
+      "Lead qualification & routing logic",
+      "Live calendar & CRM booking integration",
+      "Brand-matched tone & safety guardrails",
+      "Transcript logging & instant owner alerts",
+    ],
+  },
+  {
+    slug: "business-automation",
+    category: "AI & AUTOMATION",
+    name: "Business & Workflow Automation",
+    summary:
+      "Connect your website, CRM, inbox, calendar, and invoicing so repetitive handoffs run automatically without manual reminders.",
+    from: "$3,000",
+    idealFor: "Operators drowning in copy-paste admin between disconnected tools.",
+    deliverables: [
+      "End-to-end workflow & bottleneck mapping",
+      "API & webhook integrations across your stack",
+      "Automated client intake & onboarding flows",
+      "Proposal, contract & invoice triggers",
+      "Error handling, retries & monitoring",
+    ],
+  },
+  {
+    slug: "lead-generation",
+    category: "GROWTH & RETAINER",
+    name: "Lead Generation & Capture Funnels",
+    summary:
+      "High-converting landing pages, interactive scope calculators, and audit flows built to turn attention into qualified enquiries.",
+    from: "$2,500",
+    idealFor: "Businesses running ads or outbound that need a sharper conversion destination.",
+    deliverables: [
+      "Offer positioning & conversion copy",
+      "Dedicated campaign landing page",
+      "Multi-step intake or scope estimator",
+      "Conversion tracking & event attribution",
       "Two revision rounds",
     ],
   },
   {
-    slug: "web-design-uiux",
-    name: "Web design & UI/UX",
+    slug: "crm-follow-up",
+    category: "AI & AUTOMATION",
+    name: "CRM & Automated Follow-Up",
     summary:
-      "Full visual design for websites, apps and digital products — wireframes through high-fidelity, responsive screens and a clickable prototype.",
-    from: "$5,000",
+      "Every lead tracked, every follow-up sent on time—automated SMS and email sequences so no warm enquiry disappears in an inbox.",
+    from: "$2,500",
+    idealFor: "Sales teams and solo founders who need instant speed-to-lead.",
     deliverables: [
-      "UX audit & wireframes",
-      "High-fidelity UI design",
-      "Responsive mobile → desktop screens",
-      "Clickable prototype",
-      "Three revision rounds",
+      "Pipeline stages & lead status architecture",
+      "Instant SMS & email speed-to-lead sequences",
+      "Missed-call text-back & appointment reminders",
+      "Reactivation & Google review request flows",
+      "Clean pipeline reporting view",
     ],
   },
   {
-    slug: "design-and-build",
-    name: "Design + no-code build",
+    slug: "brand-identity",
+    category: "WEB & BRAND",
+    name: "Brand Identity & Digital Strategy",
     summary:
-      "End-to-end: I design it and I ship it. Production build on a modern no-code / AI-assisted stack with forms, payments, analytics and SEO wired up.",
-    from: "$8,000",
+      "Positioning, visual identity, and a clear technical blueprint for how your website, AI, and automation work together before anything is built.",
+    from: "$2,500",
+    idealFor: "Early-stage brands and established teams preparing for a full relaunch.",
     deliverables: [
-      "Everything in web design",
-      "No-code / AI-assisted development",
-      "CMS, forms & payments",
-      "Launch, analytics & SEO basics",
+      "Brand & digital strategy workshop",
+      "Logo system + variations",
+      "Color palette, typography & design tokens",
+      "Written brand & UX guidelines",
+      "Prioritized implementation roadmap",
     ],
   },
   {
-    slug: "design-retainer",
-    name: "Design retainer",
+    slug: "growth-retainer",
+    category: "GROWTH & RETAINER",
+    name: "Design, Web & Automation Retainer",
     summary:
-      "A monthly creative-direction and design partnership for teams that ship continuously and need design capacity without a hire.",
+      "Ongoing creative direction, web development, AI tuning, and workflow automation for teams that ship continuously—pause or cancel anytime.",
     from: "$3,000/mo",
+    idealFor: "Growing businesses that want dedicated senior execution without a full-time hire.",
     deliverables: [
-      "Ongoing design & build capacity",
-      "Priority turnaround",
-      "Design system upkeep",
-      "Weekly async sync",
+      "Monthly design, web & automation capacity",
+      "Priority turnaround & weekly async sync",
+      "AI prompt & workflow optimization",
+      "Ongoing conversion & landing page updates",
       "Pause or cancel anytime",
     ],
   },
@@ -81,7 +140,8 @@ export const SHOWCASE_WORK: ShowcaseWorkEntry[] = [
     slug: "responsive-site",
     title: "Responsive service site",
     eyebrow: "STUDIO WORK · DESIGN + BUILD",
-    result: "One brand, three screens. A homepage that reads clearly on a phone and asks for the enquiry.",
+    result:
+      "One brand, three screens. A homepage that reads clearly on a phone and asks for the enquiry.",
     image: "/work/responsive-site.svg",
     alt: "Website shown across laptop, tablet and phone",
   },
@@ -89,7 +149,8 @@ export const SHOWCASE_WORK: ShowcaseWorkEntry[] = [
     slug: "brand-identity",
     title: "Brand identity system",
     eyebrow: "STUDIO WORK · BRAND SYSTEM",
-    result: "Logo, palette and stationery that stay consistent from the website to the business card.",
+    result:
+      "Logo, palette and stationery that stay consistent from the website to the business card.",
     image: "/work/brand-identity.svg",
     alt: "Brand identity stationery and colour system",
   },
@@ -97,7 +158,8 @@ export const SHOWCASE_WORK: ShowcaseWorkEntry[] = [
     slug: "studio-presence",
     title: "Studio presence",
     eyebrow: "STUDIO WORK · CREATIVE DIRECTION",
-    result: "Art direction that makes an owner-run business look established before the first call.",
+    result:
+      "Art direction that makes an owner-run business look established before the first call.",
     image: "/work/studio-presence.svg",
     alt: "Branded studio scene",
   },

@@ -100,17 +100,23 @@ function AuthPage() {
   };
 
   return (
-    <main id="main" tabIndex={-1} className="flex min-h-screen items-center justify-center bg-[#030014] px-5 py-24">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="flex min-h-screen items-center justify-center bg-[var(--ground)] px-5 pb-20 pt-28"
+    >
       <Toaster />
-      <div className="w-full max-w-md border border-white/10 bg-white/[0.02] p-8">
-        <div className="mb-6 flex justify-center border-b border-white/10 pb-6">
+      <div className="w-full max-w-md border border-[var(--line)] bg-[var(--ground-raised)] p-8">
+        <div className="mb-6 flex justify-center border-b border-[var(--line)] pb-6">
           <Logo variant="stacked" size="md" href="/" />
         </div>
-        <span className="font-mono text-[10px] tracking-widest text-[#DFBA73]">CLIENT ACCESS</span>
-        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.9] text-white">
+        <span className="font-mono text-xs font-bold tracking-widest text-[var(--gold)]">
+          CLIENT ACCESS
+        </span>
+        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)]">
           {mode === "signin" ? "SIGN IN" : "CREATE ACCOUNT"}
         </h1>
-        <p className="mt-3 font-mono text-xs leading-relaxed text-white/50">
+        <p className="mt-3 font-sans text-sm leading-relaxed text-[var(--ink-muted)]">
           Track commissions, briefs, invoices and your retainer. Use the same email you paid with
           and past purchases attach automatically.
         </p>

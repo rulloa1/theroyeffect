@@ -1,7 +1,6 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { ParticleBackground } from "@/components/ParticleBackground";
-import { SiteHeader, type NavTarget } from "@/components/SiteHeader";
 import { BookingCalendar } from "@/components/BookingCalendar";
 
 export const Route = createFileRoute("/book")({
@@ -31,22 +30,15 @@ export const Route = createFileRoute("/book")({
 });
 
 function BookPage() {
-  const navigate = useNavigate();
-
-  const handleNavigate = (target: NavTarget) => {
-    if (target === "LET'S WORK") {
-      navigate({ to: "/", hash: "contact" });
-    } else {
-      navigate({ to: "/" });
-    }
-  };
-
   return (
-    <main id="main" tabIndex={-1} className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#030014]">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="relative flex min-h-screen flex-col overflow-x-hidden bg-[var(--ground)]"
+    >
       <ParticleBackground />
-      <SiteHeader onNavigate={handleNavigate} />
 
-      <section className="relative z-10 flex-1 px-5 pt-32 pb-20 md:px-10 md:pt-40">
+      <section className="relative z-10 flex-1 px-5 pt-28 pb-20 md:px-10 md:pt-36">
         <div className="mx-auto max-w-5xl">
           <span className="font-mono text-xs tracking-widest text-[#FF3333]">
             FREE 15-MINUTE DISCOVERY CALL

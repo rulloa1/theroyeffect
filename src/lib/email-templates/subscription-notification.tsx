@@ -65,7 +65,8 @@ const Email = ({
 
 export const template = {
   component: Email,
-  subject: (data: Record<string, any>) => `Retainer ${data["event"] ?? "update"} — The Roy Effect`,
+  subject: (data: Record<string, unknown>) =>
+    `Retainer ${data["event"] ?? "update"} — The Roy Effect`,
   displayName: "Retainer notification",
   previewData: {
     event: "started",

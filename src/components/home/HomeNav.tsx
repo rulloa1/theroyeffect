@@ -17,8 +17,9 @@ function NavMark({ className }: { className: string }) {
 }
 
 const LINKS = [
-  { label: "Services", href: "#services", internal: false },
   { label: "Work", href: "/work", internal: true },
+  { label: "Services", href: "/services", internal: true },
+  { label: "Pricing", href: "/pricing", internal: true },
   { label: "About", href: "/about", internal: true },
   { label: "Contact", href: "#contact", internal: false },
 ] as const;
@@ -172,6 +173,9 @@ export function HomeNav() {
                 </a>
               ),
             )}
+            <Link to="/audit" onClick={() => setOpen(false)} className="!text-[var(--home-gold)]">
+              Free audit
+            </Link>
             <Link to="/brief" onClick={() => setOpen(false)} className="!text-[var(--home-red)]">
               Start a project
             </Link>

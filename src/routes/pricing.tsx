@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Logo } from "@/components/Logo";
 import { Toaster } from "@/components/ui/sonner";
+import { KineticHeading } from "@/components/cinematic/KineticHeading";
 import { Pricing } from "@/components/Pricing";
 import { PRICING_TIERS } from "@/lib/commerce-catalog";
 
@@ -46,15 +46,18 @@ export const Route = createFileRoute("/pricing")({
 function PricingPage() {
   const navigate = useNavigate();
   return (
-    <main id="main" tabIndex={-1} className="min-h-screen bg-[#030014]">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-[var(--ground)]">
       <Toaster />
-      <div className="mx-auto max-w-7xl px-5 pt-16 md:px-10 md:pt-24">
-        <Logo variant="compact" size="md" href="/" className="mb-10" />
-        <span className="font-mono text-xs tracking-widest text-[#FF3333]">PRICING</span>
-        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.9] text-white md:text-6xl">
-          What it costs to work together
-        </h1>
-        <p className="mt-5 max-w-2xl font-mono text-xs leading-relaxed text-white/60 md:text-sm">
+      <div className="mx-auto max-w-7xl px-5 pt-28 md:px-10 md:pt-36">
+        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
+          PRICING
+        </span>
+        <KineticHeading
+          text="What it costs to work together"
+          triggerOnMount
+          className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl"
+        />
+        <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           Fixed starting points for brand, web design, full design-and-build and ongoing retainers.
           Every project is scoped and priced in writing before it starts — pay a 50% deposit to hold
           a slot, or use the scope calculator for a custom page count.
@@ -62,13 +65,13 @@ function PricingPage() {
         <div className="mt-6">
           <Link
             to="/services"
-            className="font-mono text-xs tracking-widest text-[#DFBA73] underline underline-offset-4 hover:text-white"
+            className="inline-flex min-h-11 items-center font-mono text-xs font-bold tracking-widest text-[var(--gold)] underline underline-offset-4 hover:text-[var(--ink)]"
           >
             SEE WHAT EACH SERVICE INCLUDES →
           </Link>
         </div>
       </div>
-       <Pricing mode="checkout" onCommission={() => navigate({ to: "/book" })} />
+      <Pricing mode="checkout" onCommission={() => navigate({ to: "/book" })} />
     </main>
   );
 }

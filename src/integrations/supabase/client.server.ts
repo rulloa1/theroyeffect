@@ -37,17 +37,17 @@ function createSupabaseAdminClient() {
   const SUPABASE_SERVICE_ROLE_KEY = process.env["SUPABASE_SERVICE_ROLE_KEY"];
 
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-    const createMockBuilder = (): any => {
-      const builder: any = new Proxy(
+    const createMockBuilder = (): Record<string, unknown> => {
+      const builder: Record<string, unknown> = new Proxy(
         {},
         {
           get(_target, prop) {
             if (prop === "then") {
-              return (resolve: (val: any) => any) =>
+              return (resolve: (val: unknown) => unknown) =>
                 Promise.resolve({ data: [], error: null, count: 0 }).then(resolve);
             }
             if (prop === "catch") {
-              return (reject: (val: any) => any) =>
+              return (reject: (val: unknown) => unknown) =>
                 Promise.resolve({ data: [], error: null, count: 0 }).catch(reject);
             }
             if (prop === "single" || prop === "maybeSingle") {
@@ -55,7 +55,7 @@ function createSupabaseAdminClient() {
             }
             return () => builder;
           },
-        }
+        },
       );
       return builder;
     };

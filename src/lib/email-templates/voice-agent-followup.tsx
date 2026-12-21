@@ -44,7 +44,7 @@ const Email = ({ heading: title = "The Roy Effect", body, ctaLabel, ctaUrl }: Pr
 
 export const template = {
   component: Email,
-  subject: (data: Record<string, any>) => `${data?.["heading"] ?? "The Roy Effect"}`,
+  subject: (data: Record<string, unknown>) => `${data?.["heading"] ?? "The Roy Effect"}`,
   displayName: "Voice agent follow-up",
   previewData: {
     heading: "Your free audit request is in",

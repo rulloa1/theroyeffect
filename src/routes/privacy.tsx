@@ -1,6 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { createFileRoute } from "@tanstack/react-router";
 import { LEGAL_IDENTITY as L } from "@/lib/legal-identity";
 
 export const Route = createFileRoute("/privacy")({
@@ -29,28 +27,29 @@ export const Route = createFileRoute("/privacy")({
 
 function H({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mt-10 font-display text-xl uppercase tracking-tight text-white">{children}</h2>
+    <h2 className="mt-10 font-display text-xl uppercase tracking-tight text-[var(--ink)]">
+      {children}
+    </h2>
   );
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 font-mono text-sm leading-relaxed text-white/70">{children}</p>;
+  return (
+    <p className="mt-4 font-sans text-base leading-relaxed text-[var(--ink-muted)]">{children}</p>
+  );
 }
 
 function UL({ children }: { children: React.ReactNode }) {
   return (
-    <ul className="mt-4 list-disc space-y-2 pl-5 font-mono text-sm leading-relaxed text-white/70">
+    <ul className="mt-4 list-disc space-y-2 pl-5 font-sans text-base leading-relaxed text-[var(--ink-muted)]">
       {children}
     </ul>
   );
 }
 
 function PrivacyPage() {
-  const navigate = useNavigate();
-
   return (
-    <div className="min-h-screen bg-[#030014]">
-      <SiteHeader onNavigate={() => void navigate({ to: "/" })} />
+    <div className="min-h-screen bg-[var(--ground)]">
       <main id="main" tabIndex={-1} className="px-5 pb-16 pt-28 md:px-10 md:pt-36">
         <article className="mx-auto max-w-3xl">
           <h1 className="font-display text-4xl uppercase leading-[0.95] text-white md:text-6xl">
@@ -58,8 +57,8 @@ function PrivacyPage() {
           </h1>
 
           <P>
-            Last updated: {L.lastUpdated}. This policy explains how {L.legalName}, doing business
-            as {L.dba} (&quot;we&quot;, &quot;us&quot;), collects and uses information at {L.site}.
+            Last updated: {L.lastUpdated}. This policy explains how {L.legalName}, doing business as{" "}
+            {L.dba} (&quot;we&quot;, &quot;us&quot;), collects and uses information at {L.site}.
           </P>
 
           <H>Information we collect</H>
@@ -85,13 +84,13 @@ function PrivacyPage() {
           <H>Mobile information and text messages</H>
           <P>
             No mobile information will be shared with third parties or affiliates for marketing or
-            promotional purposes. All other categories exclude text messaging originator opt-in
-            data and consent; this information will not be shared with any third parties.
+            promotional purposes. All other categories exclude text messaging originator opt-in data
+            and consent; this information will not be shared with any third parties.
           </P>
           <P>
             We text you only where you have given consent. Message frequency varies. Message and
-            data rates may apply. Reply STOP to any message to opt out, or HELP for help. Opting
-            out of text messages does not affect email or phone contact.
+            data rates may apply. Reply STOP to any message to opt out, or HELP for help. Opting out
+            of text messages does not affect email or phone contact.
           </P>
 
           <H>Who we share information with</H>
@@ -110,10 +109,10 @@ function PrivacyPage() {
 
           <H>Keeping and deleting information</H>
           <P>
-            We keep information for as long as we are working together and for as long afterwards
-            as we need it for tax, legal, and record-keeping purposes. You may ask us to delete
-            your information at any time by emailing {L.email}, and we will do so unless we are
-            required to keep it.
+            We keep information for as long as we are working together and for as long afterwards as
+            we need it for tax, legal, and record-keeping purposes. You may ask us to delete your
+            information at any time by emailing {L.email}, and we will do so unless we are required
+            to keep it.
           </P>
 
           <H>Your choices</H>
@@ -141,7 +140,6 @@ function PrivacyPage() {
           </P>
         </article>
       </main>
-      <SiteFooter />
     </div>
   );
 }

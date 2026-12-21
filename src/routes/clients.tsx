@@ -61,24 +61,24 @@ function ClientsPage() {
   const signedIn = !loading && Boolean(user);
 
   return (
-    <main id="main" tabIndex={-1} className="min-h-screen bg-[#030014] px-5 pb-24 pt-28 text-white sm:px-8">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="min-h-screen bg-[var(--ground)] px-5 pb-24 pt-28 text-[var(--ink)] sm:px-8 md:pt-36"
+    >
       <div className="mx-auto max-w-4xl">
-        <div className="flex justify-center">
-          <Logo variant="stacked" size="md" href="/" />
-        </div>
-
-        <div className="mt-14 text-center">
-          <span className="font-mono text-[10px] tracking-widest text-[#DFBA73]">
+        <div className="text-center">
+          <span className="font-mono text-xs font-bold tracking-widest text-[var(--gold)]">
             CLIENT PORTAL
           </span>
-          <h1 className="mt-4 font-display text-5xl uppercase leading-[0.9] sm:text-6xl">
+          <h1 className="mt-4 font-display text-5xl uppercase leading-[0.95] sm:text-6xl">
             YOUR PROJECT,
             <br />
-            <span className="text-[#FF3333]">ONE DASHBOARD</span>
+            <span className="text-[var(--furnace)]">ONE DASHBOARD</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-xl font-mono text-sm leading-relaxed text-white/50">
-            Timelines, milestones, deliverables and invoices — everything about your project in
-            one private place. Sign in with the email address on your project.
+          <p className="mx-auto mt-5 max-w-xl font-sans text-base leading-relaxed text-[var(--ink-muted)]">
+            Timelines, milestones, deliverables and invoices — everything about your project in one
+            private place. Sign in with the email address on your project.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

@@ -1,16 +1,20 @@
 import { useEffect, useRef } from "react";
+import { useClientReducedMotion } from "@/components/cinematic/useClientReducedMotion";
+import { useMotionPaused } from "@/lib/motion-preference";
 
 const INTERACTIVE = "a, button, [role='button'], [data-cursor='hover']";
 
 /**
  * Desktop-only cursor: a dot that tracks exactly and a ring that trails.
  * Expands over interactive elements; `[data-magnetic]` elements lean toward
- * the pointer. Disabled for touch, coarse pointers and reduced motion.
+ * the pointer. Disabled for touch, coarse pointers, paused motion, and reduced motion.
  */
 export function CustomCursor() {
   const rootRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const reduced = useClientReducedMotion();
+  const paused = useMotionPaused();
 
   useEffect(() => {
     const root = rootRef.current;
@@ -18,9 +22,12 @@ export function CustomCursor() {
     const ring = ringRef.current;
     if (!root || !dot || !ring) return;
 
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduced) return;
+    const fineMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!fineMq.matches || reduced || paused) {
+      root.dataset["visible"] = "false";
+      document.documentElement.classList.remove("has-home-cursor");
+      return;
+    }
 
     document.documentElement.classList.add("has-home-cursor");
     const target = { x: -100, y: -100 };
@@ -78,7 +85,7 @@ export function CustomCursor() {
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.documentElement.classList.remove("has-home-cursor");
     };
-  }, []);
+  }, [paused, reduced]);
 
   return (
     <div ref={rootRef} className="home-cursor" aria-hidden="true" data-visible="false">

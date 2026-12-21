@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useClientReducedMotion } from "@/components/cinematic/useClientReducedMotion";
 import { useMotionPaused } from "@/lib/motion-preference";
 
@@ -49,10 +49,18 @@ export function Magnetic({ children, className = "" }: MagneticProps) {
   const rootRef = useRef<HTMLSpanElement>(null);
   const reduceMotion = useClientReducedMotion();
   const paused = useMotionPaused();
+  const [finePointer, setFinePointer] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    setFinePointer(mq.matches);
+    const onChange = () => setFinePointer(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
     if (!root || !finePointer || reduceMotion || paused) {
       root?.style.removeProperty("--magnetic-x");
       root?.style.removeProperty("--magnetic-y");
@@ -94,7 +102,7 @@ export function Magnetic({ children, className = "" }: MagneticProps) {
     };
 
     return subscribeToPointer(update);
-  }, [paused, reduceMotion]);
+  }, [finePointer, paused, reduceMotion]);
 
   return (
     <span

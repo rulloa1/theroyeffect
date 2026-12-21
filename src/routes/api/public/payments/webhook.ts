@@ -65,9 +65,11 @@ async function verifyEvent(
   return null;
 }
 
+import type { SupabaseClient } from "@supabase/supabase-js";
+
 /** Resolve an app user id from checkout metadata, falling back to email match. */
 async function resolveUserId(
-  supabaseAdmin: { from: (t: string) => any },
+  supabaseAdmin: SupabaseClient,
   metadataUserId: string | null | undefined,
   email: string | null | undefined,
 ): Promise<string | null> {

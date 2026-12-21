@@ -45,17 +45,32 @@ export function EmblemScroll() {
     let current = -1;
     let raf = 0;
     let lastActive = -1;
+    let disposed = false;
 
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const mobile = canvas.clientWidth < 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
       canvas.width = canvas.clientWidth * dpr;
       canvas.height = canvas.clientHeight * dpr;
       current = -1;
     };
 
+    const resolveReadyIndex = (target: number) => {
+      const direct = imgs[target];
+      if (direct && direct.complete && direct.naturalWidth) return target;
+      for (let offset = 1; offset < imgs.length; offset += 1) {
+        const back = imgs[target - offset];
+        if (back && back.complete && back.naturalWidth) return target - offset;
+        const fwd = imgs[target + offset];
+        if (fwd && fwd.complete && fwd.naturalWidth) return target + offset;
+      }
+      return -1;
+    };
+
     const draw = (idx: number) => {
-      const img = imgs[idx];
-      if (!img || !img.complete || !img.naturalWidth) return false;
+      const readyIdx = resolveReadyIndex(idx);
+      if (readyIdx === -1) return false;
+      const img = imgs[readyIdx]!;
       const cw = canvas.width;
       const ch = canvas.height;
       const mobile = canvas.clientWidth < 768;
@@ -72,6 +87,7 @@ export function EmblemScroll() {
 
     const tick = () => {
       raf = 0;
+      if (disposed) return;
       const r = section.getBoundingClientRect();
       const total = r.height - window.innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / (total || 1)));
@@ -84,11 +100,13 @@ export function EmblemScroll() {
       }
     };
     const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!disposed && !raf) raf = requestAnimationFrame(tick);
     };
 
-    imgs[0]!.onload = schedule;
-    imgs.forEach((i) => i.addEventListener("load", () => current === -1 && schedule()));
+    const onFirstLoad = () => {
+      if (current === -1) schedule();
+    };
+    imgs.forEach((i) => i.addEventListener("load", onFirstLoad));
     size();
     const ro = new ResizeObserver(() => {
       size();
@@ -98,9 +116,14 @@ export function EmblemScroll() {
     window.addEventListener("scroll", schedule, { passive: true });
     schedule();
     return () => {
+      disposed = true;
       ro.disconnect();
       window.removeEventListener("scroll", schedule);
       if (raf) cancelAnimationFrame(raf);
+      imgs.forEach((i) => {
+        i.removeEventListener("load", onFirstLoad);
+        if (!i.complete) i.src = "";
+      });
     };
   }, [still]);
 

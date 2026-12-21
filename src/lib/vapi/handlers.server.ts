@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { sendTemplateEmail } from "@/lib/email-templates/send-email";
 import {
@@ -24,9 +25,9 @@ import {
 
 const AUDIT_URL = `${SITE}/audit`;
 
-async function admin() {
+async function admin(): Promise<SupabaseClient> {
   const mod = await import("@/integrations/supabase/client.server");
-  return (mod as unknown as { supabaseAdmin: any }).supabaseAdmin;
+  return mod.supabaseAdmin as unknown as SupabaseClient;
 }
 
 async function notifyOwner(subjectLine: string, details: Record<string, string | undefined>) {
@@ -394,8 +395,40 @@ export async function logToolCall(entry: {
   }
 }
 
+export interface VapiCallMessage {
+  type?: string;
+  id?: string;
+  status?: string;
+  transcript?: string;
+  summary?: string;
+  recordingUrl?: string;
+  endedReason?: string;
+  startedAt?: string | number;
+  endedAt?: string | number;
+  messages?: unknown[];
+  toolCallList?: unknown[];
+  toolCalls?: unknown[];
+  tool_calls?: unknown[];
+  functionCall?: { name?: string; arguments?: unknown };
+  artifact?: {
+    transcript?: string;
+    summary?: string;
+    recordingUrl?: string;
+    messages?: unknown[];
+  };
+  call?: {
+    id?: string;
+    transcript?: string;
+    createdAt?: string | number;
+  };
+  [key: string]: unknown;
+}
+
 /** Persist status updates / end-of-call reports so admins can read the transcript later. */
-export async function recordCallEvent(message: any, callId: string | null) {
+export async function recordCallEvent(
+  message: VapiCallMessage | null | undefined,
+  callId: string | null,
+) {
   if (!callId) return;
   try {
     const db = await admin();
@@ -419,8 +452,8 @@ export async function recordCallEvent(message: any, callId: string | null) {
       row["recording_url"] = message?.recordingUrl ?? artifact?.recordingUrl;
     if (message?.endedReason) row["ended_reason"] = message.endedReason;
     if (Array.isArray(messages)) row["messages"] = messages;
-    if (message?.startedAt ?? message?.call?.createdAt)
-      row["started_at"] = new Date(message?.startedAt ?? message?.call?.createdAt).toISOString();
+    const startedRaw = message?.startedAt ?? message?.call?.createdAt;
+    if (startedRaw !== undefined) row["started_at"] = new Date(startedRaw).toISOString();
     if (isEnd) row["ended_at"] = new Date(message?.endedAt ?? Date.now()).toISOString();
 
     await db.from("voice_call_records").upsert(row, { onConflict: "vapi_call_id" });
