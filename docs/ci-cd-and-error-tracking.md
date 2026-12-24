@@ -16,8 +16,9 @@ mirror so deploys are reproducible outside Lovable.
 
 - `.github/workflows/ci.yml` — runs on every PR and push to `main`/`staging`:
   lint, typecheck, unit tests, production build.
-- `.github/workflows/deploy.yml` — runs on push to `staging` (staging worker) and
-  `main` (production worker), or manually via *Run workflow*. It repeats the
+- `.github/workflows/deploy.yml` — runs manually via *Run workflow* (pick
+  `staging` or `production`). It ran on every push to `staging`/`main` until the
+  secrets below were found missing; restore the push trigger once they exist. It repeats the
   quality gates, builds with `--mode <env>`, uploads source maps to Sentry, then
   deploys with `wrangler deploy --env <env>` (see `wrangler.toml`).
 

@@ -1,10 +1,10 @@
 name: Deploy
 
+# Manual only for now: the repository has no Cloudflare or Sentry secrets yet,
+# so running on every push to main/staging only produced red runs. Add the
+# secrets listed in docs/ci-cd-and-error-tracking.md, then put the push trigger
+# back (branches: staging, main) to deploy the Workers mirror automatically.
 on:
-  push:
-    branches:
-      - staging # -> staging worker
-      - main # -> production worker
   workflow_dispatch:
     inputs:
       target:
