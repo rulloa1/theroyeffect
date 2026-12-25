@@ -13,8 +13,13 @@ import { requireClientEnv } from "./src/lib/build/require-client-env";
 
 // Load non-VITE_ env vars into process.env for server-side code only.
 // These are NOT injected into the client bundle.
+// VITE_ vars must stay out: NODE_ENV is "production" for every build, and
+// process.env outranks .env files, so copying them would put the live Stripe key
+// from .env.production into staging and development builds.
 const serverEnv = loadEnv(process.env["NODE_ENV"] ?? "development", process.cwd(), "");
-Object.assign(process.env, serverEnv);
+for (const [name, value] of Object.entries(serverEnv)) {
+  if (!name.startsWith("VITE_")) process.env[name] = value;
+}
 
 export default defineConfig({
   tanstackStart: {
