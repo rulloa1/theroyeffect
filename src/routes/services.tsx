@@ -82,7 +82,7 @@ function ServicesPage() {
         />
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           Most businesses run on disconnected tools — a website here, an inbox there, follow-up in
-          someone&apos;s head. We design, build, and wire together conversion websites, AI voice and
+          someone&apos;s head. I design, build and wire together conversion websites, AI voice and
           chat agents, CRM pipelines, and workflow automation so every lead moves forward on its
           own.
         </p>
@@ -205,7 +205,7 @@ function ServicesPage() {
             PROCESS
           </span>
           <h2 className="mt-3 font-display text-3xl uppercase leading-none text-[var(--ink)] md:text-4xl">
-            How we build &amp; ship
+            How I build &amp; ship
           </h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-2">
             {PROCESS_STEPS.map((item) => (

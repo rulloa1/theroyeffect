@@ -9,7 +9,7 @@ import { CONTACT_EMAIL, LINKEDIN_URL, RESUME_URL, SITE_URL, X_URL } from "@/lib/
 
 const TITLE = "About Rory Ulloa — Houston Creative Director";
 const DESCRIPTION =
-  "Meet Rory Ulloa, a Houston creative director, UI/UX designer and no-code developer working solo with founders and service businesses.";
+  "Meet Rory Ulloa, a Houston designer and developer who builds websites, AI agents and automations, working solo with founders and service businesses.";
 
 const SOCIAL_URLS = [LINKEDIN_URL, X_URL].filter((url): url is string => url !== null);
 
@@ -17,7 +17,7 @@ const PERSON_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Rory Ulloa",
-  jobTitle: "Creative Director",
+  jobTitle: "Designer & Developer — Websites, AI & Automation",
   url: `${SITE_URL}/about`,
   address: {
     "@type": "PostalAddress",
@@ -164,7 +164,7 @@ function AboutPage() {
                 SPECIALIZING IN
               </dt>
               <dd className="mt-2 font-portfolio text-lg font-semibold text-foreground">
-                Creative development
+                Websites, AI agents and automation
               </dd>
             </div>
             <div className="p-5 lg:p-6">
@@ -173,11 +173,11 @@ function AboutPage() {
               </dt>
               <dd className="mt-2">
                 <Link
-                  to="/work/$slug"
-                  params={{ slug: "marlow-sons-cabinetry" }}
+                  to="/work"
+                  hash="power-genie"
                   className="inline-flex min-h-11 items-center gap-2 font-portfolio text-lg font-semibold text-foreground transition-colors hover:text-[#DFBA73]"
                 >
-                  View case study <ArrowUpRight className="size-4" />
+                  The Power Genie <ArrowUpRight className="size-4" />
                 </Link>
               </dd>
             </div>

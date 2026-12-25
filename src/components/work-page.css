@@ -78,14 +78,35 @@
   height: 100%;
   object-fit: cover;
 }
+/* Projects without a public screenshot get a typographic card, not a placeholder. */
 .real-work-placeholder {
   height: 100%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, var(--ground-raised), var(--ground-sunk));
-  color: var(--ink-faint);
+  min-height: 14rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 1.75rem;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 51, 51, 0.16), transparent 60%),
+    linear-gradient(145deg, var(--ground-raised), var(--ground-sunk));
+}
+.real-work-placeholder-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.real-work-placeholder-label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--furnace);
+}
+.real-work-concepts {
+  margin-top: 5rem;
 }
 .real-work-facts {
   display: grid;

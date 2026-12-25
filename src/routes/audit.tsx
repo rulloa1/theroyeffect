@@ -302,7 +302,7 @@ export function AuditPage() {
 
                 <div>
                   <label htmlFor="audit-email" className={LABEL_CLASS}>
-                    Your Work Email * (Where we send the audit)
+                    Your Work Email * (Where I send the audit)
                   </label>
                   <input
                     id="audit-email"
@@ -359,7 +359,7 @@ export function AuditPage() {
 
               <div>
                 <label htmlFor="audit-notes" className={LABEL_CLASS}>
-                  Any specific pages or competitors we should look at? (Optional)
+                  Any specific pages or competitors I should look at? (Optional)
                 </label>
                 <textarea
                   id="audit-notes"

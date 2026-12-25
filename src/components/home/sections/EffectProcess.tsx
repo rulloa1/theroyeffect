@@ -57,7 +57,7 @@ export function EffectProcess() {
               02 <b>/ The Effect</b>
             </p>
             <h2 id="effect-title" className="home-display home-section-title mt-5">
-              From stranger
+              From stranger{" "}
               <br />
               to customer.
             </h2>
