@@ -1,5 +1,12 @@
 # Environment files: current state and why they are still tracked
 
+> **Update, December 2026.** Commit `868a460` (September 23) deleted all four
+> env files, and the failure predicted below happened: the site built and
+> deployed, but portal sign-in returned "Supabase not configured". `.env` and
+> `.env.production` are now restored; `.env.development` and `.env.staging` are
+> not. `src/lib/build/require-client-env.ts` now fails the build when the
+> Supabase client variables are missing. The rest of this document predates that.
+
 ## What this change did
 
 Added an `.env*` ignore rule (with `!.env.example`) to `.gitignore`, plus
