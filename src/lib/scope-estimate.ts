@@ -71,7 +71,7 @@ export const PROJECT_TYPES: readonly ProjectType[] = [
     // Design + Build in the catalog.
     basePrice: 8000,
     baseDays: 25,
-    description: "Design through to a live, no-code build with everything wired up.",
+    description: "Design through to a live production build with everything wired up.",
     defaultPages: 5,
     maxPages: 15,
   },

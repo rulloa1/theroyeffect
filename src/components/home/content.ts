@@ -29,7 +29,7 @@ export const SCENES: SceneCopy[] = [
     index: "02",
     label: "Websites",
     lines: ["Websites that", "turn visitors", "into customers."],
-    body: ["Beautiful is only the beginning.", "We build digital experiences designed to convert."],
+    body: ["Beautiful is only the beginning.", "I build digital experiences designed to convert."],
   },
   {
     id: "ai",
@@ -176,11 +176,11 @@ export const FOUNDER = {
   role: "Founder, The Roy Effect",
   lines: ["Technology doesn't", "grow businesses."],
   lines2: ["People who know", "how to use it do."],
-  body: "The Roy Effect combines strategy, design, AI and automation to build businesses that operate differently.",
+  body: "I combine strategy, design, AI and automation to build businesses that run differently.",
 } as const;
 
 export const WHY = {
   heading: ["One connected", "ecosystem."],
-  body: "Most businesses run on tools that don't talk to each other — a website here, a CRM there, follow-up in someone's head. We connect them into one system, so every lead moves forward on its own.",
+  body: "Most businesses run on tools that don't talk to each other — a website here, a CRM there, follow-up in someone's head. I connect them into one system, so every lead moves forward on its own.",
   disconnected: ["Website", "Inbox", "Sheets", "Calendar", "CRM", "Invoices"],
 } as const;

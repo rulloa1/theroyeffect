@@ -85,8 +85,8 @@ export function HomeHero() {
         </h1>
 
         <p className="hh-sub">
-          Custom websites and digital experiences that bring your brand to life—with thoughtful
-          design, purposeful interactions, and a clear path for customers to connect.
+          I design and build custom websites, AI agents and automations that make your brand look
+          the part and keep every lead moving.
         </p>
 
         <div className="hh-ctas">
