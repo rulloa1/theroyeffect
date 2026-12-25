@@ -1,12 +1,12 @@
 /**
- * Slack alerting through the linked Slack connection (connector gateway).
+ * Slack alerting with a Slack bot token (needs the chat:write scope).
  * Used by automation jobs to mirror owner email alerts into a Slack channel.
  *
  * Channel is configured in private.automation_config.slack_channel_id
  * (defaults to #general). Failures are logged and swallowed so a Slack
  * outage never breaks the email alert path or the calling job.
  */
-const SLACK_GATEWAY = "https://connector-gateway.lovable.dev/slack/api";
+const SLACK_POST_MESSAGE = "https://slack.com/api/chat.postMessage";
 const DEFAULT_CHANNEL = "C0BQT25BW7Q"; // #general
 
 async function resolveChannelId(): Promise<string> {
@@ -31,10 +31,9 @@ export async function postSlackAlert(
   details: Record<string, string | number | undefined>,
 ): Promise<void> {
   try {
-    const lovableKey = process.env["LOVABLE_API_KEY"];
-    const connectionKey = process.env["SLACK_API_KEY"];
-    if (!lovableKey || !connectionKey) {
-      console.warn("[slack] alert skipped — Slack connection not linked");
+    const token = process.env["SLACK_BOT_TOKEN"];
+    if (!token) {
+      console.warn("[slack] alert skipped — SLACK_BOT_TOKEN not set");
       return;
     }
 
@@ -43,11 +42,10 @@ export async function postSlackAlert(
       .map(([key, value]) => `• *${key}:* ${value}`);
     const text = [`:rotating_light: *${title}*`, ...lines].join("\n");
 
-    const response = await fetch(`${SLACK_GATEWAY}/chat.postMessage`, {
+    const response = await fetch(SLACK_POST_MESSAGE, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${lovableKey}`,
-        "X-Connection-Api-Key": connectionKey,
+        Authorization: `Bearer ${token}`,
         "Content-Type": "application/json; charset=utf-8",
       },
       body: JSON.stringify({
@@ -62,7 +60,7 @@ export async function postSlackAlert(
     try {
       parsed = JSON.parse(body);
     } catch {
-      /* non-JSON gateway error */
+      /* non-JSON error page */
     }
     if (!response.ok || parsed.ok === false) {
       console.error(

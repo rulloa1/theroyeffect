@@ -32,7 +32,7 @@ Supported tool names: `capture_lead`, `create_audit_request`,
 | create_human_followup | `voice_followups` |
 | all | `voice_agent_logs` |
 
-Emails go through the existing Lovable email setup: the lead gets an approved
+Emails go through Resend: the lead gets an approved
 template (`voice-agent-followup`), Rory gets a notification
 (`voice-agent-notification`) at rory@theroyeffect.com.
 

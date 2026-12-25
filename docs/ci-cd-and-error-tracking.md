@@ -8,9 +8,9 @@
 | staging     | `staging` | `.env.staging`    | `staging`                  |
 | production  | `main`    | `.env.production` | `production`               |
 
-Lovable hosting remains primary (preview = staging, `theroyeffect.com` = production).
-The GitHub Actions pipeline additionally builds and deploys a Cloudflare Workers
-mirror so deploys are reproducible outside Lovable.
+The GitHub Actions pipeline builds the site and deploys it to Cloudflare Workers.
+`theroyeffect.com` still points at Lovable hosting until the cutover in
+`docs/leaving-lovable.md` is done.
 
 ## Workflows
 
@@ -31,7 +31,7 @@ under **Settings → Environments → staging / production** if the values diffe
 | ----------------------- | ----------------------------------------------------------- |
 | `CLOUDFLARE_API_TOKEN`  | Cloudflare dashboard → My Profile → API Tokens (Edit Workers) |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → Workers overview                      |
-| `SENTRY_DSN`            | Sentry → Project settings → Client Keys (public value)       |
+| `SENTRY_DSN` (optional) | Sentry → Project settings → Client Keys (public value)       |
 | `SENTRY_AUTH_TOKEN`     | Sentry → Settings → Auth Tokens (`project:releases` scope)    |
 | `SENTRY_ORG`            | Sentry org slug                                              |
 | `SENTRY_PROJECT`        | Sentry project slug                                          |

@@ -6,9 +6,7 @@
  * client engagement. Do not add client names, metrics, percentages, quotes or
  * testimonials to this file.
  */
-import cutAfterAsset from "@/assets/cut-after.webp.asset.json";
-import haleVerdeSite from "@/assets/hale-verde-site.webp.asset.json";
-import sabineCypressSite from "@/assets/sabine-cypress-site.webp.asset.json";
+import { MEDIA } from "@/assets/media";
 
 export type StudyBlock = { title: string; body: string };
 
@@ -89,7 +87,7 @@ export const WORK_STUDIES: WorkStudy[] = [
         body: "Copy edits, new services and new photos no longer require a developer.",
       },
     ],
-    image: cutAfterAsset.url,
+    image: MEDIA.cutAfter,
     imageAlt:
       "Redesigned Marlow & Sons homepage with a clear headline, booking button and shop illustration",
   },
@@ -149,7 +147,7 @@ export const WORK_STUDIES: WorkStudy[] = [
         body: "Type, measure and contrast now agree with what the practice sells.",
       },
     ],
-    image: haleVerdeSite.url,
+    image: MEDIA.haleVerdeSite,
     imageAlt:
       "Concept homepage for Hale & Verde: a full-bleed plate of a clad house at dusk under the headline Houses that answer the street they sit on, above a three-up project index",
   },
@@ -209,7 +207,7 @@ export const WORK_STUDIES: WorkStudy[] = [
         body: "Roast dates and availability change without a phone call.",
       },
     ],
-    image: sabineCypressSite.url,
+    image: MEDIA.sabineCypressSite,
     imageAlt:
       "Concept homepage for Sabine & Cypress: Every Tuesday, in small batches, beside three bags colour-coded by roast, with separate buttons for shoppers and wholesale cafés",
   },

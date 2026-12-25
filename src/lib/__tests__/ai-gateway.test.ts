@@ -36,22 +36,15 @@ const entry = (source: DraftingSource, model: MockLanguageModelV4): DraftingProv
 const input = { system: "sys", prompt: "hi" };
 
 describe("resolveDraftingChain", () => {
-  it("orders the paid gateway first, then no-training free tiers before the rest", () => {
+  it("puts providers that do not train on prompts before the rest", () => {
     const chain = resolveDraftingChain({
       OPENROUTER_API_KEY: "x",
       GOOGLE_API_KEY: "x",
       CLOUDFLARE_API_TOKEN: "x",
       CLOUDFLARE_ACCOUNT_ID: "acct",
       GROQ_API_KEY: "x",
-      LOVABLE_API_KEY: "x",
     });
-    expect(chain.map((p) => p.source)).toEqual([
-      "lovable",
-      "groq",
-      "cloudflare",
-      "google",
-      "openrouter",
-    ]);
+    expect(chain.map((p) => p.source)).toEqual(["groq", "cloudflare", "google", "openrouter"]);
   });
 
   it("skips providers without keys, and Cloudflare without an account id", () => {
@@ -63,16 +56,16 @@ describe("resolveDraftingChain", () => {
 describe("generateDraftText", () => {
   it("uses the first provider when it succeeds", async () => {
     const result = await generateDraftText(input, [
-      entry("lovable", ok("hello")),
-      entry("groq", ok("nope")),
+      entry("groq", ok("hello")),
+      entry("google", ok("nope")),
     ]);
-    expect(result).toEqual({ text: "hello", model: "lovable-model", source: "lovable" });
+    expect(result).toEqual({ text: "hello", model: "groq:groq-model", source: "groq" });
   });
 
-  it("falls through to the next provider when Lovable credits run out", async () => {
+  it("falls through to the next provider when credits run out", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const result = await generateDraftText(input, [
-      entry("lovable", failing(402)),
+      entry("google", failing(402)),
       entry("groq", failing(429)),
       entry("cloudflare", ok("drafted")),
     ]);
@@ -81,7 +74,7 @@ describe("generateDraftText", () => {
       model: "cloudflare:cloudflare-model",
       source: "cloudflare",
     });
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining("lovable 402, groq 429"));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("google 402, groq 429"));
     warn.mockRestore();
   });
 
@@ -95,7 +88,7 @@ describe("generateDraftText", () => {
 
   it("throws with the primary provider's status when every provider fails", async () => {
     await expect(
-      generateDraftText(input, [entry("lovable", failing(402)), entry("groq", failing(500))]),
+      generateDraftText(input, [entry("google", failing(402)), entry("groq", failing(500))]),
     ).rejects.toMatchObject({
       status: 402,
       message: expect.stringContaining("All AI providers failed"),

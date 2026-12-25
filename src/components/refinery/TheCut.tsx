@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useClientReducedMotion } from "@/components/cinematic/useClientReducedMotion";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import afterAsset from "@/assets/cut-after.webp.asset.json";
-import beforeAsset from "@/assets/cut-before.webp.asset.json";
+import { MEDIA } from "@/assets/media";
 
 const DEFAULT_SEAM = 50;
 const CUT_WORDS = ["Better", "Sharper", "Clearer"] as const;
@@ -185,7 +184,7 @@ export function TheCut() {
           }}
         >
           <img
-            src={beforeAsset.url}
+            src={MEDIA.cutBefore}
             alt="Before: dated Marlow & Sons Cabinetry homepage with a stock slider and blue navigation bar"
             width={1440}
             height={900}
@@ -199,7 +198,7 @@ export function TheCut() {
             style={{ clipPath: `inset(0 0 0 ${seam}%)` }}
           >
             <img
-              src={afterAsset.url}
+              src={MEDIA.cutAfter}
               alt="After: redesigned Marlow & Sons homepage with a clear headline, booking button and shop illustration"
               width={1440}
               height={900}

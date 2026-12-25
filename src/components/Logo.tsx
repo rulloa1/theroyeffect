@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/roy-effect-logo-192.webp.asset.json";
+import { MEDIA } from "@/assets/media";
 
 export interface LogoProps {
   variant?: "mark" | "compact" | "full" | "stacked" | "responsive";
@@ -27,7 +27,7 @@ export function LogoMark({
   return (
     <span className={`relative inline-flex shrink-0 items-center justify-center ${className}`}>
       <img
-        src={logoAsset.url}
+        src={MEDIA.logo}
         alt=""
         width={192}
         height={192}

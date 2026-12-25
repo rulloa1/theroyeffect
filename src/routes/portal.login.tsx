@@ -5,7 +5,6 @@ import { z } from "zod";
 import { LockKeyhole, Mail } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/hooks/useAuth";
 import { Logo } from "@/components/Logo";
 
@@ -108,9 +107,11 @@ function PortalLoginPage() {
 
   const google = async () => {
     try {
-      await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: `${window.location.origin}/portal/login`,
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/portal/login` },
       });
+      if (error) throw error;
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Google sign-in failed");
     }
