@@ -8,11 +8,23 @@ and keep the Lovable project until the last one: it holds the current database.
 
 ## 1. Database
 
-1. In Lovable, export the database, including the login accounts (`auth.users`).
-2. Create a Supabase project you own and apply `supabase/migrations`.
-3. Import the data. Compare row counts, and test one existing client's login.
-4. Copy `private.automation_config.cron_token` across, and schedule
-   `private.trigger_gsc_index_watch()`: its schedule is not in any migration.
+Checked read-only on December 24, 2026: PostgreSQL 17, 15 MB, 27 public tables, 3 login
+accounts (1 with a password, 2 with Google), and 1 private storage bucket (`brief-pdfs`)
+holding 2 files.
+
+1. Create a Supabase project you own.
+2. Restore a full dump of the current database into it: the `public` and `private` schemas,
+   `auth.users` and `auth.identities`, and the `on_auth_user_created` trigger on `auth.users`.
+   Do **not** rebuild it from `supabase/migrations`. The live database and that folder have
+   drifted apart: for example, `project_approvals` and the `daily-leads-search` job are not in it.
+3. Turn on the `pg_cron` and `pg_net` extensions and recreate the four scheduled jobs:
+   `daily-leads-search` (`0 13 * * *`), `followup-autopilot-hourly` (`17 * * * *`),
+   `prospect-crm-sync-hourly` (`47 * * * *`) and `gsc-index-watch-48h` (`23 6 */2 * *`).
+   Keep them off until the switch, or both databases will send follow-ups.
+4. Copy the `brief-pdfs` files, then apply the migrations the live database never got:
+   `20260909073000` (no double-booked calls), `20260909074000` (form rate limiting),
+   `20260917200000` (delivery emails; also creates a daily job) and `20261225050000` (job
+   addresses). Compare row counts, and test one existing client's login.
 5. Under Authentication → URL Configuration, set the site URL to
    `https://theroyeffect.com` and allow `/portal/login`, `/portal`, `/auth` and `/account`
    on that domain and on the test address.
