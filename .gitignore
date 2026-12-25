@@ -18,10 +18,9 @@ dist-ssr
 
 # Environment files
 #
-# NOTE: .env, .env.development, .env.staging and .env.production are ALREADY
-# tracked. A .gitignore rule does not untrack a file, so these four keep being
-# committed and the build keeps working. See docs/env-handling.md for why they
-# have not been removed and what has to happen first.
+# NOTE: .env and .env.production are tracked on purpose. They hold only public,
+# browser-bundled values, and the build needs them: deleting them breaks sign-in.
+# See docs/env-handling.md before removing them.
 #
 # What this rule DOES do: stop any NEW env file (.env.local, .env.secrets, a
 # colleague's scratch copy) from being committed by accident. Server-side code
@@ -30,6 +29,8 @@ dist-ssr
 # process.env, so one pasted secret would otherwise land in git silently.
 .env*
 !.env.example
+!.env
+!.env.production
 
 # Wrangler / Cloudflare
 .wrangler/
