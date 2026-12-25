@@ -1,10 +1,11 @@
 import { sendTemplateEmail } from "@/lib/email-templates/send-email";
+import { getSearchConsoleToken } from "@/lib/gsc/service-account.server";
 import { OWNER_EMAIL } from "@/utils/booking.server";
 
 /**
  * Search Console index watch.
  * Every run re-reads URL Inspection data for the watched guide URLs through
- * the linked Search Console connection and emails the owner when a URL moves
+ * a Google service account and emails the owner when a URL moves
  * up the discoverability ladder (unknown -> discovered/crawled -> indexed).
  *
  * Job-safety rules: bounded work (fixed URL list), single-flight lease,
@@ -13,7 +14,6 @@ import { OWNER_EMAIL } from "@/utils/booking.server";
 export const JOB_KEY = "gsc_index_watch";
 const LEASE_MINUTES = 5;
 const SITE_TARGET = "https://theroyeffect.com/";
-const GATEWAY = "https://connector-gateway.lovable.dev/google_search_console";
 
 export const WATCHED_URLS = [
   "https://theroyeffect.com/guides/website-audit-checklist",
@@ -60,26 +60,13 @@ async function admin() {
   return supabaseAdmin as any;
 }
 
-function gatewayHeaders() {
-  const lovableKey = process.env["LOVABLE_API_KEY"];
-  const connectionKey = process.env["GOOGLE_SEARCH_CONSOLE_API_KEY"];
-  if (!lovableKey) throw new Error("Missing LOVABLE_API_KEY");
-  if (!connectionKey) {
-    throw new Error(
-      "Missing GOOGLE_SEARCH_CONSOLE_API_KEY — link the Search Console connection to this project.",
-    );
-  }
-  return {
-    Authorization: `Bearer ${lovableKey}`,
-    "X-Connection-Api-Key": connectionKey,
-    "Content-Type": "application/json",
-  };
-}
-
-async function gscFetch(path: string, init?: RequestInit): Promise<unknown> {
-  const response = await fetch(`${GATEWAY}${path}`, {
+async function gscFetch(url: string, init?: RequestInit): Promise<unknown> {
+  const response = await fetch(url, {
     ...init,
-    headers: { ...gatewayHeaders(), ...(init?.headers ?? {}) },
+    headers: {
+      Authorization: `Bearer ${await getSearchConsoleToken()}`,
+      "Content-Type": "application/json",
+    },
   });
   if (!response.ok) {
     const body = await response.text();
@@ -106,7 +93,7 @@ function coversTarget(siteUrl: string, target: URL) {
 
 /** Resolves the verified property for the site at runtime; never hardcodes one. */
 async function resolveSiteUrl(): Promise<string> {
-  const data = (await gscFetch("/webmasters/v3/sites")) as {
+  const data = (await gscFetch("https://www.googleapis.com/webmasters/v3/sites")) as {
     siteEntry?: { siteUrl: string; permissionLevel?: string }[];
   };
   const target = new URL(SITE_TARGET);
@@ -135,10 +122,13 @@ interface InspectionResult {
 }
 
 async function inspectUrl(siteUrl: string, url: string): Promise<InspectionResult> {
-  const data = (await gscFetch("/v1/urlInspection/index:inspect", {
-    method: "POST",
-    body: JSON.stringify({ inspectionUrl: url, siteUrl }),
-  })) as { inspectionResult?: { indexStatusResult?: Record<string, string> } };
+  const data = (await gscFetch(
+    "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+    {
+      method: "POST",
+      body: JSON.stringify({ inspectionUrl: url, siteUrl }),
+    },
+  )) as { inspectionResult?: { indexStatusResult?: Record<string, string> } };
   const r = data.inspectionResult?.indexStatusResult ?? {};
   return {
     verdict: r["verdict"] ?? "",
@@ -312,7 +302,7 @@ export async function runIndexWatch(runner: string): Promise<IndexWatchResult> {
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    // 401/402/403 from the gateway are terminal until config changes: pause the job.
+    // 401/402/403 from Google are terminal until config changes: pause the job.
     const pause = error instanceof GscApiError && [401, 402, 403].includes(error.status);
     // Persist whatever URL progress was made before the failure.
     await db

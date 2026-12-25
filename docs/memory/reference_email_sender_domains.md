@@ -1,14 +1,13 @@
 ---
 name: email-sender-domains
-description: Transactional email sends from notify.theroyeffect.com; the From header shows theroyeffect.com.
+description: Transactional email sends through Resend from noreply@theroyeffect.com.
 metadata:
   type: reference
 ---
 
-Transactional email goes through `@lovable.dev/email-js` (`sendLovableEmail`), reading `LOVABLE_API_KEY` server-side.
+Transactional email goes through the Resend API, reading `RESEND_API_KEY` server-side.
 
-- `SENDER_DOMAIN` = `notify.theroyeffect.com` — the **verified sender subdomain**, which must match the subdomain delegated to Lovable's nameservers. Never use the root domain here.
-- `FROM_DOMAIN` = `theroyeffect.com` — cosmetic only, the domain shown in the `From:` header.
-- Site name baked in as "The Roy Effect".
+- From: `The Roy Effect <noreply@theroyeffect.com>`
+- `theroyeffect.com` must be a verified sending domain in Resend, or every send fails with a 403.
 
 *Source: src/lib/email-templates/send-email.ts*

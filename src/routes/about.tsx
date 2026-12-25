@@ -3,7 +3,7 @@ import { ArrowUpRight, Linkedin, Mail, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import portraitAsset from "@/assets/rory-portrait-clean.webp.asset.json";
+import { MEDIA } from "@/assets/media";
 import { PRICING_TIERS } from "@/lib/commerce-catalog";
 import { CONTACT_EMAIL, LINKEDIN_URL, RESUME_URL, SITE_URL, X_URL } from "@/lib/site";
 
@@ -135,7 +135,7 @@ function AboutPage() {
 
           <div className="relative order-3 min-h-[24rem] overflow-hidden border-t border-border lg:min-h-0 lg:border-l lg:border-t-0">
             <img
-              src={portraitAsset.url}
+              src={MEDIA.portrait}
               alt="Rory Ulloa, creative director in Houston"
               width={896}
               height={1078}

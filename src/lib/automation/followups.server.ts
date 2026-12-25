@@ -318,7 +318,7 @@ export async function generateDraft(candidate: Candidate): Promise<GeneratedDraf
       throw new AiGatewayBlockedError(
         status,
         status === 402
-          ? "AI credits exhausted — top up credits in Lovable to resume drafting."
+          ? "AI credits exhausted — top up the AI provider account to resume drafting."
           : "AI access is blocked by workspace policy.",
       );
     }

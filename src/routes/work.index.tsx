@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus, ArrowUpRight } from "lucide-react";
-import powerGenieImage from "@/assets/power-genie-og.jpg.asset.json";
+import { MEDIA } from "@/assets/media";
 import { SITE_URL } from "@/lib/site";
 import "@/components/work-page.css";
 
@@ -22,7 +22,7 @@ const PROJECTS = [
     status:
       "Live. In progress: Smart Meter Texas usage lookup (homeowner approves sharing, usage saved to Supabase) and an AI voice agent that calls new leads.",
     link: "https://thepowergenie.theroyeffect.com",
-    image: powerGenieImage.url,
+    image: MEDIA.powerGenie,
   },
   {
     index: "02",

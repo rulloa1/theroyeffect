@@ -1,15 +1,17 @@
 ---
 name: ai-provider-order
-description: Drafting prefers the Lovable AI Gateway and falls back to direct Gemini only when the gateway key is absent.
+description: Drafting tries Groq, Cloudflare, Gemini, then OpenRouter, using whichever have keys configured.
 metadata:
   type: reference
 ---
 
-`src/lib/ai-gateway.server.ts` is server-only and resolves the drafting provider in a fixed order:
+`src/lib/ai-gateway.server.ts` is server-only and tries each configured provider in order until one succeeds:
 
-1. **Lovable AI Gateway** — `https://ai.gateway.lovable.dev/v1`, authenticated with a `Lovable-API-Key` header. Preferred for reliability and current models.
-2. **Direct Gemini** — `https://generativelanguage.googleapis.com/v1beta/openai/`, used **only** when the gateway key is absent.
+1. **Groq** — `GROQ_API_KEY`
+2. **Cloudflare Workers AI** — `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`
+3. **Gemini** — `GOOGLE_API_KEY`
+4. **OpenRouter** — `OPENROUTER_API_KEY`
 
-Both go through `@ai-sdk/openai-compatible`. Never import this module from client code.
+Providers that don't train on prompts come first, because drafts carry client details.
 
 *Source: src/lib/ai-gateway.server.ts*

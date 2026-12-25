@@ -92,14 +92,14 @@
       "iconSlug": "cloudflare"
     },
     {
-      "id": "app:lovable",
-      "label": "Lovable",
+      "id": "app:resend",
+      "label": "Resend",
       "kind": "api",
       "access": "both",
       "status": "live",
-      "desc": "Editor sync, transactional email, AI gateway",
-      "links": [".lovable", "src/lib/ai-gateway.server.ts", "src/lib/email-templates/send-email.ts"],
-      "iconSlug": "lovable"
+      "desc": "Transactional email",
+      "links": ["src/lib/email-templates/send-email.ts"],
+      "iconSlug": "resend"
     },
     {
       "id": "app:github-actions",
@@ -117,7 +117,7 @@
       "kind": "api",
       "access": "both",
       "status": "fallback",
-      "desc": "Direct OpenAI-compatible endpoint - used only if the Lovable gateway key is absent",
+      "desc": "Direct OpenAI-compatible endpoint - one of the drafting providers",
       "links": ["src/lib/ai-gateway.server.ts"],
       "iconSlug": "gemini"
     },
@@ -128,7 +128,7 @@
       "access": "both",
       "status": "live",
       "desc": "This site's OWN MCP server at /mcp - services, pricing, inquiries (OAuth via Supabase)",
-      "links": [".lovable/mcp/manifest.json", "src/routes/mcp.ts", "src/lib/mcp"],
+      "links": ["src/routes/mcp.ts", "src/lib/mcp"],
       "iconSlug": "mcp"
     }
   ]

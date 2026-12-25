@@ -1,9 +1,9 @@
 name: Deploy
 
-# Manual only for now: the repository has no Cloudflare or Sentry secrets yet,
+# Manual only for now: the repository has no Cloudflare secrets yet,
 # so running on every push to main/staging only produced red runs. Add the
 # secrets listed in docs/ci-cd-and-error-tracking.md, then put the push trigger
-# back (branches: staging, main) to deploy the Workers mirror automatically.
+# back (branches: staging, main) to deploy the Worker automatically.
 on:
   workflow_dispatch:
     inputs:
@@ -79,13 +79,11 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --env ${{ env.TARGET_ENV }}
-          secrets: |
-            SENTRY_DSN
-            APP_RELEASE
-        env:
-          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
-          APP_RELEASE: ${{ github.sha }}
+          # Sentry is optional: an empty SENTRY_DSN just leaves reporting off.
+          command: >-
+            deploy --env ${{ env.TARGET_ENV }}
+            --var APP_RELEASE:${{ github.sha }}
+            ${{ secrets.SENTRY_DSN && format('--var SENTRY_DSN:{0}', secrets.SENTRY_DSN) || '' }}
 
       - name: Mark Sentry release as deployed
         if: ${{ env.SENTRY_AUTH_TOKEN != '' }}

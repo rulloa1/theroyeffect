@@ -4,7 +4,6 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/hooks/useAuth";
 import { Logo } from "@/components/Logo";
 
@@ -91,9 +90,13 @@ function AuthPage() {
 
   const google = async () => {
     try {
-      await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: window.location.origin,
+      const redirectTo = new URL("/auth", window.location.origin);
+      if (next) redirectTo.searchParams.set("next", next);
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: redirectTo.href },
       });
+      if (error) throw error;
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Google sign-in failed");
     }

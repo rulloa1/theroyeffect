@@ -1,18 +1,12 @@
 import * as React from "react";
 import { render } from "@react-email/render";
-import { EmailAPIError, sendLovableEmail } from "@lovable.dev/email-js";
 import { TEMPLATES } from "./registry";
 
-// Server-only: reads LOVABLE_API_KEY. Never import from client components.
+// Server-only: reads RESEND_API_KEY. Never import from client components.
 
-// Configuration baked in at scaffold time
-const SITE_NAME = "The Roy Effect";
-// SENDER_DOMAIN is the verified sender subdomain FQDN (e.g., "notify.example.com").
-// It MUST match the subdomain delegated to Lovable's nameservers. NEVER use the root domain.
-const SENDER_DOMAIN = "notify.theroyeffect.com";
-// FROM_DOMAIN is the domain shown in the From: header (e.g., "example.com").
-// Can be the root domain when display_from_root is enabled — this is cosmetic only.
-const FROM_DOMAIN = "theroyeffect.com";
+const RESEND_ENDPOINT = "https://api.resend.com/emails";
+// theroyeffect.com must be a verified sending domain in Resend.
+const FROM = "The Roy Effect <noreply@theroyeffect.com>";
 
 export type SendTemplateEmailResult =
   { sent: true } | { sent: false; reason: "recipient_suppressed" };
@@ -24,21 +18,31 @@ export interface SendTemplateEmailOptions {
   replyTo?: string;
 }
 
+export class EmailSendError extends Error {
+  constructor(
+    public readonly status: number,
+    message: string,
+  ) {
+    super(message);
+    this.name = "EmailSendError";
+  }
+}
+
 /**
- * Renders a registered template and sends it through Lovable's managed email
- * API. Suppression, retries, and rate limits are enforced by Lovable
- * server-side. A suppressed recipient is an expected outcome
- * ({ sent: false }); any other failure throws — EmailAPIError exposes
- * .code and .status for branching.
+ * Renders a registered template and sends it through Resend. Throws
+ * EmailSendError when Resend rejects the request.
+ *
+ * Resend applies its suppression list after accepting a message, so a
+ * suppressed address shows up in the Resend dashboard, not as `sent: false`.
  */
 export async function sendTemplateEmail(
   templateName: string,
   to: string,
   options: SendTemplateEmailOptions = {},
 ): Promise<SendTemplateEmailResult> {
-  const apiKey = process.env["LOVABLE_API_KEY"];
+  const apiKey = process.env["RESEND_API_KEY"];
   if (!apiKey) {
-    throw new Error("LOVABLE_API_KEY is not configured");
+    throw new Error("RESEND_API_KEY is not configured");
   }
 
   const template = TEMPLATES[templateName];
@@ -62,27 +66,29 @@ export async function sendTemplateEmail(
   const subject =
     typeof template.subject === "function" ? template.subject(templateData) : template.subject;
 
-  try {
-    await sendLovableEmail(
-      {
-        to: recipient,
-        from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
-        sender_domain: SENDER_DOMAIN,
-        subject,
-        html,
-        text,
-        purpose: "transactional",
-        label: templateName,
-        idempotency_key: options.idempotencyKey || crypto.randomUUID(),
-        ...(options.replyTo ? { reply_to: options.replyTo } : {}),
-      },
-      { apiKey, sendUrl: process.env["LOVABLE_SEND_URL"] },
+  const response = await fetch(RESEND_ENDPOINT, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": options.idempotencyKey || crypto.randomUUID(),
+    },
+    body: JSON.stringify({
+      from: FROM,
+      to: [recipient],
+      subject,
+      html,
+      text,
+      ...(options.replyTo ? { reply_to: [options.replyTo] } : {}),
+    }),
+  });
+
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new EmailSendError(
+      response.status,
+      `Resend rejected "${templateName}" [${response.status}]: ${detail.slice(0, 300)}`,
     );
-  } catch (error) {
-    if (error instanceof EmailAPIError && error.code === "recipient_suppressed") {
-      return { sent: false, reason: "recipient_suppressed" };
-    }
-    throw error;
   }
 
   return { sent: true };

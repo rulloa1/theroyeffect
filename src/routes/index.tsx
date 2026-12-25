@@ -5,7 +5,7 @@ import homeExperienceCss from "@/components/home/home-experience.css?url";
 import homeExperienceMotionCss from "@/components/home/home-experience-motion.css?url";
 import homeSectionsCss from "@/components/home/home-sections.css?url";
 import { SITE_URL } from "@/lib/site";
-import ogImageAsset from "@/assets/og-preview.jpg.asset.json";
+import { MEDIA } from "@/assets/media";
 import { HomeNav } from "@/components/home/HomeNav";
 import { CustomCursor } from "@/components/home/CustomCursor";
 import { HomeHero } from "@/components/home/HomeHero";
@@ -17,7 +17,7 @@ import { WhyEcosystem } from "@/components/home/sections/WhyEcosystem";
 import { Founder } from "@/components/home/sections/Founder";
 import { FinalCTA } from "@/components/home/sections/FinalCTA";
 
-const OG_IMAGE = `${SITE_URL}${ogImageAsset.url}`;
+const OG_IMAGE = `${SITE_URL}${MEDIA.ogPreview}`;
 const TITLE = "The Roy Effect — Websites, AI & Automation | Stand Out Online";
 const DESCRIPTION =
   "The Roy Effect builds conversion-focused websites, AI agents and business automation that turn attention into customers. Strategy, websites, AI, automation and growth — based in Houston, working nationwide.";

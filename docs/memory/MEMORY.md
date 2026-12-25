@@ -29,8 +29,8 @@ fact needs rich structure (a table, a Why, several links).
 - [Ghl Lead Sync](reference_ghl_lead_sync.md) — 2026-09-15 Inbound leads sync to GoHighLevel through a workflow webhook; unset secret skips the sync silently.
 - [Lovable Git Rule](reference_lovable_git_rule.md) — 2026-09-15 Never rewrite published git history — this repo is Lovable-connected and rewriting loses project history.
 - [Site Mcp Server](reference_site_mcp_server.md) — 2026-09-15 The site hosts its own MCP server at /mcp, OAuth-protected through Supabase auth.
-- [Ai Provider Order](reference_ai_provider_order.md) — 2026-09-15 Drafting prefers the Lovable AI Gateway and falls back to direct Gemini only when the gateway key is absent.
-- [Email Sender Domains](reference_email_sender_domains.md) — 2026-09-15 Transactional email sends from notify.theroyeffect.com; the From header shows theroyeffect.com.
+- [Ai Provider Order](reference_ai_provider_order.md) — 2026-09-15 Drafting tries Groq, Cloudflare, Gemini, then OpenRouter, using whichever have keys configured.
+- [Email Sender Domains](reference_email_sender_domains.md) — 2026-09-15 Transactional email sends through Resend from noreply@theroyeffect.com.
 - [Branch Cleanup](reference_branch_cleanup.md) — 2026-09-20 Merged branches cannot be deleted from a Claude Code remote session: the egress proxy answers git ref delet...
 - [Env Files Tracked](reference_env_files_tracked.md) — 2026-09-17 Env files (.env, .env.development, .env.staging, .env.production) are tracked in git on purpose for now: Vi...
 

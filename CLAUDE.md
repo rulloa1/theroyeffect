@@ -1,8 +1,8 @@
 # theroyeffect — workspace map
 
 Marketing site + client portal for The Roy Effect. TanStack Start (React 19, Vite,
-Tailwind v4), Supabase for data/auth/cron, deployed to Lovable hosting **and**
-Cloudflare Workers. See `AGENTS.md` for the Lovable git rules — they are binding.
+Tailwind v4), Supabase for data/auth/cron, moving from Lovable hosting to
+Cloudflare Workers (`docs/leaving-lovable.md`). See `AGENTS.md` for the Lovable git rules — they are binding.
 
 ## Layout
 
@@ -11,7 +11,7 @@ Cloudflare Workers. See `AGENTS.md` for the Lovable git rules — they are bindi
 | `src/routes/` | Pages and API endpoints (file-based routing) |
 | `src/components/` | UI — `portal/` and `admin/` are the authenticated surfaces |
 | `src/lib/` | Server and shared logic, one folder per domain |
-| `src/integrations/` | Supabase / Firebase / Lovable clients |
+| `src/integrations/` | Supabase / Firebase clients |
 | `supabase/migrations/` | Schema **and** the pg_cron schedules |
 | `docs/` | Voice agent spec, CI/error-tracking, Vapi setup |
 | `docs/memory/` | The memory index and one-fact-per-file notes |

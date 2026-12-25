@@ -1,17 +1,7 @@
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { generateText, RetryError } from "ai";
 
-/**
- * Server-only: builds the Lovable AI Gateway provider.
- * Never import this from client code.
- */
-export function createLovableAiGatewayProvider(apiKey: string) {
-  return createOpenAICompatible({
-    name: "lovable",
-    baseURL: "https://ai.gateway.lovable.dev/v1",
-    headers: { "Lovable-API-Key": apiKey },
-  });
-}
+// Server-only: never import this module from client code.
 
 /** Direct Google Gemini provider via its OpenAI-compatible endpoint. */
 export function createGeminiProvider(apiKey: string) {
@@ -22,7 +12,7 @@ export function createGeminiProvider(apiKey: string) {
   });
 }
 
-export type DraftingSource = "lovable" | "groq" | "cloudflare" | "google" | "openrouter";
+export type DraftingSource = "groq" | "cloudflare" | "google" | "openrouter";
 
 export interface DraftingProvider {
   source: DraftingSource;
@@ -34,10 +24,10 @@ export interface DraftingProvider {
 type Env = Record<string, string | undefined>;
 
 /**
- * Ordered provider chain for drafting jobs: the paid Lovable AI Gateway first,
- * then free-tier providers whose keys are configured. Free tiers that don't
- * train on prompts (Groq, Cloudflare) come before those that may (Gemini free
- * tier, OpenRouter's free models), since drafts carry client details.
+ * Ordered provider chain for drafting jobs, using whichever providers have keys
+ * configured. Those that don't train on prompts (Groq, Cloudflare) come before
+ * those that may (Gemini free tier, OpenRouter's free models), since drafts
+ * carry client details.
  */
 export function resolveDraftingChain(env: Env = process.env): DraftingProvider[] {
   const chain: DraftingProvider[] = [];
@@ -48,13 +38,6 @@ export function resolveDraftingChain(env: Env = process.env): DraftingProvider[]
       provider: createOpenAICompatible({ name: source, baseURL, apiKey }),
     });
 
-  if (env["LOVABLE_API_KEY"]) {
-    chain.push({
-      source: "lovable",
-      model: "google/gemini-3.8-flash",
-      provider: createLovableAiGatewayProvider(env["LOVABLE_API_KEY"]),
-    });
-  }
   if (env["GROQ_API_KEY"]) {
     add("groq", "openai/gpt-oss-120b", "https://api.groq.com/openai/v1", env["GROQ_API_KEY"]);
   }
@@ -105,7 +88,7 @@ export function statusFromAiError(error: unknown): number | null {
 /**
  * Generates text by walking the provider chain until one succeeds. When every
  * provider fails, the thrown error carries the first provider's HTTP status so
- * callers' 402/403 handling still reflects the primary (Lovable) account.
+ * callers' 402/403 handling reflects the preferred account.
  */
 export async function generateDraftText(
   input: { system: string; prompt: string },
@@ -113,7 +96,7 @@ export async function generateDraftText(
 ): Promise<{ text: string; model: string; source: DraftingSource }> {
   if (chain.length === 0) {
     throw new Error(
-      "No AI provider configured: set LOVABLE_API_KEY or a free-tier key (GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, GOOGLE_API_KEY, OPENROUTER_API_KEY)",
+      "No AI provider configured: set GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, GOOGLE_API_KEY or OPENROUTER_API_KEY",
     );
   }
 
@@ -135,7 +118,7 @@ export async function generateDraftText(
       }
       return {
         text,
-        model: entry.source === "lovable" ? entry.model : `${entry.source}:${entry.model}`,
+        model: `${entry.source}:${entry.model}`,
         source: entry.source,
       };
     } catch (error) {
