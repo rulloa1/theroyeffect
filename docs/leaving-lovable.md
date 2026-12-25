@@ -8,7 +8,7 @@ and keep the Lovable project until the last one: it holds the current database.
 
 ## 1. Database
 
-Checked read-only on December 24, 2026: PostgreSQL 17, 15 MB, 27 public tables, 3 login
+Checked read-only on December 24, 2026: PostgreSQL 17, 15 MB, 26 public tables, 3 login
 accounts (1 with a password, 2 with Google), and 1 private storage bucket (`brief-pdfs`)
 holding 2 files.
 
