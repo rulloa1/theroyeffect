@@ -19,7 +19,7 @@ export function WhyEcosystem() {
             04 <b>/ Why The Roy Effect</b>
           </p>
           <h2 id="why-title" className="home-display home-section-title mt-5">
-            {WHY.heading[0]}
+            {WHY.heading[0]}{" "}
             <br />
             <span className="xp-accent">{WHY.heading[1]}</span>
           </h2>

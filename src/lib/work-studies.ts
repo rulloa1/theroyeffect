@@ -66,7 +66,7 @@ export const WORK_STUDIES: WorkStudy[] = [
       },
       {
         title: "05 — Launch and hand over",
-        body: "Shipped on a modern no-code / AI-assisted stack with forms, analytics and SEO basics wired up, plus a walkthrough so the owner can update copy without calling me.",
+        body: "Shipped on a modern React stack with forms, analytics and SEO basics wired up, plus a walkthrough so the owner can update copy without calling me.",
       },
     ],
     outcomes: [

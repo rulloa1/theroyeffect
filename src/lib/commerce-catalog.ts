@@ -76,10 +76,10 @@ export const PRICING_TIERS: CatalogTier[] = [
     price: "$8,000",
     note: "from",
     description:
-      "End-to-end design paired with a no-code build on Webflow, Framer, or TanStack. Typical sites land at $7–9k.",
+      "I design it and I ship it on a modern React stack. Typical sites land at $7–9k.",
     features: [
       "Everything in Website/UI-UX",
-      "No-code development",
+      "Production build on a modern React stack",
       "CMS & dynamic content setup",
       "Performance & SEO basics",
       "Post-launch support (14 days)",

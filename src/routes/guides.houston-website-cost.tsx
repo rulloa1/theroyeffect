@@ -101,7 +101,7 @@ const MY_PRICES = [
   {
     name: "Design + Build",
     price: "from $8,000",
-    note: "Everything in design, plus the no-code build, CMS, and performance & SEO basics.",
+    note: "Everything in design, plus the production build, CMS, and performance & SEO basics.",
   },
   {
     name: "Retainer",

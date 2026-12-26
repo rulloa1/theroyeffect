@@ -13,7 +13,7 @@ export function Services() {
               01 <b>/ Services</b>
             </p>
             <h2 id="services-title" className="home-display home-section-title mt-5">
-              Everything your
+              Everything your{" "}
               <br />
               business runs on.
             </h2>

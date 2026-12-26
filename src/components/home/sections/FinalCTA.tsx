@@ -11,9 +11,9 @@ export function FinalCTA() {
             06 <b>/ Start</b>
           </p>
           <h2 id="final-title" className="home-display home-final-title mt-6">
-            Your business
+            Your business{" "}
             <br />
-            should work
+            should work{" "}
             <span className="xp-accent">as hard as you do.</span>
           </h2>
           <div className="home-final-row">

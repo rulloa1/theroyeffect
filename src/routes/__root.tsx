@@ -98,7 +98,7 @@ const STRUCTURED_DATA = {
       "@type": "Person",
       "@id": "https://theroyeffect.com/#person",
       name: "Rory Ulloa",
-      jobTitle: "Creative Director & UI/UX Designer",
+      jobTitle: "Designer & Developer — Websites, AI & Automation",
       url: "https://theroyeffect.com/about",
       worksFor: { "@id": "https://theroyeffect.com/#business" },
       email: "rory@theroyeffect.com",
@@ -113,8 +113,9 @@ const STRUCTURED_DATA = {
         "User Interface Design",
         "User Experience Design",
         "Brand Identity Systems",
-        "Design Systems",
-        "No-Code Development",
+        "AI agents",
+        "Business automation",
+        "React development",
       ],
     },
     {
@@ -165,7 +166,7 @@ const STRUCTURED_DATA = {
             itemOffered: {
               "@type": "Service",
               name: "Design + Build",
-              description: "End-to-end design paired with a production no-code build.",
+              description: "End-to-end design paired with a production build on a modern React stack.",
             },
             price: "8000",
             priceCurrency: "USD",
@@ -191,18 +192,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Rory Ulloa — Creative Director & UI/UX Designer" },
+      { title: "The Roy Effect — Websites, AI & Automation" },
       {
         name: "description",
         content:
-          "Portfolio & studio of Rory Ulloa, an independent Creative Director and UI/UX designer crafting bold brand systems, high-contrast digital experiences and no-code builds.",
+          "I design and build websites, AI agents and automations for businesses that want to look premium and run smarter. Based in Houston, working across the US.",
       },
       { name: "author", content: "Rory Ulloa" },
-      { property: "og:title", content: "Rory Ulloa — Creative Director & UI/UX Designer" },
+      { property: "og:title", content: "The Roy Effect — Websites, AI & Automation" },
       {
         property: "og:description",
         content:
-          "Bold brand systems, high-contrast digital experiences and production-ready builds by Rory Ulloa.",
+          "Websites, AI agents and automations designed and built by Rory Ulloa in Houston.",
       },
       { property: "og:site_name", content: "The Roy Effect" },
       { property: "og:type", content: "website" },

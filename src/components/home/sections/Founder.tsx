@@ -51,11 +51,11 @@ export function Founder() {
             05 <b>/ Founder</b>
           </p>
           <h2 id="founder-title" className="home-display home-founder-quote mt-6">
-            {FOUNDER.lines[0]}
+            {FOUNDER.lines[0]}{" "}
             <br />
-            <span className="dim">{FOUNDER.lines[1]}</span>
+            <span className="dim">{FOUNDER.lines[1]}</span>{" "}
             <br />
-            {FOUNDER.lines2[0]}
+            {FOUNDER.lines2[0]}{" "}
             <br />
             <span className="xp-accent">{FOUNDER.lines2[1]}</span>
           </h2>
