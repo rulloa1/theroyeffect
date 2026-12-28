@@ -1,8 +1,8 @@
 /**
  * Rory's real, shipped projects. The homepage "Selected work" cards and the
  * /work page both read from this list, so the two never drift apart.
- * Only The Power Genie has a public screenshot; the rest show a typographic
- * card until real screenshots exist (never a "coming soon" placeholder).
+ * Projects without a screenshot show a typographic card until one exists
+ * (never a "coming soon" placeholder).
  */
 import { MEDIA } from "@/assets/media";
 
@@ -49,6 +49,10 @@ export const REAL_PROJECTS: RealProject[] = [
       "Suite readiness, housekeeping QC, reservations, guest ID verification, cash and folios, night audit, maintenance and do-not-disturb tracking, two-way QR guest messaging, keycard slips, mobile self check-in, an AI desk copilot and WhatsApp messaging.",
     stack: "React, TypeScript, Supabase, WhatsApp Cloud API, AI.",
     status: "In daily use. A private staff console, so it has no public link.",
+    image: {
+      src: MEDIA.roomSyncPro,
+      alt: "RoomSync Pro front desk console showing check-in readiness and suites by status",
+    },
   },
   {
     slug: "mc-design",
@@ -61,6 +65,10 @@ export const REAL_PROJECTS: RealProject[] = [
     built: "Website, portfolio presentation and professional marketing materials.",
     stack: "Next.js, Vercel.",
     status: "Website and marketing delivered.",
+    image: {
+      src: MEDIA.mcDesign,
+      alt: "MC Design & Construction homepage: Built to impress. Delivered without compromise.",
+    },
   },
   {
     slug: "a-killer-born",
@@ -74,5 +82,9 @@ export const REAL_PROJECTS: RealProject[] = [
       "Guitar-string visual system, a continuous stage-level walkthrough using the band's own photos, a photo-based mobile layout and a lineup section.",
     stack: "React, GSAP, Three.js.",
     status: "Band website redesign.",
+    image: {
+      src: MEDIA.aKillerBorn,
+      alt: "A Killer Born homepage: a gold crown over the band's gothic logo on a stage set",
+    },
   },
 ];

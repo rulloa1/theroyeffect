@@ -8,4 +8,7 @@ export const MEDIA = {
   haleVerdeSite: "/media/hale-verde-site.webp",
   sabineCypressSite: "/media/sabine-cypress-site.webp",
   powerGenie: "/media/power-genie-og.jpg",
+  mcDesign: "/media/mc-design-site.webp",
+  roomSyncPro: "/media/roomsync-pro-console.webp",
+  aKillerBorn: "/media/a-killer-born-site.webp",
 } as const;
