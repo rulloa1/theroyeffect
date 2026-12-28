@@ -37,12 +37,7 @@ const lead = (overrides: Partial<CrmLead> = {}): CrmLead => ({
   ...overrides,
 });
 
-const booking = (
-  id: string,
-  slotStart: string,
-  status = "scheduled",
-  fullName = "Jordan Lee",
-) => ({
+const booking = (id: string, slotStart: string, status = "scheduled", fullName = "Jordan Lee") => ({
   id,
   slot_start: slotStart,
   slot_end: slotStart,
