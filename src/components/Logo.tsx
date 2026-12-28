@@ -34,7 +34,7 @@ export function LogoMark({
         decoding="async"
         className={`size-full object-contain transition duration-300 motion-reduce:transition-none ${
           animated
-            ? "group-hover:scale-[1.03] group-hover:drop-shadow-[0_0_14px_rgba(255,51,51,0.4)]"
+            ? "group-hover:scale-[1.03] group-hover:drop-shadow-[0_0_14px_rgba(229, 193, 88,0.4)]"
             : ""
         }`}
       />

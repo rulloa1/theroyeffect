@@ -30,16 +30,16 @@ export function Pricing({
   return (
     <section
       id="pricing"
-      className="relative z-20 w-full bg-[#030014] px-5 py-20 md:px-10 md:py-32"
+      className="relative z-20 w-full bg-[#0B0A08] px-5 py-20 md:px-10 md:py-32"
     >
       <span id="services" className="absolute top-0" aria-hidden="true" />
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="font-mono text-xs tracking-widest text-[#DFBA73]">
+            <span className="font-mono text-xs tracking-widest text-[#E5C158]">
               INVESTMENT &amp; SCOPE
             </span>
-            <h2 className="mt-3 font-display text-4xl uppercase leading-[0.9] text-white md:text-6xl lg:text-7xl">
+            <h2 className="mt-3 font-display text-4xl leading-[0.9] text-white md:text-6xl lg:text-7xl">
               Choose the scope that moves the business.
             </h2>
           </div>
@@ -56,7 +56,7 @@ export function Pricing({
                   onClick={() => setViewMode("TIERS")}
                   className={`inline-flex items-center gap-2 px-4 py-2 font-mono text-xs font-semibold tracking-wider transition-all ${
                     viewMode === "TIERS"
-                      ? "bg-[#E51924] text-white shadow-lg"
+                      ? "bg-[#C9A23F] text-black shadow-lg"
                       : "text-white/60 hover:text-white"
                   }`}
                 >
@@ -68,7 +68,7 @@ export function Pricing({
                   onClick={() => setViewMode("ESTIMATOR")}
                   className={`inline-flex items-center gap-2 px-4 py-2 font-mono text-xs font-semibold tracking-wider transition-all ${
                     viewMode === "ESTIMATOR"
-                      ? "bg-[#DFBA73] text-black shadow-lg"
+                      ? "bg-[#E5C158] text-black shadow-lg"
                       : "text-white/60 hover:text-white"
                   }`}
                 >
@@ -100,24 +100,24 @@ export function Pricing({
                   >
                     <SpotlightCard
                       featured={tier.featured === true}
-                      className={`flex h-full flex-col justify-between p-5 md:p-6 ${tier.featured ? "bg-[#FF3333]/5" : "bg-white/[0.02]"}`}
+                      className={`flex h-full flex-col justify-between p-5 md:p-6 ${tier.featured ? "bg-[#E5C158]/5" : "bg-white/[0.02]"}`}
                     >
                       {tier.featured && (
-                        <div className="absolute -top-3 left-5 flex items-center gap-1 bg-[#FF3333] px-2 py-1 font-mono text-[10px] font-bold tracking-widest text-black">
+                        <div className="absolute -top-3 left-5 flex items-center gap-1 bg-[#E5C158] px-2 py-1 font-mono text-[10px] font-bold tracking-widest text-black">
                           <Sparkles className="size-3" />
                           POPULAR
                         </div>
                       )}
 
                       <div>
-                        <h3 className="font-display text-xl uppercase tracking-wide text-white md:text-2xl">
+                        <h3 className="font-display text-xl tracking-wide text-white md:text-2xl">
                           {tier.name}
                         </h3>
                         <div className="mt-4 flex items-baseline gap-2">
                           {tier.note !== "/mo" ? (
                             <span className="font-mono text-[15px] text-white/90">{tier.note}</span>
                           ) : null}
-                          <span className="font-display text-4xl text-[#FF3333] md:text-5xl">
+                          <span className="font-display text-4xl text-[#E5C158] md:text-5xl">
                             {tier.price}
                           </span>
                           {tier.note === "/mo" ? (
@@ -133,7 +133,7 @@ export function Pricing({
                               key={feature}
                               className="flex items-start gap-2 font-mono text-[15px] leading-[1.6] text-white/90"
                             >
-                              <Check className="mt-0.5 size-3 shrink-0 text-[#FF3333]" />
+                              <Check className="mt-0.5 size-3 shrink-0 text-[#E5C158]" />
                               {feature}
                             </li>
                           ))}
@@ -155,8 +155,8 @@ export function Pricing({
                               }
                               className={`flex w-full items-center justify-center gap-2 px-4 py-3 font-mono text-xs tracking-widest transition-all ${
                                 tier.featured
-                                  ? "bg-[#FF3333] text-black hover:bg-[#FF3333]/90"
-                                  : "border border-white/20 text-white hover:border-[#FF3333] hover:bg-[#FF3333] hover:text-black"
+                                  ? "bg-[#E5C158] text-black hover:bg-[#E5C158]/90"
+                                  : "border border-white/20 text-white hover:border-[#E5C158] hover:bg-[#E5C158] hover:text-black"
                               }`}
                             >
                               <Lock className="size-3" />
@@ -173,7 +173,7 @@ export function Pricing({
                                   kicker: tier.full.recurring ? "MONTHLY RETAINER" : "PAY IN FULL",
                                 })
                               }
-                              className="flex w-full items-center justify-center gap-2 border border-white/10 px-4 py-2.5 font-mono text-[11px] tracking-widest text-white/70 transition-colors hover:border-[#FF3333] hover:text-[#FF3333]"
+                              className="flex w-full items-center justify-center gap-2 border border-white/10 px-4 py-2.5 font-mono text-[11px] tracking-widest text-white/70 transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
                             >
                               {tier.full.recurring
                                 ? `SUBSCRIBE ${tier.full.amountLabel}`
@@ -183,7 +183,7 @@ export function Pricing({
                         ) : (
                           <Link
                             to="/book"
-                            className={`flex min-h-11 w-full items-center justify-center gap-2 px-4 py-3 font-mono text-xs tracking-widest transition-all ${tier.featured ? "bg-[#FF3333] font-bold text-black hover:bg-[#FF5555]" : "border border-white/40 text-white hover:border-[#DFBA73]"}`}
+                            className={`flex min-h-11 w-full items-center justify-center gap-2 px-4 py-3 font-mono text-xs tracking-widest transition-all ${tier.featured ? "bg-[#E5C158] font-bold text-black hover:bg-[#F0D27A]" : "border border-white/40 text-white hover:border-[#E5C158]"}`}
                           >
                             {tier.cta}
                             <ArrowRight className="size-3" />
@@ -193,7 +193,7 @@ export function Pricing({
                           <button
                             type="button"
                             onClick={onCommission}
-                            className="flex min-h-11 w-full items-center justify-center gap-2 px-4 py-2 font-mono text-[15px] tracking-widest text-white/90 transition-colors hover:text-[#FF3333]"
+                            className="flex min-h-11 w-full items-center justify-center gap-2 px-4 py-2 font-mono text-[15px] tracking-widest text-white/90 transition-colors hover:text-[#E5C158]"
                           >
                             {tier.cta}
                             <ArrowRight className="size-3" />
@@ -207,15 +207,15 @@ export function Pricing({
             </div>
 
             <div className="mt-16 opacity-70">
-              <span className="font-mono text-xs tracking-widest text-[#FF3333]">ADD-ONS</span>
+              <span className="font-mono text-xs tracking-widest text-[#E5C158]">ADD-ONS</span>
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 {ADD_ONS.map((addOn) => (
                   <div
                     key={addOn.priceId}
-                    className="flex flex-col justify-between border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-[#FF3333]/50"
+                    className="flex flex-col justify-between border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-[#E5C158]/50"
                   >
                     <div>
-                      <h3 className="font-display text-lg uppercase text-white">{addOn.name}</h3>
+                      <h3 className="font-display text-lg text-white">{addOn.name}</h3>
                       <p className="mt-2 font-mono text-base leading-[1.6] text-white/90">
                         {addOn.description}
                       </p>
@@ -231,7 +231,7 @@ export function Pricing({
                             kicker: "ADD-ON",
                           })
                         }
-                        className="mt-6 flex w-full items-center justify-center gap-2 border border-white/20 px-4 py-2.5 font-mono text-[11px] tracking-widest text-white transition-colors hover:border-[#FF3333] hover:bg-[#FF3333] hover:text-black"
+                        className="mt-6 flex w-full items-center justify-center gap-2 border border-white/20 px-4 py-2.5 font-mono text-[11px] tracking-widest text-white transition-colors hover:border-[#E5C158] hover:bg-[#E5C158] hover:text-black"
                       >
                         <Plus className="size-3" />
                         ADD {addOn.amountLabel}
@@ -250,7 +250,7 @@ export function Pricing({
             {mode === "homepage" ? (
               <Link
                 to="/pricing"
-                className="mt-5 inline-flex min-h-11 items-center py-2 font-mono text-[15px] tracking-widest text-[#DFBA73] hover:text-white"
+                className="mt-5 inline-flex min-h-11 items-center py-2 font-mono text-[15px] tracking-widest text-[#E5C158] hover:text-white"
               >
                 SEE FULL PRICING AND CHECKOUT →
               </Link>

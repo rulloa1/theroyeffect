@@ -61,11 +61,11 @@ function Fact({ label, value }: { label: string; value: string }) {
 function MilestoneRow({ m }: { m: PortalMilestone }) {
   return (
     <li className="relative">
-      <span className="absolute -left-[31px] top-0.5 flex size-5 items-center justify-center rounded-full bg-[#030014]">
+      <span className="absolute -left-[31px] top-0.5 flex size-5 items-center justify-center rounded-full bg-[#0B0A08]">
         {m.status === "done" ? (
           <CheckCircle2 className="size-4 text-emerald-400" />
         ) : m.status === "active" ? (
-          <Loader2 className="size-4 animate-spin text-[#FF3333]" />
+          <Loader2 className="size-4 animate-spin text-[#E5C158]" />
         ) : (
           <Circle className="size-4 text-white/25" />
         )}
@@ -95,7 +95,7 @@ function MilestoneRow({ m }: { m: PortalMilestone }) {
           href={m.link}
           target="_blank"
           rel="noreferrer"
-          className="mt-2 inline-flex items-center gap-1.5 border border-[#FF3333]/40 bg-[#FF3333]/10 px-3 py-1.5 font-mono text-[11px] tracking-widest text-[#FF3333] transition-colors hover:bg-[#FF3333] hover:text-black"
+          className="mt-2 inline-flex items-center gap-1.5 border border-[#E5C158]/40 bg-[#E5C158]/10 px-3 py-1.5 font-mono text-[11px] tracking-widest text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
         >
           VIEW DELIVERABLE <ExternalLink className="size-3" />
         </a>
@@ -110,14 +110,14 @@ function ProposalCard({ p }: { p: ProjectProposal }) {
     <div className="border border-white/10 bg-white/[0.02] p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-display text-lg uppercase text-white">{p.project_title}</p>
+          <p className="font-display text-lg text-white">{p.project_title}</p>
           <p className="mt-1 font-mono text-[11px] text-white/40">
             SENT {date(p.created_at).toUpperCase()} · TIMELINE {p.timeline_weeks.toUpperCase()}
           </p>
         </div>
         <span
           className={`px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
-            signed ? "bg-emerald-500 text-black" : "bg-[#FF3333] text-black"
+            signed ? "bg-emerald-500 text-black" : "bg-[#E5C158] text-black"
           }`}
         >
           {signed ? "SIGNED" : p.status === "viewed" ? "VIEWED" : "AWAITING SIGNATURE"}
@@ -130,7 +130,7 @@ function ProposalCard({ p }: { p: ProjectProposal }) {
       </div>
       <a
         href={`/proposal/${p.share_token}`}
-        className="mt-4 inline-flex items-center gap-1.5 border border-[#FF3333] bg-[#FF3333]/10 px-3 py-1.5 font-mono text-[10px] tracking-widest text-[#FF3333] transition-colors hover:bg-[#FF3333] hover:text-black"
+        className="mt-4 inline-flex items-center gap-1.5 border border-[#E5C158] bg-[#E5C158]/10 px-3 py-1.5 font-mono text-[10px] tracking-widest text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
       >
         {signed ? "VIEW PROPOSAL" : "REVIEW & SIGN"} <ExternalLink className="size-3" />
       </a>
@@ -167,12 +167,12 @@ function ProjectDetailPage() {
   const invoices = data?.invoices ?? [];
 
   return (
-    <main className="min-h-screen bg-[#030014] px-5 py-12 md:px-10">
+    <main className="min-h-screen bg-[#0B0A08] px-5 py-12 md:px-10">
       <div className="mx-auto max-w-4xl">
         <Logo variant="compact" size="md" href="/" className="mb-6" />
         <Link
           to="/portal"
-          className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest text-white/50 transition-colors hover:text-[#FF3333]"
+          className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest text-white/50 transition-colors hover:text-[#E5C158]"
         >
           <ArrowLeft className="size-3" /> BACK TO DASHBOARD
         </Link>
@@ -181,7 +181,7 @@ function ProjectDetailPage() {
           <p className="mt-10 font-mono text-xs text-white/50">Loading your project…</p>
         )}
         {isError && (
-          <p className="mt-10 font-mono text-xs text-[#FF3333]">
+          <p className="mt-10 font-mono text-xs text-[#E5C158]">
             We couldn&apos;t load this project. Please refresh and try again.
           </p>
         )}
@@ -196,10 +196,8 @@ function ProjectDetailPage() {
           <>
             <header className="mt-6 border border-white/10 bg-white/[0.02] p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <h1 className="font-display text-3xl uppercase leading-tight text-white">
-                  {project.title}
-                </h1>
-                <span className="border border-[#FF3333]/50 bg-[#FF3333]/10 px-3 py-1 font-mono text-[10px] tracking-widest text-[#FF3333]">
+                <h1 className="font-display text-3xl leading-tight text-white">{project.title}</h1>
+                <span className="border border-[#E5C158]/50 bg-[#E5C158]/10 px-3 py-1 font-mono text-[10px] tracking-widest text-[#E5C158]">
                   {STATUS_LABELS[project.status] ?? project.status.toUpperCase()}
                 </span>
               </div>
@@ -209,7 +207,7 @@ function ProjectDetailPage() {
                 </p>
               )}
               <div className="mt-6 h-1.5 w-full bg-white/10">
-                <div className="h-full bg-[#FF3333] transition-all" style={{ width: `${pct}%` }} />
+                <div className="h-full bg-[#E5C158] transition-all" style={{ width: `${pct}%` }} />
               </div>
               <p className="mt-2 font-mono text-[10px] tracking-widest text-white/40">
                 {pct}% COMPLETE · {done}/{total} MILESTONES
@@ -268,9 +266,7 @@ function ProjectDetailPage() {
                       className="flex flex-wrap items-center gap-3 p-4"
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="font-display text-sm uppercase text-white">
-                          {inv.description}
-                        </p>
+                        <p className="font-display text-sm text-white">{inv.description}</p>
                         <p className="mt-1 font-mono text-[11px] text-white/40">
                           {date(inv.issued_at)} · {inv.status.replace(/_/g, " ").toUpperCase()}
                           {inv.balance_due_cents > 0
@@ -286,7 +282,7 @@ function ProjectDetailPage() {
                   <div className="p-4">
                     <Link
                       to="/portal"
-                      className="font-mono text-[10px] tracking-widest text-[#FF3333] hover:underline"
+                      className="font-mono text-[10px] tracking-widest text-[#E5C158] hover:underline"
                     >
                       PAY A BALANCE IN YOUR DASHBOARD →
                     </Link>

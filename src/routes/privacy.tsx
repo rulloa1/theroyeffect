@@ -27,9 +27,7 @@ export const Route = createFileRoute("/privacy")({
 
 function H({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mt-10 font-display text-xl uppercase tracking-tight text-[var(--ink)]">
-      {children}
-    </h2>
+    <h2 className="mt-10 font-display text-xl tracking-tight text-[var(--ink)]">{children}</h2>
   );
 }
 
@@ -52,7 +50,7 @@ function PrivacyPage() {
     <div className="min-h-screen bg-[var(--ground)]">
       <main id="main" tabIndex={-1} className="px-5 pb-16 pt-28 md:px-10 md:pt-36">
         <article className="mx-auto max-w-3xl">
-          <h1 className="font-display text-4xl uppercase leading-[0.95] text-white md:text-6xl">
+          <h1 className="font-display text-4xl leading-[0.95] text-white md:text-6xl">
             Privacy Policy
           </h1>
 

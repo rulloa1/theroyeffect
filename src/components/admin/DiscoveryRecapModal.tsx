@@ -85,17 +85,17 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg border border-white/15 bg-[#0a0620] p-6 md:p-8 max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-lg border border-white/15 bg-[#15120D] p-6 md:p-8 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button onClick={onClose} className="absolute right-4 top-4 text-white/40 hover:text-white">
           <X className="size-5" />
         </button>
 
-        <span className="font-mono text-[10px] tracking-widest text-[#DFBA73]">
+        <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
           DISCOVERY CALL RECAP
         </span>
-        <h2 className="mt-2 font-display text-2xl uppercase text-white">Written Recommendation</h2>
+        <h2 className="mt-2 font-display text-2xl text-white">Written Recommendation</h2>
         <p className="mt-2 font-mono text-xs text-white/60">
           For <strong className="text-white">{booking.full_name}</strong> · call was on{" "}
           {new Date(booking.slot_start).toLocaleDateString()}
@@ -112,7 +112,7 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
               onChange={(e) => setBusinessName(e.target.value)}
               placeholder="Reyes Roofing"
               maxLength={200}
-              className="mt-1.5 w-full border border-white/15 bg-[#030014] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#DFBA73] focus:outline-none"
+              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
             />
           </div>
           <div>
@@ -126,7 +126,7 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
               onChange={(e) => setSummary(e.target.value)}
               placeholder="Their current site loads slowly on mobile and the contact form is buried..."
               maxLength={2000}
-              className="mt-1.5 w-full resize-none border border-white/15 bg-[#030014] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#DFBA73] focus:outline-none"
+              className="mt-1.5 w-full resize-none border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
             />
           </div>
           <div>
@@ -136,10 +136,10 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
             <select
               value={tier}
               onChange={(e) => setTier(e.target.value)}
-              className="mt-1.5 w-full border border-white/15 bg-[#030014] p-3 font-mono text-sm text-white focus:border-[#DFBA73] focus:outline-none"
+              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white focus:border-[#E5C158] focus:outline-none"
             >
               {TIERS.map((t) => (
-                <option key={t} value={t} className="bg-[#030014]">
+                <option key={t} value={t} className="bg-[#0B0A08]">
                   {t}
                 </option>
               ))}
@@ -155,7 +155,7 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
               onChange={(e) => setWhyFit(e.target.value)}
               placeholder="you need both the design and a live site"
               maxLength={500}
-              className="mt-1.5 w-full border border-white/15 bg-[#030014] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#DFBA73] focus:outline-none"
+              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -167,7 +167,7 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
                 type="text"
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
-                className="mt-1.5 w-full border border-white/15 bg-[#030014] p-3 font-mono text-sm text-white focus:border-[#DFBA73] focus:outline-none"
+                className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white focus:border-[#E5C158] focus:outline-none"
               />
             </div>
             <div>
@@ -178,7 +178,7 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
                 type="text"
                 value={deposit}
                 onChange={(e) => setDeposit(e.target.value)}
-                className="mt-1.5 w-full border border-white/15 bg-[#030014] p-3 font-mono text-sm text-white focus:border-[#DFBA73] focus:outline-none"
+                className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white focus:border-[#E5C158] focus:outline-none"
               />
             </div>
           </div>
@@ -190,7 +190,7 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
               type="text"
               value={investment}
               onChange={(e) => setInvestment(e.target.value)}
-              className="mt-1.5 w-full border border-white/15 bg-[#030014] p-3 font-mono text-sm text-white focus:border-[#DFBA73] focus:outline-none"
+              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white focus:border-[#E5C158] focus:outline-none"
             />
           </div>
           <div>
@@ -201,7 +201,7 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
               rows={4}
               value={includes}
               onChange={(e) => setIncludes(e.target.value)}
-              className="mt-1.5 w-full resize-none border border-white/15 bg-[#030014] p-3 font-mono text-sm text-white focus:border-[#DFBA73] focus:outline-none"
+              className="mt-1.5 w-full resize-none border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white focus:border-[#E5C158] focus:outline-none"
             />
           </div>
 
@@ -212,7 +212,7 @@ export function DiscoveryRecapModal({ booking, onClose, onSend }: DiscoveryRecap
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex items-center gap-2 bg-[#FF3333] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-[#E5C158] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
             >
               <Send className="size-3.5" />
               {sending ? "SENDING…" : "SEND RECAP"}

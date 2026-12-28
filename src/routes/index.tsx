@@ -47,7 +47,7 @@ export const Route = createFileRoute("/")({
       {
         rel: "preload",
         as: "image",
-        href: "/brand/roy-effect-emblem-512.webp",
+        href: "/brand/roy-seal-gold.webp",
         type: "image/webp",
       },
     ],
@@ -62,7 +62,7 @@ export const Route = createFileRoute("/")({
           slogan: "Stand Out Online",
           description: DESCRIPTION,
           url: SITE_URL,
-          logo: `${SITE_URL}/brand/roy-effect-emblem.webp`,
+          logo: `${SITE_URL}/brand/roy-seal-gold.webp`,
           email: "rory@theroyeffect.com",
           telephone: "+1-281-323-0450",
           founder: { "@type": "Person", name: "Rory Ulloa" },

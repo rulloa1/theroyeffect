@@ -24,9 +24,7 @@ export const Route = createFileRoute("/studio_/terms")({
 });
 
 function H2({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="mt-10 font-display text-xl uppercase tracking-tight text-white">{children}</h2>
-  );
+  return <h2 className="mt-10 font-display text-xl tracking-tight text-white">{children}</h2>;
 }
 
 function P({ children }: { children: React.ReactNode }) {
@@ -36,7 +34,7 @@ function P({ children }: { children: React.ReactNode }) {
 }
 
 const GOLD_LINK =
-  "text-[#DFBA73] underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBA73]";
+  "text-[#E5C158] underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]";
 
 function CrossLinks() {
   return (

@@ -72,9 +72,8 @@ function WorkPage() {
         <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
           WORK
         </span>
-        <h1 className="mt-3 max-w-5xl font-display text-[clamp(2.5rem,6vw,5.25rem)] uppercase leading-[0.95]">
-          REAL BUILDS.{" "}
-          <br />
+        <h1 className="mt-3 max-w-5xl font-display text-[clamp(2.5rem,6vw,5.25rem)] leading-[0.95]">
+          REAL BUILDS. <br />
           REAL BUSINESSES.
         </h1>
         <p className="mt-5 max-w-2xl font-mono text-base leading-[1.6] text-[var(--ink-muted)]">
@@ -86,7 +85,7 @@ function WorkPage() {
               <summary className="real-work-summary">
                 <span className="real-work-name">
                   <span className="real-work-index">{project.index}</span>
-                  <span className="font-display uppercase">{project.name}</span>
+                  <span className="font-display ">{project.name}</span>
                 </span>
                 <span className="real-work-story">{project.story}</span>
                 <span className="real-work-label">{project.label}</span>

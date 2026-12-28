@@ -20,14 +20,14 @@ export function AdminPortfolioCMS({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
-          <h2 className="font-display text-xl uppercase text-white">Work Showcase CMS</h2>
+          <h2 className="font-display text-xl text-white">Work Showcase CMS</h2>
           <p className="mt-1 font-mono text-xs text-white/50">
             Manage showcase projects, client links, tags, and display ordering.
           </p>
         </div>
         <button
           onClick={onOpenNewModal}
-          className="inline-flex items-center gap-2 bg-[#FF3333] px-4 py-2 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-2 bg-[#E5C158] px-4 py-2 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90"
         >
           <Plus className="size-4" />
           ADD WORK SHOWCASE
@@ -42,10 +42,8 @@ export function AdminPortfolioCMS({
           >
             <div>
               <div className="flex items-start justify-between gap-2">
-                <span className="font-display text-lg uppercase tracking-wide text-white">
-                  {proj.title}
-                </span>
-                <span className="border border-[#FF3333]/40 bg-[#FF3333]/10 px-2 py-0.5 font-mono text-[9px] text-[#FF3333]">
+                <span className="font-display text-lg tracking-wide text-white">{proj.title}</span>
+                <span className="border border-[#E5C158]/40 bg-[#E5C158]/10 px-2 py-0.5 font-mono text-[9px] text-[#E5C158]">
                   {proj.category}
                 </span>
               </div>
@@ -76,9 +74,9 @@ export function AdminPortfolioCMS({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => onEditProject(proj)}
-                  className="inline-flex items-center gap-1 border border-white/15 px-2.5 py-1 font-mono text-[10px] text-white hover:border-[#FF3333]"
+                  className="inline-flex items-center gap-1 border border-white/15 px-2.5 py-1 font-mono text-[10px] text-white hover:border-[#E5C158]"
                 >
-                  <Edit2 className="size-3 text-[#FF3333]" />
+                  <Edit2 className="size-3 text-[#E5C158]" />
                   EDIT
                 </button>
                 <a

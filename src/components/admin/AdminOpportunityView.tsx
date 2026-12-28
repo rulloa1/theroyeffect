@@ -109,12 +109,12 @@ export function AdminOpportunityView({
 
   const label = "font-mono text-[10px] tracking-widest text-white/50";
   const input =
-    "mt-2 w-full border border-white/15 bg-white/[0.03] px-4 py-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#DFBA73] focus:outline-none";
+    "mt-2 w-full border border-white/15 bg-white/[0.03] px-4 py-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none";
 
   return (
     <div className="space-y-8">
       <form onSubmit={run} className="border border-white/10 bg-white/[0.02] p-6">
-        <h2 className="font-display text-2xl uppercase text-white">Find the deal</h2>
+        <h2 className="font-display text-2xl text-white">Find the deal</h2>
         <p className="mt-2 max-w-2xl font-mono text-xs text-white/60">
           Enter a business name, a website, or both. I scan the site, find the gaps, and tell you
           what to sell them, for how much, and how to pitch it.
@@ -143,7 +143,7 @@ export function AdminOpportunityView({
           <button
             type="submit"
             disabled={loading}
-            className="flex items-center justify-center gap-2 bg-[#FF3333] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-60"
+            className="flex items-center justify-center gap-2 bg-[#E5C158] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-60"
           >
             {loading ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />}
             {loading ? "ANALYZING…" : "ANALYZE"}
@@ -173,7 +173,7 @@ export function AdminOpportunityView({
                 <button
                   type="button"
                   onClick={() => onCallLead(c)}
-                  className="font-mono text-[10px] tracking-widest text-[#FF3333] hover:text-white"
+                  className="font-mono text-[10px] tracking-widest text-[#E5C158] hover:text-white"
                 >
                   CALL →
                 </button>
@@ -190,7 +190,7 @@ export function AdminOpportunityView({
         <div className="space-y-6">
           <div className="border border-white/10 p-6">
             <span className={label}>{report.url ?? "NO WEBSITE"}</span>
-            <h3 className="mt-2 font-display text-3xl uppercase text-white">{report.business}</h3>
+            <h3 className="mt-2 font-display text-3xl text-white">{report.business}</h3>
             {report.scanOk === false && (
               <p className="mt-2 font-mono text-xs text-amber-300">
                 The website couldn’t be loaded — analysis is based on the name only.
@@ -202,7 +202,7 @@ export function AdminOpportunityView({
                 <button
                   type="button"
                   onClick={() => onProposal(report)}
-                  className="bg-[#DFBA73] px-5 py-2.5 font-mono text-xs font-bold tracking-widest text-black"
+                  className="bg-[#E5C158] px-5 py-2.5 font-mono text-xs font-bold tracking-widest text-black"
                 >
                   CREATE PROPOSAL
                 </button>
@@ -223,15 +223,13 @@ export function AdminOpportunityView({
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="border border-[#DFBA73]/50 bg-[#DFBA73]/[0.06] p-6">
-              <span className="font-mono text-[10px] tracking-widest text-[#DFBA73]">
+            <div className="border border-[#E5C158]/50 bg-[#E5C158]/[0.06] p-6">
+              <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
                 SELL THIS
               </span>
               <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
-                <h4 className="font-display text-2xl uppercase text-white">
-                  {report.primary.service}
-                </h4>
-                <span className="font-mono text-lg text-[#DFBA73]">{report.primary.price}</span>
+                <h4 className="font-display text-2xl text-white">{report.primary.service}</h4>
+                <span className="font-mono text-lg text-[#E5C158]">{report.primary.price}</span>
               </div>
               <p className="mt-3 font-mono text-xs leading-relaxed text-white/70">
                 {report.primary.why}
@@ -243,7 +241,7 @@ export function AdminOpportunityView({
                     <div key={u.service}>
                       <div className="flex justify-between gap-2 font-mono text-xs text-white">
                         <span>{u.service}</span>
-                        <span className="text-[#DFBA73]">{u.price}</span>
+                        <span className="text-[#E5C158]">{u.price}</span>
                       </div>
                       <p className="mt-1 font-mono text-[11px] text-white/55">{u.why}</p>
                     </div>
@@ -251,7 +249,7 @@ export function AdminOpportunityView({
                 </div>
               )}
               <p className="mt-6 border-t border-white/10 pt-4 font-mono text-xs leading-relaxed text-white/80">
-                <span className="text-[#DFBA73]">WHY IT PAYS: </span>
+                <span className="text-[#E5C158]">WHY IT PAYS: </span>
                 {report.moneyAngle}
               </p>
             </div>
@@ -289,7 +287,7 @@ export function AdminOpportunityView({
                     <button
                       type="button"
                       onClick={() => onCall(report)}
-                      className="font-mono text-[10px] tracking-widest text-[#FF3333] hover:text-white"
+                      className="font-mono text-[10px] tracking-widest text-[#E5C158] hover:text-white"
                     >
                       CALL →
                     </button>

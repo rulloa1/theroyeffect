@@ -95,7 +95,7 @@ const container = {
 const kicker = {
   fontSize: "11px",
   letterSpacing: "3px",
-  color: "#FF3333",
+  color: "#E5C158",
   margin: "0 0 8px",
   fontWeight: "bold",
 };
@@ -104,7 +104,7 @@ const text = { fontSize: "14px", lineHeight: "22px", color: "#e5e7eb" };
 const small = { fontSize: "12px", lineHeight: "18px", color: "#9ca3af" };
 const hr = { borderColor: "rgba(255, 255, 255, 0.1)", margin: "24px 0" };
 const button = {
-  backgroundColor: "#FF3333",
+  backgroundColor: "#E5C158",
   color: "#000000",
   padding: "12px 20px",
   fontWeight: "bold",

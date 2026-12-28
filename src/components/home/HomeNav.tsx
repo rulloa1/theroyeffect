@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, X } from "lucide-react";
 
-// 30 KB local emblem instead of the shared 1.2 MB PNG — this renders at 44px.
+// Small local gold seal; renders at 44px.
 function NavMark({ className }: { className: string }) {
   return (
     <img
-      src="/brand/roy-effect-emblem-512.webp"
+      src="/brand/roy-seal-gold.webp"
       alt=""
-      width={512}
-      height={512}
+      width={268}
+      height={268}
       decoding="async"
       className={className}
     />
@@ -94,7 +94,7 @@ export function HomeNav() {
             className="inline-flex items-center gap-3"
           >
             <NavMark className="size-10 md:size-11" />
-            <span className="hidden font-display text-sm uppercase tracking-[0.18em] text-white sm:inline">
+            <span className="hidden font-display text-sm tracking-[0.18em] text-white sm:inline">
               The Roy Effect
             </span>
           </Link>

@@ -71,7 +71,7 @@ function ClientsPage() {
           <span className="font-mono text-xs font-bold tracking-widest text-[var(--gold)]">
             CLIENT PORTAL
           </span>
-          <h1 className="mt-4 font-display text-5xl uppercase leading-[0.95] sm:text-6xl">
+          <h1 className="mt-4 font-display text-5xl leading-[0.95] sm:text-6xl">
             YOUR PROJECT,
             <br />
             <span className="text-[var(--furnace)]">ONE DASHBOARD</span>
@@ -85,21 +85,21 @@ function ClientsPage() {
             {signedIn ? (
               <Link
                 to="/portal"
-                className="inline-flex items-center gap-2 bg-[#FF3333] px-6 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 bg-[#E5C158] px-6 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90"
               >
                 OPEN YOUR DASHBOARD <ArrowUpRight className="size-3.5" />
               </Link>
             ) : (
               <Link
                 to="/portal/login"
-                className="inline-flex items-center gap-2 bg-[#FF3333] px-6 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 bg-[#E5C158] px-6 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90"
               >
                 <LockKeyhole className="size-3.5" /> SIGN IN TO YOUR PORTAL
               </Link>
             )}
             <Link
               to="/book"
-              className="inline-flex items-center gap-2 border border-white/20 px-6 py-3.5 font-mono text-xs tracking-widest text-white/70 transition-colors hover:border-[#FF3333] hover:text-white"
+              className="inline-flex items-center gap-2 border border-white/20 px-6 py-3.5 font-mono text-xs tracking-widest text-white/70 transition-colors hover:border-[#E5C158] hover:text-white"
             >
               NOT A CLIENT YET? BOOK A CALL
             </Link>
@@ -109,7 +109,7 @@ function ClientsPage() {
         <div className="mt-16 grid gap-4 sm:grid-cols-2">
           {FEATURES.map((f) => (
             <div key={f.title} className="border border-white/10 bg-white/[0.02] p-6">
-              <f.icon className="size-5 text-[#FF3333]" />
+              <f.icon className="size-5 text-[#E5C158]" />
               <h2 className="mt-4 font-mono text-xs font-bold tracking-widest text-white">
                 {f.title.toUpperCase()}
               </h2>
@@ -120,7 +120,7 @@ function ClientsPage() {
 
         <p className="mt-14 text-center font-mono text-[11px] leading-relaxed text-white/35">
           Don&apos;t have access yet? Email{" "}
-          <a href="mailto:rory@theroyeffect.com" className="text-[#FF3333] underline">
+          <a href="mailto:rory@theroyeffect.com" className="text-[#E5C158] underline">
             rory@theroyeffect.com
           </a>{" "}
           and I&apos;ll set your portal up.

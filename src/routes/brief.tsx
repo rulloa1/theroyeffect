@@ -427,7 +427,7 @@ function BriefPage() {
           <span className="font-mono text-[10px] tracking-widest text-[var(--gold)]">
             BRIEF RECEIVED
           </span>
-          <h1 className="mt-4 text-[length:var(--type-display)] uppercase leading-[0.9] text-[var(--ink)]">
+          <h1 className="mt-4 text-[length:var(--type-display)] leading-[0.9] text-[var(--ink)]">
             THANK YOU
           </h1>
           <p className="mt-4 max-w-[68ch] text-[length:var(--type-lead)] leading-relaxed text-[var(--ink-muted)]">
@@ -478,7 +478,7 @@ function BriefPage() {
             </div>
           )}
         </div>
-        <h1 className="mt-3 text-[length:var(--type-display)] uppercase leading-[0.9] text-[var(--ink)]">
+        <h1 className="mt-3 text-[length:var(--type-display)] leading-[0.9] text-[var(--ink)]">
           PROJECT BRIEF
         </h1>
         <p className="mt-4 max-w-[68ch] text-[length:var(--type-lead)] leading-relaxed text-[var(--ink-muted)]">
@@ -508,7 +508,7 @@ function BriefPage() {
             <h2
               ref={stepHeadingRef}
               tabIndex={-1}
-              className="text-[length:var(--type-h3)] uppercase leading-[0.92] text-[var(--ink)]"
+              className="text-[length:var(--type-h3)] leading-[0.92] text-[var(--ink)]"
             >
               {current.title}
             </h2>

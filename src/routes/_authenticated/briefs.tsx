@@ -72,7 +72,7 @@ function BriefsPage() {
   };
 
   return (
-    <div className="signal-root relative min-h-screen bg-[#030014] px-4 py-10 md:px-8">
+    <div className="signal-root relative min-h-screen bg-[#0B0A08] px-4 py-10 md:px-8">
       <div className="mx-auto w-full max-w-5xl">
         <Link
           to="/admin"
@@ -82,9 +82,7 @@ function BriefsPage() {
           BACK TO HUB
         </Link>
 
-        <h1 className="mt-6 font-display text-[clamp(28px,5vw,44px)] uppercase text-white">
-          Project briefs
-        </h1>
+        <h1 className="mt-6 font-display text-[clamp(28px,5vw,44px)] text-white">Project briefs</h1>
         <p className="mt-2 font-mono text-[11px] text-white/45">
           {isLoading
             ? "LOADING…"
@@ -99,7 +97,7 @@ function BriefsPage() {
             </div>
           ) : briefs.length === 0 ? (
             <div className={emptyState}>
-              <p className="font-display text-[22px] uppercase text-white/70">No briefs yet</p>
+              <p className="font-display text-[22px] text-white/70">No briefs yet</p>
               <p className="mt-2 font-mono text-[11px] text-white/40">
                 Briefs submitted at /brief land here automatically.
               </p>
@@ -111,7 +109,7 @@ function BriefsPage() {
                 <article key={brief.id} className={`p-[18px] ${panel}`}>
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="min-w-0 flex-[1_1_240px]">
-                      <h2 className="text-[19px] uppercase text-white">{brief.name}</h2>
+                      <h2 className="text-[19px] text-white">{brief.name}</h2>
                       <p className="mt-1 font-mono text-[11px] text-white/45">
                         {brief.email}
                         {brief.company ? ` · ${brief.company}` : ""} · {brief.project_type} ·{" "}

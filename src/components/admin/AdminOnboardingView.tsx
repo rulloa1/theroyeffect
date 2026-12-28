@@ -50,7 +50,7 @@ export function AdminOnboardingView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border border-white/10 bg-white/[0.02] p-4">
         <div className="flex items-start gap-3">
-          <Rocket className="mt-0.5 size-5 text-[#FF3333]" />
+          <Rocket className="mt-0.5 size-5 text-[#E5C158]" />
           <div>
             <p className="font-mono text-[10px] tracking-widest text-white/40">
               PURCHASE SETUP AGENT
@@ -78,7 +78,7 @@ export function AdminOnboardingView({
             onClick={() => setTab(key)}
             className={`px-3 py-1.5 font-mono text-[10px] tracking-widest transition-colors ${
               tab === key
-                ? "bg-[#FF3333] font-bold text-black"
+                ? "bg-[#E5C158] font-bold text-black"
                 : "border border-white/10 text-white/60 hover:border-white/30 hover:text-white"
             }`}
           >
@@ -104,7 +104,7 @@ export function AdminOnboardingView({
               <article key={run.id} className="border border-white/10 bg-white/[0.02] p-4">
                 <header className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[10px] tracking-widest text-[#FF3333]">
+                    <p className="font-mono text-[10px] tracking-widest text-[#E5C158]">
                       {triggerLabel(run.trigger_type).toUpperCase()}
                     </p>
                     <p className="mt-1 text-sm text-white">
@@ -133,7 +133,7 @@ export function AdminOnboardingView({
                   <p className="mt-1 text-sm leading-relaxed text-white/70">{run.plan.summary}</p>
                 ) : null}
                 {run.plan?.nextStep ? (
-                  <p className="mt-2 font-mono text-[11px] text-[#DFBA73]">
+                  <p className="mt-2 font-mono text-[11px] text-[#E5C158]">
                     CLIENT&apos;S NEXT STEP: {run.plan.nextStep}
                   </p>
                 ) : null}
@@ -158,7 +158,7 @@ export function AdminOnboardingView({
                 ) : null}
 
                 {run.error_message ? (
-                  <p className="mt-3 font-mono text-[10px] text-[#FF3333]">{run.error_message}</p>
+                  <p className="mt-3 font-mono text-[10px] text-[#E5C158]">{run.error_message}</p>
                 ) : null}
 
                 <footer className="mt-4 flex flex-wrap items-center gap-2">
@@ -174,7 +174,7 @@ export function AdminOnboardingView({
                     <button
                       onClick={() => void onApprove(run.id)}
                       disabled={busy === run.id}
-                      className="flex items-center gap-2 bg-[#FF3333] px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest text-black disabled:opacity-40"
+                      className="flex items-center gap-2 bg-[#E5C158] px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest text-black disabled:opacity-40"
                     >
                       <Check className="size-3" /> MARK HANDLED
                     </button>

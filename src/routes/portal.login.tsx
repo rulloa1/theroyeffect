@@ -36,7 +36,7 @@ const schema = z.object({
 });
 
 const inputClass =
-  "w-full border border-white/15 bg-transparent px-3 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#FF3333] focus:outline-none";
+  "w-full border border-white/15 bg-transparent px-3 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#E5C158] focus:outline-none";
 
 function PortalLoginPage() {
   const navigate = useNavigate();
@@ -131,7 +131,7 @@ function PortalLoginPage() {
         <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
           CLIENT PORTAL ACCESS
         </span>
-        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)]">
+        <h1 className="mt-3 font-display text-4xl leading-[0.95] text-[var(--ink)]">
           SIGN IN TO YOUR PROJECT
         </h1>
         <p className="mt-3 font-sans text-sm leading-relaxed text-[var(--ink-muted)]">
@@ -142,7 +142,7 @@ function PortalLoginPage() {
         <button
           type="button"
           onClick={google}
-          className="mt-6 w-full border border-white/20 px-4 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#FF3333] hover:text-[#FF3333]"
+          className="mt-6 w-full border border-white/20 px-4 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
         >
           CONTINUE WITH GOOGLE
         </button>
@@ -172,7 +172,7 @@ function PortalLoginPage() {
           <button
             type="submit"
             disabled={busy}
-            className="flex w-full items-center justify-center gap-2 bg-[#FF3333] px-4 py-3 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 bg-[#E5C158] px-4 py-3 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             <LockKeyhole className="size-3.5" /> ENTER PORTAL
           </button>
@@ -189,7 +189,7 @@ function PortalLoginPage() {
 
         <p className="mt-6 font-mono text-[11px] leading-relaxed text-white/35">
           Don&apos;t have access yet? Email{" "}
-          <a href="mailto:rory@theroyeffect.com" className="text-[#FF3333] underline">
+          <a href="mailto:rory@theroyeffect.com" className="text-[#E5C158] underline">
             rory@theroyeffect.com
           </a>{" "}
           and I&apos;ll set your portal up.

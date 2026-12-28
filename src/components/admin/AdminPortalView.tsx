@@ -16,7 +16,7 @@ import {
 } from "@/utils/portal.functions";
 
 const inputCls =
-  "w-full border border-white/10 bg-white/[0.02] px-3 py-2 font-mono text-xs text-white placeholder:text-white/30 focus:border-[#FF3333] focus:outline-none";
+  "w-full border border-white/10 bg-white/[0.02] px-3 py-2 font-mono text-xs text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none";
 
 const STATUS_LABELS: Record<string, string> = {
   onboarding: "Onboarding",
@@ -55,7 +55,7 @@ function ProjectRow({ project }: { project: PortalProject }) {
     <div className="border border-white/10 bg-white/[0.01] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-display text-lg uppercase text-white">{project.title}</p>
+          <p className="font-display text-lg text-white">{project.title}</p>
           <p className="mt-0.5 font-mono text-xs text-white/50">{project.client_email}</p>
           {project.summary && (
             <p className="mt-1 max-w-lg font-mono text-xs text-white/40">{project.summary}</p>
@@ -74,7 +74,7 @@ function ProjectRow({ project }: { project: PortalProject }) {
                 "Status updated",
               )
             }
-            className="border border-white/15 bg-[#030014] px-2.5 py-1.5 font-mono text-xs text-white focus:border-[#FF3333] focus:outline-none"
+            className="border border-white/15 bg-[#0B0A08] px-2.5 py-1.5 font-mono text-xs text-white focus:border-[#E5C158] focus:outline-none"
           >
             {PROJECT_STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -89,7 +89,7 @@ function ProjectRow({ project }: { project: PortalProject }) {
               if (window.confirm(`Delete "${project.title}" and its milestones?`))
                 void run(() => deleteProject({ data: { id: project.id } }), "Project deleted");
             }}
-            className="border border-white/15 p-2 text-white/50 transition-colors hover:border-[#FF3333] hover:text-[#FF3333]"
+            className="border border-white/15 p-2 text-white/50 transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
             aria-label="Delete project"
           >
             <Trash2 className="size-3.5" />
@@ -165,7 +165,7 @@ function ProjectRow({ project }: { project: PortalProject }) {
                   "Milestone updated",
                 )
               }
-              className="border border-white/15 bg-[#030014] px-2 py-1 font-mono text-[11px] text-white focus:border-[#FF3333] focus:outline-none"
+              className="border border-white/15 bg-[#0B0A08] px-2 py-1 font-mono text-[11px] text-white focus:border-[#E5C158] focus:outline-none"
             >
               {MILESTONE_STATUSES.map((s) => (
                 <option key={s} value={s}>
@@ -179,7 +179,7 @@ function ProjectRow({ project }: { project: PortalProject }) {
                 href={m.link}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono text-[11px] text-[#FF3333] underline"
+                className="font-mono text-[11px] text-[#E5C158] underline"
               >
                 link ↗
               </a>
@@ -191,7 +191,7 @@ function ProjectRow({ project }: { project: PortalProject }) {
               onClick={() =>
                 void run(() => deleteMilestone({ data: { id: m.id } }), "Milestone deleted")
               }
-              className="ml-auto text-white/30 transition-colors hover:text-[#FF3333]"
+              className="ml-auto text-white/30 transition-colors hover:text-[#E5C158]"
               aria-label={`Delete milestone ${m.title}`}
             >
               <Trash2 className="size-3" />
@@ -253,7 +253,7 @@ function ProjectRow({ project }: { project: PortalProject }) {
           <button
             type="submit"
             disabled={busy || !newMilestone.title.trim()}
-            className="inline-flex items-center gap-1.5 border border-[#FF3333]/50 px-3 py-2 font-mono text-[10px] tracking-widest text-[#FF3333] transition-colors hover:bg-[#FF3333] hover:text-black disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 border border-[#E5C158]/50 px-3 py-2 font-mono text-[10px] tracking-widest text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black disabled:opacity-40"
           >
             <Plus className="size-3" /> ADD
           </button>
@@ -303,7 +303,7 @@ export function AdminPortalView() {
   return (
     <div className="space-y-6">
       <form onSubmit={create} className="border border-white/10 bg-white/[0.02] p-5">
-        <span className="font-mono text-[10px] tracking-widest text-[#FF3333]">
+        <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
           NEW PORTAL PROJECT
         </span>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -333,7 +333,7 @@ export function AdminPortalView() {
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex items-center gap-1.5 bg-[#FF3333] px-4 py-2 font-mono text-[10px] font-bold tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 bg-[#E5C158] px-4 py-2 font-mono text-[10px] font-bold tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             <Plus className="size-3" /> {busy ? "CREATING…" : "CREATE"}
           </button>

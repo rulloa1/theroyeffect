@@ -80,19 +80,19 @@ const container = {
   padding: "36px 32px",
   maxWidth: "560px",
   border: "1px solid rgba(255, 255, 255, 0.08)",
-  borderTop: "2px solid #dfba73",
+  borderTop: "2px solid #E5C158",
 };
 const kicker = {
   fontSize: "11px",
   letterSpacing: "3px",
-  color: "#DFBA73",
+  color: "#E5C158",
   margin: "0 0 8px",
   fontWeight: "bold",
 };
 const heading = { fontSize: "26px", margin: "0 0 16px", color: "#ffffff", fontWeight: "bold" };
 const text = { fontSize: "14px", lineHeight: "22px", color: "#e5e7eb" };
 const button = {
-  backgroundColor: "#E51924",
+  backgroundColor: "#C9A23F",
   color: "#ffffff",
   fontSize: "13px",
   letterSpacing: "1px",

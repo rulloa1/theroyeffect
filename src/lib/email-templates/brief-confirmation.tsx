@@ -111,12 +111,12 @@ const container = {
   maxWidth: "560px",
   width: "100%",
   border: "1px solid rgba(255,255,255,0.08)",
-  borderTop: "2px solid #dfba73",
+  borderTop: "2px solid #E5C158",
 };
 const eyebrow = {
   fontSize: "11px",
   letterSpacing: "3px",
-  color: "#dfba73",
+  color: "#E5C158",
   margin: "0 0 8px",
   fontWeight: "bold",
 };
@@ -131,5 +131,5 @@ const preWrap = {
   margin: "0 0 8px",
 };
 const hr = { borderColor: "rgba(255,255,255,0.08)", margin: "24px 0" };
-const link = { color: "#dfba73", textDecoration: "underline", fontWeight: "bold" };
+const link = { color: "#E5C158", textDecoration: "underline", fontWeight: "bold" };
 const footer = { fontSize: "11px", color: "#9ca3af" };

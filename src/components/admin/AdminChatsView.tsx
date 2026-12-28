@@ -42,7 +42,7 @@ export function AdminChatsView({ conversations, onUpdateStatus, date }: Props) {
                     {c.contact_name || "Website chat visitor"}
                   </span>
                   {c.unread_count > 0 && (
-                    <span className="bg-[#FF3333] px-2 py-0.5 font-mono text-[10px] font-bold text-black">
+                    <span className="bg-[#E5C158] px-2 py-0.5 font-mono text-[10px] font-bold text-black">
                       {c.unread_count} NEW
                     </span>
                   )}
@@ -76,7 +76,7 @@ export function AdminChatsView({ conversations, onUpdateStatus, date }: Props) {
                       className={`max-w-[85%] p-3 text-sm ${
                         m.direction === "inbound"
                           ? "bg-white/[0.06] text-white/90"
-                          : "ml-auto bg-[#FF3333]/15 text-white/80"
+                          : "ml-auto bg-[#E5C158]/15 text-black/80"
                       }`}
                     >
                       <p className="whitespace-pre-wrap">{m.body}</p>
@@ -105,7 +105,7 @@ export function AdminChatsView({ conversations, onUpdateStatus, date }: Props) {
                   <button
                     type="button"
                     onClick={() => onUpdateStatus(c.id, c.status === "handled" ? "new" : "handled")}
-                    className="flex items-center gap-2 bg-[#FF3333] px-4 py-2 font-mono text-[11px] font-bold tracking-widest text-black"
+                    className="flex items-center gap-2 bg-[#E5C158] px-4 py-2 font-mono text-[11px] font-bold tracking-widest text-black"
                   >
                     <Check className="size-3" />
                     {c.status === "handled" ? "REOPEN" : "MARK HANDLED"}

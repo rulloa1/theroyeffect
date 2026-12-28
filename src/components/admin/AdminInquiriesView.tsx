@@ -32,7 +32,7 @@ export function AdminInquiriesView({
             onClick={() => setInquiryTab("inquiries")}
             className={`px-3 py-1.5 font-mono text-[10px] tracking-widest transition-colors ${
               inquiryTab === "inquiries"
-                ? "bg-[#FF3333] font-bold text-black"
+                ? "bg-[#E5C158] font-bold text-black"
                 : "border border-white/10 text-white/60 hover:border-white/30 hover:text-white"
             }`}
           >
@@ -42,7 +42,7 @@ export function AdminInquiriesView({
             onClick={() => setInquiryTab("briefs")}
             className={`px-3 py-1.5 font-mono text-[10px] tracking-widest transition-colors ${
               inquiryTab === "briefs"
-                ? "bg-[#FF3333] font-bold text-black"
+                ? "bg-[#E5C158] font-bold text-black"
                 : "border border-white/10 text-white/60 hover:border-white/30 hover:text-white"
             }`}
           >
@@ -67,7 +67,7 @@ export function AdminInquiriesView({
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-display text-xl uppercase tracking-wide text-white">
+                      <span className="font-display text-xl tracking-wide text-white">
                         {inquiry.name}
                       </span>
                       {inquiry.company && (
@@ -76,7 +76,7 @@ export function AdminInquiriesView({
                       <span
                         className={`px-2 py-0.5 font-mono text-[9px] tracking-widest ${
                           inquiry.status === "unread"
-                            ? "bg-[#FF3333] text-black font-bold"
+                            ? "bg-[#E5C158] text-black font-bold"
                             : inquiry.status === "replied"
                               ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
                               : "border border-white/20 text-white/40"
@@ -129,7 +129,7 @@ export function AdminInquiriesView({
                 <div className="mt-4 space-y-2 border-t border-white/5 pt-3">
                   {inquiry.website_url && (
                     <p className="font-mono text-xs text-white/80">
-                      <span className="text-[#FF3333]">WEBSITE:</span>{" "}
+                      <span className="text-[#E5C158]">WEBSITE:</span>{" "}
                       <a
                         href={
                           inquiry.website_url.startsWith("http")
@@ -146,17 +146,17 @@ export function AdminInquiriesView({
                   )}
                   {inquiry.bottleneck && (
                     <p className="font-mono text-xs text-white/80">
-                      <span className="text-[#FF3333]">BOTTLENECK:</span> {inquiry.bottleneck}
+                      <span className="text-[#E5C158]">BOTTLENECK:</span> {inquiry.bottleneck}
                     </p>
                   )}
                   {inquiry.phone && (
                     <p className="font-mono text-xs text-white/80">
-                      <span className="text-[#FF3333]">PHONE:</span> {inquiry.phone}
+                      <span className="text-[#E5C158]">PHONE:</span> {inquiry.phone}
                     </p>
                   )}
                   {(inquiry.notes || inquiry.message) && (
                     <p className="font-mono text-xs leading-relaxed text-white/80 whitespace-pre-wrap">
-                      <span className="text-[#FF3333]">NOTES:</span>{" "}
+                      <span className="text-[#E5C158]">NOTES:</span>{" "}
                       {inquiry.notes || inquiry.message}
                     </p>
                   )}
@@ -186,13 +186,13 @@ export function AdminInquiriesView({
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-display text-xl uppercase tracking-wide text-white">
+                    <span className="font-display text-xl tracking-wide text-white">
                       {brief.name}
                     </span>
                     {brief.company && (
                       <span className="font-mono text-xs text-white/40">({brief.company})</span>
                     )}
-                    <span className="border border-[#FF3333]/40 bg-[#FF3333]/10 px-2 py-0.5 font-mono text-[9px] tracking-widest text-[#FF3333]">
+                    <span className="border border-[#E5C158]/40 bg-[#E5C158]/10 px-2 py-0.5 font-mono text-[9px] tracking-widest text-[#E5C158]">
                       {brief.project_type.toUpperCase()}
                     </span>
                   </div>
@@ -200,16 +200,16 @@ export function AdminInquiriesView({
                     {brief.email} · Submitted {date(brief.created_at)}
                   </p>
                   <p className="mt-2 font-mono text-xs text-white/80 line-clamp-2">
-                    <span className="text-[#FF3333]">GOALS:</span> {brief.goals}
+                    <span className="text-[#E5C158]">GOALS:</span> {brief.goals}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => onViewBrief(brief)}
-                    className="inline-flex items-center gap-1.5 border border-white/15 px-3 py-1.5 font-mono text-[10px] tracking-widest text-white hover:border-[#FF3333]"
+                    className="inline-flex items-center gap-1.5 border border-white/15 px-3 py-1.5 font-mono text-[10px] tracking-widest text-white hover:border-[#E5C158]"
                   >
-                    <Eye className="size-3 text-[#FF3333]" />
+                    <Eye className="size-3 text-[#E5C158]" />
                     DETAILS
                   </button>
                   {brief.pdf_url && (
@@ -217,7 +217,7 @@ export function AdminInquiriesView({
                       href={brief.pdf_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-[#FF3333] px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest text-black hover:opacity-90"
+                      className="inline-flex items-center gap-1.5 bg-[#E5C158] px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest text-black hover:opacity-90"
                     >
                       <Download className="size-3" />
                       PDF

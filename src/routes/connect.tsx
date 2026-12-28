@@ -36,7 +36,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
           window.setTimeout(() => setCopied(false), 2000);
         });
       }}
-      className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-white/20 px-4 py-2 font-mono text-xs font-bold tracking-widest text-white transition-colors hover:border-[#DFBA73] hover:text-[#DFBA73]"
+      className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-white/20 px-4 py-2 font-mono text-xs font-bold tracking-widest text-white transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
       aria-label={label}
     >
       {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
@@ -50,7 +50,7 @@ function Steps({ items }: { items: React.ReactNode[] }) {
     <ol className="mt-4 space-y-3 font-mono text-sm leading-[1.6] text-white/80">
       {items.map((item, i) => (
         <li key={i} className="flex gap-3">
-          <span className="shrink-0 font-bold text-[#DFBA73]">
+          <span className="shrink-0 font-bold text-[#E5C158]">
             {String(i + 1).padStart(2, "0")}
           </span>
           <span className="min-w-0 break-words">{item}</span>
@@ -63,7 +63,7 @@ function Steps({ items }: { items: React.ReactNode[] }) {
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border border-white/10 bg-white/[0.02] p-5 md:p-6">
-      <h3 className="font-display text-xl uppercase text-white">{title}</h3>
+      <h3 className="font-display text-xl text-white">{title}</h3>
       {children}
     </div>
   );
@@ -92,7 +92,7 @@ function ConnectPage() {
         <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
           AI ASSISTANTS
         </span>
-        <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl">
+        <h1 className="mt-3 font-display text-4xl leading-[0.95] text-[var(--ink)] md:text-6xl">
           Connect an assistant to {APP_NAME}
         </h1>
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)]">
@@ -101,7 +101,7 @@ function ConnectPage() {
         </p>
 
         <section className="mt-10 border border-[var(--gold)]/40 bg-[var(--ground-raised)] p-5 md:p-6">
-          <h2 className="font-mono text-xs font-bold tracking-widest text-[#DFBA73]">
+          <h2 className="font-mono text-xs font-bold tracking-widest text-[#E5C158]">
             CONNECTION ADDRESS
           </h2>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -113,7 +113,7 @@ function ConnectPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="font-display text-2xl uppercase text-white md:text-3xl">Set it up</h2>
+          <h2 className="font-display text-2xl text-white md:text-3xl">Set it up</h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             <Panel title="ChatGPT">
               <Steps
@@ -121,7 +121,7 @@ function ConnectPage() {
                   <>
                     Open{" "}
                     <a
-                      className="text-[#DFBA73] underline"
+                      className="text-[#E5C158] underline"
                       href="https://chatgpt.com/#settings/Connectors/Advanced"
                       target="_blank"
                       rel="noreferrer"
@@ -134,7 +134,7 @@ function ConnectPage() {
                   <>
                     Open the{" "}
                     <a
-                      className="text-[#DFBA73] underline"
+                      className="text-[#E5C158] underline"
                       href="https://chatgpt.com/plugins#settings/Connectors?create-connector=true&redirectAfter=%2Fplugins"
                       target="_blank"
                       rel="noreferrer"
@@ -159,7 +159,7 @@ function ConnectPage() {
                   <>
                     Open the{" "}
                     <a
-                      className="text-[#DFBA73] underline"
+                      className="text-[#E5C158] underline"
                       href={claudeLink}
                       target="_blank"
                       rel="noreferrer"
@@ -183,7 +183,7 @@ function ConnectPage() {
                 items={[
                   <>Run this in a terminal:</>,
                   <>
-                    Start Claude Code and run <code className="text-[#DFBA73]">/mcp</code> to check
+                    Start Claude Code and run <code className="text-[#E5C158]">/mcp</code> to check
                     it&apos;s connected.
                   </>,
                   <>Ask Claude Code to use {APP_NAME}.</>,
@@ -212,7 +212,7 @@ function ConnectPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="font-display text-2xl uppercase text-white md:text-3xl">
+          <h2 className="font-display text-2xl text-white md:text-3xl">
             Refresh it after I update the site
           </h2>
           <p className="mt-3 max-w-2xl font-mono text-sm leading-[1.6] text-white/70">
@@ -252,7 +252,7 @@ function ConnectPage() {
                   <>Start a new Claude Code session — it reloads on connect.</>,
                   <>
                     If the address changed, run{" "}
-                    <code className="text-[#DFBA73]">claude mcp remove {SLUG}</code> and run the
+                    <code className="text-[#E5C158]">claude mcp remove {SLUG}</code> and run the
                     install command again.
                   </>,
                   <>Ask Claude Code to use {APP_NAME}.</>,
@@ -276,7 +276,7 @@ function ConnectPage() {
         <div className="mt-12 flex flex-wrap gap-3">
           <Link
             to="/audit"
-            className="bg-[#FF3333] px-5 py-3 font-mono text-xs font-bold tracking-widest text-black"
+            className="bg-[#E5C158] px-5 py-3 font-mono text-xs font-bold tracking-widest text-black"
           >
             GET A FREE AUDIT
           </Link>

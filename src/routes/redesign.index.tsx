@@ -91,7 +91,7 @@ function RedesignGeneratorPage() {
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--furnace)]">
             Redesign generator
           </span>
-          <h1 className="mt-4 font-display text-[var(--type-display)] uppercase leading-[0.9]">
+          <h1 className="mt-4 font-display text-[var(--type-display)] leading-[0.9]">
             See your website redesigned
           </h1>
           <p className="mt-5 max-w-[52ch] text-[var(--type-lead)] leading-relaxed text-[var(--ink-muted)]">

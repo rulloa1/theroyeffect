@@ -61,15 +61,13 @@ function StackCard({
     >
       <motion.div
         style={animate ? { scale } : {}}
-        className="relative min-h-56 origin-top border border-white/10 bg-[#0f0a26] p-7 shadow-[0_-12px_40px_rgba(3,0,20,0.7)] md:min-h-64 md:p-10"
+        className="relative min-h-56 origin-top border border-white/10 bg-[#1A1611] p-7 shadow-[0_-12px_40px_rgba(11,10,8,0.7)] md:min-h-64 md:p-10"
       >
         <span className="absolute right-5 top-3 font-display text-6xl text-white/10 md:text-7xl">
           {item.step}
         </span>
-        <span className="font-mono text-xs tracking-widest text-[#FF3333]">STEP {item.step}</span>
-        <h3 className="mt-3 max-w-md font-display text-2xl uppercase text-white md:text-3xl">
-          {item.title}
-        </h3>
+        <span className="font-mono text-xs tracking-widest text-[#E5C158]">STEP {item.step}</span>
+        <h3 className="mt-3 max-w-md font-display text-2xl text-white md:text-3xl">{item.title}</h3>
         <p className="mt-3 max-w-lg font-mono text-base leading-[1.6] text-white/90">{item.body}</p>
       </motion.div>
     </div>

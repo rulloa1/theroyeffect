@@ -77,7 +77,7 @@ export function AdminProposalsView({
 
       {proposals.length === 0 ? (
         <div className={emptyState}>
-          <p className="font-display text-[22px] uppercase text-white/70">No agreements yet</p>
+          <p className="font-display text-[22px] text-white/70">No agreements yet</p>
           <p className="mt-2 font-mono text-[11px] text-white/40">
             Scope agreements you generate show up here to send, sign and track.
           </p>
@@ -93,14 +93,14 @@ export function AdminProposalsView({
             >
               <div className="min-w-0 flex-[1_1_240px]">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className="text-[19px] uppercase text-white">{prop.client_name}</h3>
+                  <h3 className="text-[19px] text-white">{prop.client_name}</h3>
                   <span
                     className={
                       signed
                         ? "bg-[#34d399] px-2 py-[3px] font-mono text-[9px] font-bold tracking-[0.2em] text-black whitespace-nowrap"
                         : prop.status === "archived"
                           ? "border border-white/15 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-white/50 whitespace-nowrap"
-                          : "border border-[#FF3333]/50 bg-[#FF3333]/10 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-[#FF3333] whitespace-nowrap"
+                          : "border border-[#E5C158]/50 bg-[#E5C158]/10 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-[#E5C158] whitespace-nowrap"
                     }
                   >
                     {/* `viewed` and `archived` are declared statuses too — neither is a
@@ -200,7 +200,7 @@ export function AdminProposalsView({
                       toast.success("Proposal deleted");
                     }
                   }}
-                  className="p-1.5 text-white/40 transition-colors hover:text-[#FF3333]"
+                  className="p-1.5 text-white/40 transition-colors hover:text-[#E5C158]"
                   title="Delete proposal"
                   aria-label={`Delete proposal for ${prop.client_name}`}
                 >

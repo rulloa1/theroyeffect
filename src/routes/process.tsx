@@ -35,7 +35,7 @@ function ProcessPage() {
         <KineticHeading
           text="From brief to launch"
           triggerOnMount
-          className="mt-3 font-display text-5xl uppercase leading-[0.95] text-[var(--ink)] md:text-7xl"
+          className="mt-3 font-display text-5xl leading-[0.95] text-[var(--ink)] md:text-7xl"
         />
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           A straightforward, milestone-driven build process with zero handoff surprises.
@@ -49,9 +49,7 @@ function ProcessPage() {
               <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
                 {item.step}
               </span>
-              <h2 className="mt-2 font-display text-2xl uppercase text-[var(--ink)]">
-                {item.title}
-              </h2>
+              <h2 className="mt-2 font-display text-2xl text-[var(--ink)]">{item.title}</h2>
               <p className="mt-3 font-sans text-sm leading-relaxed text-[var(--ink-muted)]">
                 {item.body}
               </p>

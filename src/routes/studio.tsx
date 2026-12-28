@@ -27,9 +27,7 @@ export const Route = createFileRoute("/studio")({
 });
 
 function H2({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="mt-10 font-display text-xl uppercase tracking-tight text-white">{children}</h2>
-  );
+  return <h2 className="mt-10 font-display text-xl tracking-tight text-white">{children}</h2>;
 }
 
 function StudioPage() {
@@ -58,7 +56,7 @@ function StudioPage() {
             Operated by The Roy Effect (Rory Ulloa). Contact:{" "}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="text-[#DFBA73] underline underline-offset-4 hover:text-white"
+              className="text-[#E5C158] underline underline-offset-4 hover:text-white"
             >
               {CONTACT_EMAIL}
             </a>
@@ -69,7 +67,7 @@ function StudioPage() {
             <li>
               <a
                 href={PRIVACY_URL}
-                className="text-[#DFBA73] underline underline-offset-4 hover:text-white"
+                className="text-[#E5C158] underline underline-offset-4 hover:text-white"
               >
                 Privacy Policy
               </a>
@@ -77,7 +75,7 @@ function StudioPage() {
             <li>
               <a
                 href={TERMS_URL}
-                className="text-[#DFBA73] underline underline-offset-4 hover:text-white"
+                className="text-[#E5C158] underline underline-offset-4 hover:text-white"
               >
                 Terms of Service
               </a>

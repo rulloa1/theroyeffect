@@ -34,7 +34,7 @@ export interface AdminProspectsViewProps {
 type Tab = "hot" | "all" | "drafted" | "contacted" | "analytics";
 
 const painTone = (score: number) =>
-  score >= 40 ? "text-[#FF3333]" : score >= 20 ? "text-amber-300" : "text-white/50";
+  score >= 40 ? "text-[#E5C158]" : score >= 20 ? "text-amber-300" : "text-white/50";
 
 export function AdminProspectsView({
   prospects,
@@ -86,7 +86,7 @@ export function AdminProspectsView({
       {/* Finder controls */}
       <div className="flex flex-wrap items-end gap-4 border border-white/10 bg-white/[0.02] p-4">
         <div className="flex items-start gap-3">
-          <Radar className="mt-0.5 size-5 text-[#FF3333]" />
+          <Radar className="mt-0.5 size-5 text-[#E5C158]" />
           <div>
             <p className="font-mono text-xs tracking-widest text-white">PROSPECT FINDER</p>
             <p className="mt-1 max-w-md font-mono text-[10px] leading-relaxed text-white/40">
@@ -136,7 +136,7 @@ export function AdminProspectsView({
           type="button"
           disabled={busy !== null}
           onClick={() => onFind(industry, city)}
-          className="flex items-center gap-2 bg-[#FF3333] px-5 py-2.5 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
+          className="flex items-center gap-2 bg-[#E5C158] px-5 py-2.5 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
         >
           <Search className="size-3.5" />
           {busy === "find" ? "SEARCHING…" : "FIND PROSPECTS"}
@@ -234,7 +234,7 @@ export function AdminProspectsView({
                         <ExternalLink className="size-3" />
                       </a>
                     ) : (
-                      <span className="bg-[#FF3333] px-2 py-0.5 font-mono text-[10px] font-bold text-black">
+                      <span className="bg-[#E5C158] px-2 py-0.5 font-mono text-[10px] font-bold text-black">
                         NO WEBSITE
                       </span>
                     )}
@@ -321,7 +321,7 @@ export function AdminProspectsView({
                     key={s.code}
                     className={`border px-2 py-1 font-mono text-[10px] ${
                       s.severity === "critical"
-                        ? "border-[#FF3333]/40 text-[#FF3333]"
+                        ? "border-[#E5C158]/40 text-[#E5C158]"
                         : "border-white/10 text-white/50"
                     }`}
                   >
@@ -339,7 +339,7 @@ export function AdminProspectsView({
                         key={v.key}
                         className={`border p-3 ${
                           active
-                            ? "border-[#FF3333]/60 bg-[#FF3333]/[0.06]"
+                            ? "border-[#E5C158]/60 bg-[#E5C158]/[0.06]"
                             : "border-white/10 bg-black/40"
                         }`}
                       >
@@ -353,7 +353,7 @@ export function AdminProspectsView({
                             onClick={() => onSelectVariant(p.id, v.key)}
                             className={`px-3 py-1 font-mono text-[10px] font-bold tracking-widest disabled:opacity-40 ${
                               active
-                                ? "bg-[#FF3333] text-black"
+                                ? "bg-[#E5C158] text-black"
                                 : "border border-white/20 text-white/70"
                             }`}
                           >
@@ -444,7 +444,7 @@ export function AdminProspectsView({
                           type="button"
                           disabled={busy !== null || !p.contact_email || p.draft_status === "sent"}
                           onClick={() => onSend(p.id)}
-                          className="flex items-center gap-2 bg-[#FF3333] px-4 py-1.5 font-mono text-[10px] font-bold tracking-widest text-black disabled:opacity-40"
+                          className="flex items-center gap-2 bg-[#E5C158] px-4 py-1.5 font-mono text-[10px] font-bold tracking-widest text-black disabled:opacity-40"
                         >
                           <Send className="size-3" />
                           {p.draft_status === "sent"
