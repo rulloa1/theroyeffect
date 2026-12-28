@@ -37,13 +37,18 @@ const lead = (overrides: Partial<CrmLead> = {}): CrmLead => ({
   ...overrides,
 });
 
-const booking = (id: string, slotStart: string, status = "scheduled") => ({
+const booking = (
+  id: string,
+  slotStart: string,
+  status = "scheduled",
+  fullName = "Jordan Lee",
+) => ({
   id,
   slot_start: slotStart,
   slot_end: slotStart,
   time_zone: "America/Chicago",
   status,
-  full_name: "Jordan Lee",
+  full_name: fullName,
   email: "jordan@example.com",
   phone: null,
 });
@@ -157,8 +162,16 @@ describe("buildSignals", () => {
       {
         ...empty,
         leads: [
-          lead({ id: "x", full_name: "Later Person", bookings: [booking("l", hoursFromNow(72))] }),
-          lead({ id: "y", full_name: "Soon Person", bookings: [booking("s", hoursFromNow(6))] }),
+          lead({
+            id: "x",
+            full_name: "Later Person",
+            bookings: [booking("l", hoursFromNow(72), "scheduled", "Later Person")],
+          }),
+          lead({
+            id: "y",
+            full_name: "Soon Person",
+            bookings: [booking("s", hoursFromNow(6), "scheduled", "Soon Person")],
+          }),
         ],
       },
       NOW,

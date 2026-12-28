@@ -158,9 +158,7 @@ export function AdminSignalView({
               >
                 {chipLabel[chip]}
                 {!loading && laneCount(chip) > 0 && (
-                  <span className="ml-1.5 font-mono text-[10px] opacity-70">
-                    {laneCount(chip)}
-                  </span>
+                  <span className="ml-1.5 font-mono text-[10px] opacity-70">{laneCount(chip)}</span>
                 )}
               </Button>
             ))}

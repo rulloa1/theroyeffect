@@ -902,9 +902,7 @@ function AdminPage() {
   const briefs = ordersData?.briefs ?? [];
   const inquiries = inquiriesData?.inquiries ?? [];
   const leads = pipelineData?.leads ?? [];
-  const unreadChatCount = (chatsData?.conversations ?? []).filter(
-    (c) => c.unread_count > 0,
-  ).length;
+  const unreadChatCount = (chatsData?.conversations ?? []).filter((c) => c.unread_count > 0).length;
 
   // The four sources the Signal queue cannot do without; the rest only add items.
   const signalLoading = ordersLoading || inquiriesLoading || pipelineLoading || proposalsLoading;
@@ -1228,9 +1226,7 @@ function AdminPage() {
             <Logo variant="compact" size="md" href="/" />
           </div>
           {checking ? (
-            <p className="mt-6 font-mono text-[11px] text-foreground/70">
-              Checking studio access…
-            </p>
+            <p className="mt-6 font-mono text-[11px] text-foreground/70">Checking studio access…</p>
           ) : (
             <>
               <ShieldAlert className="mx-auto mt-6 size-6 text-primary" />
