@@ -88,6 +88,15 @@ export const adminListOrders = createServerFn({ method: "GET" })
         .limit(100),
     ]);
 
+    // Surface a failed read instead of returning an empty list: an empty
+    // dashboard reads as "no orders", which is the wrong thing to believe.
+    if (ordersResult.error) {
+      throw new Error(`Could not load orders: ${ordersResult.error.message}`);
+    }
+    if (briefsResult.error) {
+      console.error("adminListOrders: briefs read failed", briefsResult.error);
+    }
+
     const briefs = (briefsResult.data ?? []) as AdminBrief[];
     const briefMap = new Map<string, AdminBrief>();
     for (const b of briefs) {

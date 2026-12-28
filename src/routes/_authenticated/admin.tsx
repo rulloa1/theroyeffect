@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useIsFetching, useQuery, useQueryClient, type Query } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
   Bot,
@@ -16,12 +16,16 @@ import {
   FolderKanban,
   Rocket,
   Phone,
+  RefreshCw,
+  ShieldAlert,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { buildSignals, formatMoney, hubNumbers, upcomingCalls } from "@/lib/admin/signals";
 
 import {
   adminDeletePortfolioProject,
@@ -117,6 +121,10 @@ import {
 } from "@/utils/automation.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  // The open section lives in the URL (?view=pipeline) so a refresh, the back
+  // button and bookmarks all land where Rory left off.
+  validateSearch: (search: Record<string, unknown>): { view?: string } =>
+    typeof search["view"] === "string" ? { view: search["view"] } : {},
   head: () => ({
     meta: [
       { title: "Studio Command Hub — theroyeffect.com" },
@@ -166,6 +174,81 @@ type MainView =
   | "COLDCALLS"
   | "FINANCIALS";
 
+const MAIN_VIEWS: readonly MainView[] = [
+  "SIGNAL",
+  "PROJECTS",
+  "PIPELINE",
+  "AUTOPILOT",
+  "SETUP",
+  "PROSPECTS",
+  "INQUIRIES",
+  "CHATS",
+  "PROPOSALS",
+  "PORTFOLIO",
+  "CLIENTPORTAL",
+  "REDESIGN",
+  "OPPORTUNITY",
+  "COLDCALLS",
+  "FINANCIALS",
+];
+
+const toMainView = (value: string | undefined): MainView => {
+  const upper = (value ?? "").toUpperCase();
+  return (MAIN_VIEWS as readonly string[]).includes(upper) ? (upper as MainView) : "SIGNAL";
+};
+
+interface NavItem {
+  id: MainView;
+  label: string;
+  icon: typeof Radar;
+}
+
+/** Fifteen views read as five jobs: what's urgent, leads, clients, growth, the studio. */
+const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
+  { label: "Today", items: [{ id: "SIGNAL", label: "Signal", icon: Radar }] },
+  {
+    label: "Leads",
+    items: [
+      { id: "PIPELINE", label: "Pipeline", icon: Users },
+      { id: "INQUIRIES", label: "Client leads", icon: MessageSquare },
+      { id: "CHATS", label: "Website chat", icon: MessageSquare },
+      { id: "AUTOPILOT", label: "Autopilot", icon: Bot },
+    ],
+  },
+  {
+    label: "Clients",
+    items: [
+      { id: "PROJECTS", label: "Projects", icon: Briefcase },
+      { id: "SETUP", label: "Purchase setup", icon: Rocket },
+      { id: "PROPOSALS", label: "Proposals", icon: FileCheck },
+      { id: "CLIENTPORTAL", label: "Client portal", icon: FolderKanban },
+    ],
+  },
+  {
+    label: "Growth",
+    items: [
+      { id: "PROSPECTS", label: "Prospects", icon: Radar },
+      { id: "OPPORTUNITY", label: "Deal finder", icon: DollarSign },
+      { id: "REDESIGN", label: "Redesign & pitch", icon: Rocket },
+      { id: "COLDCALLS", label: "Cold calls", icon: Phone },
+    ],
+  },
+  {
+    label: "Studio",
+    items: [
+      { id: "PORTFOLIO", label: "Portfolio", icon: Eye },
+      { id: "FINANCIALS", label: "Financials", icon: DollarSign },
+    ],
+  },
+];
+
+const isWaitingRun = (r: { status: string }) => r.status === "ready" || r.status === "failed";
+const isAwaitingSignature = (p: { status: string }) => p.status === "sent" || p.status === "viewed";
+const isHotProspect = (p: { pain_score: number; status: string }) =>
+  p.pain_score >= 20 && p.status === "new";
+
+const isAdminQuery = (query: Query) => String(query.queryKey[0] ?? "").startsWith("admin-");
+
 function AdminPage() {
   const environment = getStripeEnvironment();
   const queryClient = useQueryClient();
@@ -213,7 +296,40 @@ function AdminPage() {
   const retryOnboardingFn = useServerFn(adminRetryOnboarding);
   const dismissOnboardingFn = useServerFn(adminDismissOnboarding);
 
-  const [currentView, setCurrentView] = useState<MainView>("SIGNAL");
+  const search = Route.useSearch();
+  const navigate = useNavigate();
+  const currentView = toMainView(search.view);
+  const setCurrentView = (view: MainView) => {
+    void navigate({
+      to: "/admin",
+      search: view === "SIGNAL" ? {} : { view: view.toLowerCase() },
+    });
+  };
+
+  // Every server function below re-checks the admin role, but checking it here
+  // first means a signed-in client never sees an empty studio shell and the hub
+  // doesn't fire a dozen requests that are bound to be refused.
+  const roleQuery = useQuery({
+    queryKey: ["admin-role"],
+    queryFn: async () => {
+      const { data: userData } = await supabase.auth.getUser();
+      const userId = userData.user?.id;
+      if (!userId) return false;
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", userId)
+        .eq("role", "admin")
+        .maybeSingle();
+      if (error) throw error;
+      return Boolean(data);
+    },
+    retry: 1,
+    staleTime: 5 * 60_000,
+  });
+  const adminReady = roleQuery.data === true;
+  const fetchingCount = useIsFetching({ predicate: isAdminQuery });
+  const refreshAll = () => queryClient.invalidateQueries({ predicate: isAdminQuery });
   const [filterTab, setFilterTab] = useState<FilterTab>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
@@ -279,19 +395,26 @@ function AdminPage() {
     queryKey: ["admin-orders", environment],
     queryFn: () => listOrders({ data: { environment } }),
     retry: false,
+    enabled: adminReady,
   });
 
-  const { data: inquiriesData } = useQuery({
+  const {
+    data: inquiriesData,
+    isLoading: inquiriesLoading,
+    isError: inquiriesFailed,
+  } = useQuery({
     queryKey: ["admin-inquiries"],
     queryFn: () => listInquiries(),
     retry: false,
+    enabled: adminReady,
   });
 
-  const { data: chatsData } = useQuery({
+  const { data: chatsData, isError: chatsFailed } = useQuery({
     queryKey: ["admin-chats"],
     queryFn: () => listChats(),
     retry: false,
     refetchInterval: 60_000,
+    enabled: adminReady,
   });
 
   const setChatStatus = async (conversationId: string, status: "new" | "handled") => {
@@ -303,30 +426,42 @@ function AdminPage() {
     }
   };
 
-  const { data: proposalsData } = useQuery({
+  const {
+    data: proposalsData,
+    isLoading: proposalsLoading,
+    isError: proposalsFailed,
+  } = useQuery({
     queryKey: ["admin-proposals"],
     queryFn: () => listProposals(),
     retry: false,
+    enabled: adminReady,
   });
 
-  const { data: pipelineData } = useQuery({
+  const {
+    data: pipelineData,
+    isLoading: pipelineLoading,
+    isError: pipelineFailed,
+  } = useQuery({
     queryKey: ["admin-pipeline"],
     queryFn: () => listPipeline(),
     retry: false,
+    enabled: adminReady,
   });
 
-  const { data: autopilotData } = useQuery({
+  const { data: autopilotData, isError: autopilotFailed } = useQuery({
     queryKey: ["admin-autopilot"],
     queryFn: () => getAutopilot(),
     retry: false,
+    enabled: adminReady,
   });
 
   const refreshAutopilot = () => queryClient.invalidateQueries({ queryKey: ["admin-autopilot"] });
 
-  const { data: onboardingData } = useQuery({
+  const { data: onboardingData, isError: onboardingFailed } = useQuery({
     queryKey: ["admin-onboarding"],
     queryFn: () => listOnboarding(),
     retry: false,
+    enabled: adminReady,
   });
 
   const refreshOnboarding = () => queryClient.invalidateQueries({ queryKey: ["admin-onboarding"] });
@@ -468,10 +603,11 @@ function AdminPage() {
   const sendRedesignPitchFn = useServerFn(adminSendRedesignPitch);
   const downloadRedesignPdfFn = useServerFn(adminDownloadRedesignPdf);
 
-  const { data: redesignData } = useQuery({
+  const { data: redesignData, isError: redesignFailed } = useQuery({
     queryKey: ["admin-redesign"],
     queryFn: () => listRedesignRuns(),
     retry: false,
+    enabled: adminReady && currentView === "REDESIGN",
   });
 
   const refreshRedesign = () => queryClient.invalidateQueries({ queryKey: ["admin-redesign"] });
@@ -567,11 +703,13 @@ function AdminPage() {
   const deleteColdCallFn = useServerFn(adminDeleteColdCall);
   const [coldCallPrefill, setColdCallPrefill] = useState<ColdCallPrefill | null>(null);
 
-  const { data: coldCallData } = useQuery({
+  // Live call status only matters while the Cold calls view is open.
+  const { data: coldCallData, isError: coldCallsFailed } = useQuery({
     queryKey: ["admin-cold-calls"],
     queryFn: () => listColdCalls(),
     retry: false,
-    refetchInterval: 20000,
+    enabled: adminReady && currentView === "COLDCALLS",
+    refetchInterval: currentView === "COLDCALLS" ? 20_000 : false,
   });
 
   const refreshColdCalls = () => queryClient.invalidateQueries({ queryKey: ["admin-cold-calls"] });
@@ -604,16 +742,18 @@ function AdminPage() {
     }
   };
 
-  const { data: prospectsData } = useQuery({
+  const { data: prospectsData, isError: prospectsFailed } = useQuery({
     queryKey: ["admin-prospects"],
     queryFn: () => listProspects(),
     retry: false,
+    enabled: adminReady,
   });
 
   const { data: prospectAnalytics } = useQuery({
     queryKey: ["admin-prospect-analytics"],
     queryFn: () => prospectAnalyticsFn(),
     retry: false,
+    enabled: adminReady && currentView === "PROSPECTS",
   });
 
   const refreshProspects = async () => {
@@ -751,16 +891,75 @@ function AdminPage() {
     queryKey: ["admin-portfolio"],
     queryFn: () => listPortfolio(),
     retry: false,
+    enabled: adminReady && currentView === "PORTFOLIO",
   });
 
   // Stats
-  const activeProjectsCount = (ordersData?.orders ?? []).length;
   const unreadInquiriesCount = (inquiriesData?.inquiries ?? []).filter(
     (i) => i.status === "unread",
   ).length;
-  const pendingBalanceTotal = (ordersData?.orders ?? [])
-    .filter((o) => o.balance_due_cents > 0 && o.balance_status === "pending")
-    .reduce((sum, o) => sum + o.balance_due_cents, 0);
+  const orders = ordersData?.orders ?? [];
+  const briefs = ordersData?.briefs ?? [];
+  const inquiries = inquiriesData?.inquiries ?? [];
+  const leads = pipelineData?.leads ?? [];
+  const unreadChatCount = (chatsData?.conversations ?? []).filter(
+    (c) => c.unread_count > 0,
+  ).length;
+
+  // The four sources the Signal queue cannot do without; the rest only add items.
+  const signalLoading = ordersLoading || inquiriesLoading || pipelineLoading || proposalsLoading;
+  const failedSources = [
+    ordersError ? "projects and payments" : null,
+    inquiriesFailed ? "client leads" : null,
+    pipelineFailed ? "the lead pipeline" : null,
+    proposalsFailed ? "proposals" : null,
+    chatsFailed ? "website chat" : null,
+    autopilotFailed ? "autopilot drafts" : null,
+    onboardingFailed ? "purchase setup" : null,
+    prospectsFailed ? "prospects" : null,
+    redesignFailed ? "redesign runs" : null,
+    coldCallsFailed ? "cold calls" : null,
+  ].filter((name): name is string => name !== null);
+
+  const signalCount = useMemo(
+    () =>
+      buildSignals({
+        orders,
+        briefs,
+        inquiries,
+        leads,
+        proposals: proposalsData ?? [],
+        onboardingRuns: onboardingData?.runs ?? [],
+        drafts: autopilotData?.drafts ?? [],
+        unreadChats: unreadChatCount,
+      }).length,
+    [
+      orders,
+      briefs,
+      inquiries,
+      leads,
+      proposalsData,
+      onboardingData,
+      autopilotData,
+      unreadChatCount,
+    ],
+  );
+  const nextCall = useMemo(() => upcomingCalls(leads)[0] ?? null, [leads]);
+  const numbers = useMemo(
+    () => hubNumbers(orders, leads, inquiries, briefs),
+    [orders, leads, inquiries, briefs],
+  );
+
+  /** What each nav item shows as its badge: only counts that need a decision. */
+  const navBadge: Partial<Record<MainView, number>> = {
+    PIPELINE: leads.filter((l) => l.stage === "new").length,
+    INQUIRIES: unreadInquiriesCount,
+    CHATS: unreadChatCount,
+    AUTOPILOT: (autopilotData?.drafts ?? []).filter((d) => d.status === "draft").length,
+    SETUP: (onboardingData?.runs ?? []).filter(isWaitingRun).length,
+    PROPOSALS: (proposalsData ?? []).filter(isAwaitingSignature).length,
+    PROSPECTS: (prospectsData?.prospects ?? []).filter(isHotProspect).length,
+  };
 
   const refreshPipeline = () => queryClient.invalidateQueries({ queryKey: ["admin-pipeline"] });
 
@@ -1019,6 +1218,58 @@ function AdminPage() {
     setIsProposalModalOpen(true);
   };
 
+  if (!adminReady) {
+    const checking = roleQuery.isLoading;
+    const failed = roleQuery.isError;
+    return (
+      <main className="admin-dashboard grid min-h-screen place-items-center bg-background px-5">
+        <div className="w-full max-w-md border border-border bg-card p-8 text-center">
+          <div className="flex justify-center">
+            <Logo variant="compact" size="md" href="/" />
+          </div>
+          {checking ? (
+            <p className="mt-6 font-mono text-[11px] text-foreground/70">
+              Checking studio access…
+            </p>
+          ) : (
+            <>
+              <ShieldAlert className="mx-auto mt-6 size-6 text-primary" />
+              <h1 className="mt-3 font-display text-2xl font-semibold text-foreground">
+                {failed ? "Couldn't confirm access" : "Studio owners only"}
+              </h1>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/70">
+                {failed
+                  ? "The access check didn't finish. Check your connection and try again."
+                  : "This account isn't set up as a studio admin. Clients can follow their project in the portal."}
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-2">
+                {failed ? (
+                  <Button type="button" onClick={() => void roleQuery.refetch()}>
+                    Try again
+                  </Button>
+                ) : (
+                  <Link to="/account" className="admin-utility-link">
+                    Go to my account
+                  </Link>
+                )}
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={async () => {
+                    await supabase.auth.signOut();
+                    window.location.assign("/auth");
+                  }}
+                >
+                  Sign in as someone else
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="admin-dashboard min-h-screen bg-background px-5 pb-20 pt-6 md:px-10 md:pt-10">
       <Toaster />
@@ -1036,7 +1287,18 @@ function AdminPage() {
               </h1>
             </div>
           </div>
-          <div className="admin-header-actions flex flex-wrap gap-2">
+          <div className="admin-header-actions flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => void refreshAll()}
+              disabled={fetchingCount > 0}
+              className="admin-utility-link gap-2"
+              aria-label="Refresh dashboard data"
+            >
+              <RefreshCw className={`size-3.5 ${fetchingCount > 0 ? "animate-spin" : ""}`} />
+              {fetchingCount > 0 ? "Updating" : "Refresh"}
+            </Button>
             <Link to="/briefs" className="admin-utility-link">
               Project briefs
             </Link>
@@ -1049,125 +1311,142 @@ function AdminPage() {
           </div>
         </div>
 
-        {/* Quick KPI Stat Cards */}
+        {/* Headline numbers: each one opens the view that explains it. */}
         <div className="admin-overview mt-6 grid grid-cols-2 border-y border-border lg:grid-cols-4">
-          <div className="admin-overview-item py-5 pr-4">
-            <span className="font-mono text-[11px] text-foreground/70">Active Projects</span>
-            <p className="mt-1 font-display text-4xl font-semibold leading-none text-foreground">
-              {activeProjectsCount}
-            </p>
-            <span className="mt-2 block text-xs text-foreground/60">Commissions & Retainers</span>
-          </div>
-
-          <div className="admin-overview-item py-5 pr-4">
-            <span className="font-mono text-[11px] text-foreground/70">New Inquiries</span>
-            <p className="mt-1 font-display text-4xl font-semibold leading-none text-primary">
-              {unreadInquiriesCount}
-            </p>
-            <span className="mt-2 block text-xs text-foreground/60">
-              {unreadInquiriesCount === 0 ? "Inbox up to date" : "Unread client messages"}
-            </span>
-          </div>
-
-          <div className="admin-overview-item py-5 pr-4">
-            <span className="font-mono text-[11px] text-foreground/70">Pending Balances</span>
-            <p className="mt-1 font-display text-4xl font-semibold leading-none text-foreground">
-              {money(pendingBalanceTotal, "USD")}
-            </p>
-            <span className="mt-2 block text-xs text-foreground/60">
-              Awaiting project completion
-            </span>
-          </div>
-
-          <div className="admin-overview-item py-5 pr-4">
-            <span className="font-mono text-[11px] text-foreground/70">Showcase Work</span>
-            <p className="mt-1 font-display text-4xl font-semibold leading-none text-foreground">
-              {(portfolioData?.projects ?? []).length}
-            </p>
-            <span className="mt-2 block text-xs text-foreground/60">Live portfolio items</span>
-          </div>
-        </div>
-
-        {/* View Switcher Tabs */}
-        <nav
-          aria-label="Dashboard views"
-          className="admin-tabs mt-8 flex gap-1 overflow-x-auto border-b border-border pb-0"
-        >
           {[
-            { id: "SIGNAL", label: "SIGNAL HUB", icon: Radar },
-            { id: "PROJECTS", label: "CURRENT PROJECTS", icon: Briefcase },
             {
-              id: "PIPELINE",
-              label: `LEAD PIPELINE (${(pipelineData?.leads ?? []).length})`,
-              icon: Users,
+              label: "Needs you now",
+              value: signalLoading ? "—" : String(signalCount),
+              sub: signalCount === 0 ? "Queue clear" : "Open the action queue",
+              accent: signalCount > 0,
+              view: "SIGNAL" as MainView,
             },
             {
-              id: "SETUP",
-              label: `NEW PURCHASE SETUP (${(onboardingData?.runs ?? []).filter((r) => r.status === "ready" || r.status === "failed").length})`,
-              icon: Rocket,
-            },
-            { id: "COLDCALLS", label: "COLD CALLS", icon: Phone },
-            {
-              id: "AUTOPILOT",
-              label: `FOLLOW-UP AUTOPILOT (${(autopilotData?.drafts ?? []).filter((d) => d.status === "draft").length})`,
-              icon: Bot,
+              label: "Next call",
+              value: signalLoading ? "—" : (nextCall?.relative ?? "None"),
+              sub: nextCall ? `${nextCall.name} · ${nextCall.when}` : "No discovery calls booked",
+              accent: false,
+              view: "PIPELINE" as MainView,
             },
             {
-              id: "PROSPECTS",
-              label: `PROSPECT FINDER (${(prospectsData?.prospects ?? []).filter((p) => p.pain_score >= 20 && p.status === "new").length})`,
-              icon: Radar,
+              label: "New leads · 7 days",
+              value: signalLoading ? "—" : String(numbers.newLeads7d),
+              sub: "Site forms, briefs and calls",
+              accent: false,
+              view: "PIPELINE" as MainView,
             },
             {
-              id: "INQUIRIES",
-              label: `CLIENT LEADS (${unreadInquiriesCount})`,
-              icon: MessageSquare,
+              label: "Collected this month",
+              value: signalLoading ? "—" : formatMoney(numbers.collectedThisMonthCents),
+              sub:
+                numbers.openBalanceCents > 0
+                  ? `${formatMoney(numbers.openBalanceCents)} in open balances`
+                  : "No open balances",
+              accent: false,
+              view: "FINANCIALS" as MainView,
             },
-            {
-              id: "CHATS",
-              label: `WEBSITE CHAT (${(chatsData?.conversations ?? []).filter((c) => c.unread_count > 0).length})`,
-              icon: MessageSquare,
-            },
-            {
-              id: "PROPOSALS",
-              label: `PROPOSALS & CONTRACTS (${(proposalsData ?? []).length})`,
-              icon: FileCheck,
-            },
-            { id: "PORTFOLIO", label: "PORTFOLIO MANAGER", icon: Eye },
-            { id: "CLIENTPORTAL", label: "CLIENT PORTAL", icon: FolderKanban },
-            { id: "OPPORTUNITY", label: "DEAL FINDER", icon: DollarSign },
-            {
-              id: "REDESIGN",
-              label: `REDESIGN & PITCH (${(redesignData?.runs ?? []).length})`,
-              icon: Rocket,
-            },
-            { id: "FINANCIALS", label: "FINANCIALS & STATS", icon: DollarSign },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const isActive = currentView === tab.id;
-            return (
-              <Button
-                key={tab.id}
-                type="button"
-                onClick={() => setCurrentView(tab.id as MainView)}
-                aria-current={isActive ? "page" : undefined}
-                variant="ghost"
-                className={`admin-tab flex shrink-0 items-center gap-2 rounded-none border-b-2 px-4 py-3 font-sans text-sm font-medium transition-colors ${
-                  isActive
-                    ? "border-primary bg-primary/10 text-foreground"
-                    : "border-transparent text-foreground/65 hover:bg-card hover:text-foreground"
+          ].map((stat) => (
+            <button
+              key={stat.label}
+              type="button"
+              onClick={() => setCurrentView(stat.view)}
+              className="admin-overview-item py-5 pr-4 text-left transition-colors hover:bg-card/60"
+            >
+              <span className="font-mono text-[11px] text-foreground/70">{stat.label}</span>
+              <p
+                className={`mt-1 font-display text-3xl font-semibold leading-none sm:text-4xl ${
+                  stat.accent ? "text-primary" : "text-foreground"
                 }`}
               >
-                <Icon className="size-3.5" />
-                {tab.label}
-              </Button>
-            );
-          })}
+                {stat.value}
+              </p>
+              <span className="mt-2 block truncate text-xs text-foreground/60">{stat.sub}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Section picker: a native select on phones, grouped tabs from tablet up. */}
+        <label className="mt-8 block md:hidden">
+          <span className="font-mono text-[11px] text-foreground/70">Section</span>
+          <select
+            value={currentView}
+            onChange={(e) => setCurrentView(e.target.value as MainView)}
+            className="mt-2 block min-h-12 w-full rounded-sm border border-border bg-card px-3 font-sans text-base text-foreground"
+          >
+            {NAV_GROUPS.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.items.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                    {navBadge[item.id] ? ` (${navBadge[item.id]})` : ""}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+
+        <nav
+          aria-label="Dashboard views"
+          className="admin-tabs mt-8 hidden items-stretch gap-1 overflow-x-auto border-b border-border pb-0 md:flex"
+        >
+          {NAV_GROUPS.map((group, groupIndex) => (
+            <div
+              key={group.label}
+              role="group"
+              aria-label={group.label}
+              className={`flex shrink-0 items-stretch gap-1 ${
+                groupIndex > 0 ? "ml-3 border-l border-border pl-3" : ""
+              }`}
+            >
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const isActive = currentView === item.id;
+                const badge = navBadge[item.id] ?? 0;
+                return (
+                  <Button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setCurrentView(item.id)}
+                    aria-current={isActive ? "page" : undefined}
+                    variant="ghost"
+                    className={`admin-tab flex shrink-0 items-center gap-2 rounded-none border-b-2 px-3 py-3 font-sans text-sm font-medium transition-colors ${
+                      isActive
+                        ? "border-primary bg-primary/10 text-foreground"
+                        : "border-transparent text-foreground/65 hover:bg-card hover:text-foreground"
+                    }`}
+                  >
+                    <Icon className="size-3.5" />
+                    {item.label}
+                    {badge > 0 && (
+                      <span className="rounded-sm bg-primary/15 px-1.5 font-mono text-[10px] font-semibold text-primary">
+                        {badge}
+                      </span>
+                    )}
+                  </Button>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
-        {ordersError && (
-          <p className="mt-10 font-mono text-xs text-amber-300">
-            You don’t have admin access on this account. Please sign in as an admin.
-          </p>
+        {currentView !== "SIGNAL" && failedSources.length > 0 && (
+          <div
+            role="alert"
+            className="mt-6 flex flex-wrap items-center gap-3 rounded-sm border border-amber-400/40 bg-amber-400/[0.06] px-4 py-3"
+          >
+            <p className="min-w-0 flex-1 text-sm text-foreground/85">
+              Couldn't load {failedSources.join(", ")}.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => void refreshAll()}
+              className="min-h-9 rounded-sm border-border bg-transparent px-3 text-xs font-semibold"
+            >
+              <RefreshCw className="size-3.5" /> Try again
+            </Button>
+          </div>
         )}
 
         {/* Dynamic Views */}
@@ -1257,16 +1536,18 @@ function AdminPage() {
 
           {currentView === "SIGNAL" && (
             <AdminSignalView
-              orders={ordersData?.orders ?? []}
-              inquiries={inquiriesData?.inquiries ?? []}
-              leads={pipelineData?.leads ?? []}
+              orders={orders}
+              briefs={briefs}
+              inquiries={inquiries}
+              leads={leads}
               proposals={proposalsData ?? []}
               onboardingRuns={onboardingData?.runs ?? []}
               drafts={autopilotData?.drafts ?? []}
-              unreadChats={
-                (chatsData?.conversations ?? []).filter((c) => c.unread_count > 0).length
-              }
-              onNavigate={(view) => setCurrentView(view as MainView)}
+              unreadChats={unreadChatCount}
+              loading={signalLoading}
+              failedSources={failedSources}
+              onRetry={() => void refreshAll()}
+              onNavigate={(view) => setCurrentView(toMainView(view))}
               onRunAutopilot={runAutopilotScan}
               autopilotBusy={busy === "autopilot-run"}
             />
