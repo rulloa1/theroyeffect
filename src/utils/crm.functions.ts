@@ -197,6 +197,17 @@ export const adminListPipeline = createServerFn({ method: "GET" })
       db.from("voice_followups").select("*").order("created_at", { ascending: false }).limit(300),
     ]);
 
+    // Leads are the backbone of the pipeline, so a failed read is an error the
+    // hub shows. Bookings, audits and follow-ups only enrich it: log and go on.
+    if (leadsRes.error) throw new Error(`Could not load leads: ${leadsRes.error.message}`);
+    for (const [name, res] of [
+      ["bookings", bookingsRes],
+      ["audits", auditsRes],
+      ["followups", followupsRes],
+    ] as const) {
+      if (res.error) console.error(`adminListPipeline: ${name} read failed`, res.error);
+    }
+
     const leads = (leadsRes.data ?? []) as CrmLead[];
     const byId = new Map<string, CrmLead>();
     const byEmail = new Map<string, CrmLead>();
