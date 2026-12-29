@@ -44,7 +44,15 @@ export default defineConfig(({ command }) => ({
     // Builds the Cloudflare Worker in .output; see wrangler.toml. Vercel is only
     // used for private previews and needs its own output format.
     ...(command === "build"
-      ? [nitro({ preset: process.env["VERCEL"] ? "vercel" : "cloudflare-module" })]
+      ? [
+          // Bundling every dependency avoids Vercel's file tracing, which misses
+          // part of tslib and makes each page return a 500.
+          nitro(
+            process.env["VERCEL"]
+              ? { preset: "vercel", noExternals: true }
+              : { preset: "cloudflare-module" },
+          ),
+        ]
       : []),
     viteReact(),
     // Only active in CI, where SENTRY_AUTH_TOKEN is provided.
