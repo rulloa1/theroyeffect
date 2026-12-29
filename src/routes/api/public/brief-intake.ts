@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { sendTemplateEmail } from "@/lib/email-templates/send-email";
+import { canEmail, sendTemplateEmail } from "@/lib/email-templates/send-email";
 import { clientIp, json, requireRateLimit } from "@/lib/http/public-endpoint";
 
 const OWNER_EMAIL = "rory@theroyeffect.com";
@@ -174,23 +174,31 @@ export const Route = createFileRoute("/api/public/brief-intake")({
             idempotencyKey: `project-brief-notification-${briefId}`,
             replyTo: d.email,
           });
-
-          await sendTemplateEmail("brief-confirmation", d.email, {
-            templateData: {
-              name: d.name,
-              projectType: d.projectType,
-              message: d.goals,
-              pdfUrl,
-            },
-            idempotencyKey: `project-brief-confirmation-${briefId}`,
-            replyTo: OWNER_EMAIL,
-          });
         } catch (mailError) {
-          console.error("Brief emails failed:", mailError);
-          return json({ error: "Saved, but the confirmation email failed to send." }, 502);
+          console.error("Brief notification failed:", mailError);
+          return json({ error: "Your brief is saved, but I couldn't be notified." }, 502);
         }
 
-        return json({ ok: true });
+        let copySent = false;
+        if (canEmail(d.email)) {
+          try {
+            await sendTemplateEmail("brief-confirmation", d.email, {
+              templateData: {
+                name: d.name,
+                projectType: d.projectType,
+                message: d.goals,
+                pdfUrl,
+              },
+              idempotencyKey: `project-brief-confirmation-${briefId}`,
+              replyTo: OWNER_EMAIL,
+            });
+            copySent = true;
+          } catch (mailError) {
+            console.error("Brief confirmation failed (non-fatal):", mailError);
+          }
+        }
+
+        return json({ ok: true, copySent });
       },
     },
   },

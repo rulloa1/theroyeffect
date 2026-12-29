@@ -12,7 +12,16 @@ describe.each([false, true])("sculpture forms (small screen: %s)", (small) => {
       expect(list.every(Number.isFinite)).toBe(true);
   });
 
-  it.each(["camera", "chat", "workflow"])("%s uses most of its blocks", (name) => {
+  it.each([
+    "page",
+    "camera",
+    "chat",
+    "workflow",
+    "research",
+    "storyboard",
+    "construction",
+    "launch",
+  ])("%s uses most of its blocks", (name) => {
     const size = buildForms(small)[name as "camera"].size;
     let used = 0;
     for (let i = 0; i < n; i += 1) if ((size[i * 4] ?? 0) > 0) used += 1;

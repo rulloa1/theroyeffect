@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { sendTemplateEmail } from "@/lib/email-templates/send-email";
+import { canEmail, OWNER_EMAIL, sendTemplateEmail } from "@/lib/email-templates/send-email";
 
 const templateData = { name: "Ada", email: "ada@example.com", projectType: "", message: "Hello" };
 
@@ -51,6 +51,27 @@ describe("sendTemplateEmail", () => {
 
   it("throws when no API key is configured", async () => {
     vi.stubEnv("RESEND_API_KEY", "");
+    await expect(sendTemplateEmail("brief-confirmation", "ada@example.com")).rejects.toThrow(
+      "RESEND_API_KEY is not configured",
+    );
+  });
+
+  it("reaches Rory through Cloudflare when there is no API key", async () => {
+    vi.stubEnv("RESEND_API_KEY", "");
+    const send = vi.fn(async (_message: Record<string, unknown>) => ({ messageId: "1" }));
+    vi.stubGlobal("__env__", { EMAIL: { send } });
+
+    expect(canEmail(OWNER_EMAIL)).toBe(true);
+    expect(canEmail("ada@example.com")).toBe(false);
+    await sendTemplateEmail("brief-notification", OWNER_EMAIL, {
+      templateData,
+      replyTo: "ada@example.com",
+    });
+    expect(send.mock.calls[0]![0]).toMatchObject({
+      to: OWNER_EMAIL,
+      replyTo: "ada@example.com",
+      from: { email: "noreply@theroyeffect.com" },
+    });
     await expect(sendTemplateEmail("brief-confirmation", "ada@example.com")).rejects.toThrow(
       "RESEND_API_KEY is not configured",
     );

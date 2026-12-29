@@ -34,12 +34,22 @@ const base: Pose = {
   rise: 1.7,
 };
 
+/** The four steps of a project share one stand, so each reads as the next state of the same thing. */
+const stage: Pose = {
+  ...base,
+  scaleWide: 0.6,
+  wide: [2.85, 0.05, 0],
+  tall: [0, 1.95, 0],
+  scaleTall: 0.43,
+  rise: 0.4,
+};
+
 export const POSES: Record<FormName, Pose> = {
   monogram: { ...base, scaleWide: 0.84, wide: [3.5, 0, 0], tall: [0.3, 2.05, 0], scaleTall: 0.52 },
   page: {
     ...base,
-    scaleWide: 0.7,
-    wide: [3.45, 0.1, 0],
+    scaleWide: 0.6,
+    wide: [2.9, 0.1, 0],
     turn: [0.1, -0.52, 0.03],
     ground: "#efe9df",
     pulse: 0.25,
@@ -87,10 +97,10 @@ export const POSES: Record<FormName, Pose> = {
   },
   skyline: {
     ...base,
-    pulse: 0.28,
+    pulse: 0.1,
     scaleWide: 1,
-    wide: [0, -1.3, -2],
-    tall: [0, -2.1, -2],
+    wide: [0, -2, -2],
+    tall: [0, -2.5, -2],
     turn: [0.06, 0, 0],
     scaleTall: 1,
     ground: "#161719",
@@ -106,42 +116,10 @@ export const POSES: Record<FormName, Pose> = {
     scaleTall: 0.6,
     sway: 0.03,
   },
-  survey: {
-    ...base,
-    scaleWide: 0.52,
-    wide: [4.7, 0.1, -1.5],
-    tall: [0, 1.7, -1],
-    turn: [0.5, 0.62, 0],
-    pulse: 0.8,
-    scaleTall: 0.5,
-  },
-  plan: {
-    ...base,
-    scaleWide: 0.72,
-    wide: [3.5, 0.5, -1.5],
-    tall: [0, 2.2, -1],
-    turn: [0.72, 0.62, 0],
-    pulse: 0.5,
-    scaleTall: 0.5,
-  },
-  frame: {
-    ...base,
-    scaleWide: 0.82,
-    wide: [3.4, -0.1, -1],
-    tall: [0, 1.4, -1],
-    turn: [0.24, 0.72, 0],
-    scaleTall: 0.52,
-  },
-  tower: {
-    ...base,
-    scaleWide: 0.82,
-    wide: [3.4, -0.5, -1],
-    tall: [0, 1.3, -1],
-    turn: [0.16, 0.9, 0],
-    ground: "#b80f0a",
-    scaleTall: 0.52,
-    pulse: 0.4,
-  },
+  research: { ...stage, turn: [0.06, -0.36, 0] },
+  storyboard: { ...stage, turn: [0.06, -0.34, 0], pulse: 0.9 },
+  construction: { ...stage, wide: [2.6, 0.05, 0], turn: [0.08, -0.4, 0] },
+  launch: { ...stage, turn: [0.1, -0.34, 0], ground: "#b80f0a" },
 };
 
 export interface WorldState {
@@ -166,6 +144,7 @@ attribute vec4 sizeA; attribute vec4 sizeB;
 attribute vec3 tintA; attribute vec3 tintB;
 attribute vec4 moveA; attribute vec4 moveB;
 attribute vec4 seed;
+attribute vec3 facing;
 uniform float uMix; uniform float uTime; uniform vec2 uPulse; uniform vec3 uTouch;
 varying vec3 vTint; varying float vGlow;
 mat3 turnZ(float a){ float c=cos(a), s=sin(a); return mat3(c,s,0.,-s,c,0.,0.,0.,1.); }
@@ -188,30 +167,108 @@ vec4 pA; vec4 pB; vec4 sA; vec4 sB;
 void readBlock(){
   pA = placeA; pB = placeB; sA = sizeA; sB = sizeB;
   live(pA, sA, moveA); live(pB, sB, moveB);
-  float wait = seed.x*.42;
-  float m = clamp((uMix*1.42 - wait), 0., 1.);
+  // seed.x runs left to right, so the change sweeps across the sculpture.
+  float m = clamp(uMix*1.55 - seed.x*.55, 0., 1.);
   blockMix = m*m*(3.-2.*m);
   flight = sin(3.14159*m);
   vec3 axis = normalize(seed.yzw - .5 + vec3(.001));
-  blockTurn = turnAxis(axis, flight*(1.2+seed.w*2.6)) * turnZ(mix(sA.w, sB.w, blockMix));
+  blockTurn = turnAxis(axis, flight*(.5+seed.w*1.5)) * turnZ(mix(sA.w, sB.w, blockMix));
 }
 `;
 
 const VERTEX_PLACE = /* glsl */ `
 vec4 pl = mix(pA, pB, blockMix);
 vec3 sz = mix(sA.xyz, sB.xyz, blockMix);
-vec3 transformed = blockTurn * (position * sz);
-vec3 away = normalize(seed.yzw - .5 + vec3(.001));
-pl.xyz += away * flight * (.7 + seed.x*1.5);
+// In the air every block pulls toward the same small cube, so nothing flies as a splinter.
+sz = mix(sz, vec3(min(.13, max(sz.x, max(sz.y, sz.z)))), flight*.75);
+// A fine bevel of constant width catches the light on every edge.
+float bevel = min(.01, min(sz.x, min(sz.y, sz.z))*.14);
+vec3 transformed = blockTurn * (position*sz - sign(position)*bevel*(1. - abs(facing)));
+// Blocks travel in an arc toward the viewer, fanning out around the straight line.
+vec2 way = pB.xy - pA.xy;
+pl.xy += vec2(-way.y, way.x) * flight * (.12 + seed.z*.22);
+pl.z += flight * (.7 + seed.y*1.5);
+pl.xyz += normalize(seed.yzw - .5 + vec3(.001)) * flight * .32;
 vec3 fromTouch = pl.xyz - uTouch;
 float near = 1. - smoothstep(0., 1.5, length(fromTouch.xy));
 pl.z += near * (.35 + seed.y*.75) * (1.-flight);
 transformed += pl.xyz;
 float travel = fract(pl.w*.5 - uTime*.16);
 float strength = mix(uPulse.x, uPulse.y, blockMix);
-vGlow = strength * smoothstep(.86, 1., travel) * step(0., pl.w) + near*.12;
+vGlow = strength * smoothstep(.86, 1., travel) * step(0., pl.w) + near*.12 + flight*flight*.1;
 vTint = mix(tintA, tintB, blockMix);
 `;
+
+/** Warm blocks are matte plaster, red ones lacquer, dark ones brushed steel. */
+const FINISH = /* glsl */ `
+float lacquer = smoothstep(.25, .6, vTint.r - vTint.g*1.6);
+float steel = (1. - smoothstep(.1, .22, max(vTint.r, vTint.g))) * (1. - lacquer);
+float roughnessFactor = mix(mix(.62, .3, lacquer), .34, steel);
+`;
+
+/** A box whose shared corners are cut in the shader: six faces, twelve edges, eight corners. */
+function bevelledBox() {
+  const corners: number[] = [];
+  const facing: number[] = [];
+  const index: number[] = [];
+  const at = new Map<string, number>();
+  const signs = [-1, 1];
+  for (let axis = 0; axis < 3; axis += 1)
+    for (const x of signs)
+      for (const y of signs)
+        for (const z of signs) {
+          const corner = [x, y, z];
+          at.set(`${axis}${corner.join()}`, corners.length / 3);
+          corners.push(x / 2, y / 2, z / 2);
+          facing.push(...[0, 1, 2].map((a) => (a === axis ? corner[a]! : 0)));
+        }
+  const vertex = (axis: number, corner: number[]) => at.get(`${axis}${corner.join()}`)!;
+  const place = (i: number) =>
+    new THREE.Vector3()
+      .fromArray(corners, i * 3)
+      .add(new THREE.Vector3().fromArray(facing, i * 3).multiplyScalar(0.1));
+  /** Adds a triangle facing away from the middle of the box. */
+  const triangle = (a: number, b: number, c: number) => {
+    const [p, q, r] = [place(a), place(b), place(c)];
+    const out = q.clone().sub(p).cross(r.clone().sub(p)).dot(p.add(q).add(r)) > 0;
+    index.push(a, out ? b : c, out ? c : b);
+  };
+  const quad = (a: number, b: number, c: number, d: number) => {
+    triangle(a, b, c);
+    triangle(a, c, d);
+  };
+  const corner = (axis: number, own: number, u: number, v: number) => {
+    const c = [0, 0, 0];
+    c[axis] = own;
+    c[(axis + 1) % 3] = u;
+    c[(axis + 2) % 3] = v;
+    return c;
+  };
+  for (let axis = 0; axis < 3; axis += 1) {
+    const next = (axis + 1) % 3;
+    const last = (axis + 2) % 3;
+    for (const own of signs) {
+      const f = (u: number, v: number) => vertex(axis, corner(axis, own, u, v));
+      quad(f(-1, -1), f(1, -1), f(1, 1), f(-1, 1));
+    }
+    // The four edges that run along this axis.
+    for (const u of signs)
+      for (const v of signs) {
+        const low = corner(axis, -1, u, v);
+        const high = corner(axis, 1, u, v);
+        quad(vertex(next, low), vertex(next, high), vertex(last, high), vertex(last, low));
+      }
+  }
+  for (const x of signs)
+    for (const y of signs)
+      for (const z of signs)
+        triangle(vertex(0, [x, y, z]), vertex(1, [x, y, z]), vertex(2, [x, y, z]));
+  const box = new THREE.BufferGeometry();
+  box.setIndex(index);
+  box.setAttribute("position", new THREE.Float32BufferAttribute(corners, 3));
+  box.setAttribute("normal", new THREE.Float32BufferAttribute(facing, 3));
+  return box;
+}
 
 export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
   const renderer = new THREE.WebGLRenderer({
@@ -222,6 +279,7 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.98;
+  renderer.shadowMap.enabled = true;
 
   const scene = new THREE.Scene();
   const ground = new THREE.Color(CHARCOAL);
@@ -261,18 +319,26 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
   scene.environmentIntensity = 0.55;
 
   const key = new THREE.DirectionalLight("#fff1de", 2.3);
-  key.position.set(-6, 7, 5);
+  const keyOffset = new THREE.Vector3(-6, 7, 5);
+  key.position.copy(keyOffset);
   const rim = new THREE.DirectionalLight("#ff2a1c", 3.2);
   rim.position.set(6, -2, -5);
-  scene.add(key, rim);
+  key.castShadow = true;
+  key.shadow.mapSize.setScalar(small ? 1024 : 2048);
+  key.shadow.bias = -0.0006;
+  key.shadow.normalBias = 0.025;
+  key.shadow.radius = 5;
+  Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 26 });
+  scene.add(key, key.target, rim);
 
   const count = blockCount(small);
   const forms = buildForms(small);
-  const cube = new THREE.BoxGeometry(1, 1, 1);
+  const cube = bevelledBox();
   const geometry = new THREE.InstancedBufferGeometry();
   geometry.index = cube.index;
   geometry.setAttribute("position", cube.getAttribute("position"));
   geometry.setAttribute("normal", cube.getAttribute("normal"));
+  geometry.setAttribute("facing", cube.getAttribute("normal"));
   geometry.instanceCount = count;
 
   const attribute = (name: string, width: number) => {
@@ -301,6 +367,9 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
     s = (s * 1664525 + 1013904223) % 4294967296;
     seeds[i] = s / 4294967296;
   }
+  const scatter = seeds.slice(0, 1200);
+  // Blocks are sorted left to right, so their order is also when they set off.
+  for (let i = 0; i < count; i += 1) seeds[i * 4] = (i / count) * 0.72 + seeds[i * 4]! * 0.28;
   geometry.setAttribute("seed", new THREE.InstancedBufferAttribute(seeds, 4));
 
   const held: { A: FormName | null; B: FormName | null } = { A: null, B: null };
@@ -338,6 +407,8 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vTint; varying float vGlow;")
       .replace("#include <color_fragment>", "diffuseColor.rgb = vTint;")
+      .replace("#include <roughnessmap_fragment>", FINISH)
+      .replace("#include <metalnessmap_fragment>", "float metalnessFactor = steel*.55;")
       .replace(
         "#include <emissivemap_fragment>",
         "totalEmissiveRadiance += vec3(1.0,.09,.05) * vGlow * 1.7 + vTint*vTint*.05;",
@@ -347,15 +418,25 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
   const sculpture = new THREE.Group();
   const blocks = new THREE.Mesh(geometry, material);
   blocks.frustumCulled = false;
+  blocks.castShadow = true;
+  blocks.receiveShadow = true;
+  const shade = new THREE.MeshDepthMaterial();
+  shade.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", `#include <common>\n${VERTEX_HEAD}`)
+      .replace("#include <begin_vertex>", `readBlock();\n${VERTEX_PLACE}`);
+  };
+  blocks.customDepthMaterial = shade;
   sculpture.add(blocks);
   scene.add(sculpture);
 
   const dustCount = small ? 90 : 260;
   const dustPlaces = new Float32Array(dustCount * 3);
   for (let i = 0; i < dustCount; i += 1) {
-    dustPlaces[i * 3] = (seeds[i * 4]! - 0.5) * 24;
-    dustPlaces[i * 3 + 1] = (seeds[i * 4 + 1]! - 0.5) * 13;
-    dustPlaces[i * 3 + 2] = (seeds[i * 4 + 2]! - 0.5) * 14;
+    dustPlaces[i * 3] = (scatter[i * 4]! - 0.5) * 24;
+    dustPlaces[i * 3 + 1] = (scatter[i * 4 + 1]! - 0.5) * 13;
+    dustPlaces[i * 3 + 2] = (scatter[i * 4 + 2]! - 0.5) * 14;
   }
   const dustGeometry = new THREE.BufferGeometry();
   dustGeometry.setAttribute("position", new THREE.BufferAttribute(dustPlaces, 3));
@@ -439,6 +520,10 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
         lerp(a.turn[2], b.turn[2], m),
       );
 
+      // The key light follows the sculpture, so its shadows stay sharp.
+      key.target.position.copy(sculpture.position);
+      key.position.copy(sculpture.position).add(keyOffset);
+
       // Fly down the tunnel, then pull back out.
       const inTunnel = (from === "tunnel" ? 1 - m : 0) + (to === "tunnel" ? m : 0);
       camera.position.z = 11.5 - inTunnel * local * 13;
@@ -471,6 +556,7 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
       else slow = Math.max(0, slow - 0.5);
       if (slow > 45 && ratio > 0.8) {
         ratio = Math.max(0.8, ratio * 0.78);
+        if (ratio < 1) key.castShadow = false;
         slow = 0;
         resize();
       }
@@ -484,6 +570,8 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
       cube.dispose();
       geometry.dispose();
       material.dispose();
+      shade.dispose();
+      key.shadow.dispose();
       dustGeometry.dispose();
       dustMaterial.dispose();
       environment.dispose();

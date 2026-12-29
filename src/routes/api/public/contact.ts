@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { sendTemplateEmail } from "@/lib/email-templates/send-email";
+import { canEmail, OWNER_EMAIL, sendTemplateEmail } from "@/lib/email-templates/send-email";
 import { clientIp, json, requireRateLimit } from "@/lib/http/public-endpoint";
-
-const OWNER_EMAIL = "rory@theroyeffect.com";
 
 const briefSchema = z
   .object({
@@ -29,7 +27,7 @@ export const Route = createFileRoute("/api/public/contact")({
       // Lets a form say honestly whether this deployment can deliver a message.
       GET: async () =>
         json({
-          ready: Boolean(process.env["RESEND_API_KEY"] && process.env["SUPABASE_SERVICE_ROLE_KEY"]),
+          ready: canEmail(OWNER_EMAIL),
         }),
       POST: async ({ request }) => {
         // Unauthenticated, and it sends mail on every call — throttle per IP.
@@ -71,7 +69,7 @@ export const Route = createFileRoute("/api/public/contact")({
         // Persist to database so inquiries are visible in Studio Admin dashboard
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-          await supabaseAdmin.from("contact_inquiries").insert({
+          const { error } = await supabaseAdmin.from("contact_inquiries").insert({
             id: submissionId,
             name,
             email,
@@ -86,6 +84,7 @@ export const Route = createFileRoute("/api/public/contact")({
             sms_marketing_consent: smsMarketing,
             consent_captured_at: submittedAt,
           });
+          if (error) throw error;
         } catch (dbError) {
           console.error("Contact inquiry DB insert error (non-fatal):", dbError);
         }
@@ -131,18 +130,28 @@ export const Route = createFileRoute("/api/public/contact")({
             idempotencyKey: `brief-notification-${submissionId}`,
             replyTo: email,
           });
-
-          await sendTemplateEmail("brief-confirmation", email, {
-            templateData: { name, projectType, message, websiteUrl, notes },
-            idempotencyKey: `brief-confirmation-${submissionId}`,
-            replyTo: OWNER_EMAIL,
-          });
         } catch (error) {
           console.error("Contact brief send failed:", error);
           return json({ error: "Could not send your brief right now." }, 502);
         }
 
-        return json({ ok: true });
+        // The inquiry has arrived by now, so a failed copy must not read as a
+        // failed inquiry: the visitor would send it again.
+        let copySent = false;
+        if (canEmail(email)) {
+          try {
+            await sendTemplateEmail("brief-confirmation", email, {
+              templateData: { name, projectType, message, websiteUrl, notes },
+              idempotencyKey: `brief-confirmation-${submissionId}`,
+              replyTo: OWNER_EMAIL,
+            });
+            copySent = true;
+          } catch (error) {
+            console.error("Contact confirmation failed (non-fatal):", error);
+          }
+        }
+
+        return json({ ok: true, copySent });
       },
     },
   },

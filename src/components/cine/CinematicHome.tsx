@@ -81,7 +81,7 @@ export function CinematicHome() {
         // Opening titles: the blocks gather into the R.
         const gather = 1 - Math.pow(1 - Math.min(1, (now - opened) / 2400), 3);
         if (gather < 1 && cue.from === "monogram" && cue.mix === 0 && cue.key === "arrival") {
-          cue.from = "survey";
+          cue.from = "research";
           cue.mix = gather;
         }
         world.render(cue, now / 1000, delta);

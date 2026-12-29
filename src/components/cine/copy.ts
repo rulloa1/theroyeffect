@@ -148,7 +148,7 @@ export interface Stage {
 export const STAGES: Stage[] = [
   {
     id: "discover",
-    form: "survey",
+    form: "research",
     tone: "dark",
     number: "01",
     name: "Discover",
@@ -156,7 +156,7 @@ export const STAGES: Stage[] = [
   },
   {
     id: "design",
-    form: "plan",
+    form: "storyboard",
     tone: "dark",
     number: "02",
     name: "Design",
@@ -164,7 +164,7 @@ export const STAGES: Stage[] = [
   },
   {
     id: "develop",
-    form: "frame",
+    form: "construction",
     tone: "dark",
     number: "03",
     name: "Develop",
@@ -172,7 +172,7 @@ export const STAGES: Stage[] = [
   },
   {
     id: "launch",
-    form: "tower",
+    form: "launch",
     tone: "red",
     number: "04",
     name: "Launch",

@@ -184,6 +184,7 @@ function BriefPage() {
   const [smsMarketing, setSmsMarketing] = useState(false);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  const [copySent, setCopySent] = useState(false);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -361,13 +362,18 @@ function BriefPage() {
           smsMarketing,
         }),
       });
-      const data = (await response.json()) as { ok?: boolean; error?: string };
+      const data = (await response.json()) as {
+        ok?: boolean;
+        copySent?: boolean;
+        error?: string;
+      };
       if (!response.ok || !data.ok) throw new Error(data.error ?? "Something went wrong");
       try {
         localStorage.removeItem(storageKey);
       } catch {
         // Storage clean failed.
       }
+      setCopySent(data.copySent === true);
       setDone(true);
       toast.success("Brief received — I'll reply within one business day.");
     } catch (error) {
@@ -394,7 +400,7 @@ function BriefPage() {
           </h1>
           <p className="mt-4 max-w-[68ch] text-[length:var(--type-lead)] leading-relaxed text-[var(--ink-muted)]">
             Your brief is with me. I&apos;ll review it and reply within one business day with scope,
-            schedule and next steps. A copy is in your inbox.
+            schedule and next steps.{copySent ? " A copy is in your inbox." : ""}
           </p>
           <Button
             asChild
