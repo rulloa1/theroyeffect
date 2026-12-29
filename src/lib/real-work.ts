@@ -34,8 +34,11 @@ export const REAL_PROJECTS: RealProject[] = [
     stack: "React, TypeScript, GSAP, Supabase, n8n, ElevenLabs.",
     status:
       "Live. In progress: a Smart Meter Texas usage lookup (the homeowner approves sharing) and an AI voice agent that calls new leads.",
-    link: { href: "https://thepowergenie.theroyeffect.com", label: "Visit The Power Genie" },
-    image: { src: MEDIA.powerGenie, alt: "The Power Genie solar sales website" },
+    link: { href: "https://thepowergenie.com", label: "Visit The Power Genie" },
+    image: {
+      src: MEDIA.powerGenieSite,
+      alt: "The Power Genie homepage: the sun over the earth beside the question Could solar fit your home?",
+    },
   },
   {
     slug: "roomsync-pro",
@@ -44,7 +47,8 @@ export const REAL_PROJECTS: RealProject[] = [
     label: "Hotel operations platform · In use",
     story:
       "A front-desk and operations console for an OYO hotel in Houston's Galleria area, replacing paper across about 80 rooms: housekeeping, reservations, night audit, guest messaging and an AI desk copilot.",
-    problem: "Paper and guesswork across about 80 rooms at an OYO hotel in Houston's Galleria area.",
+    problem:
+      "Paper and guesswork across about 80 rooms at an OYO hotel in Houston's Galleria area.",
     built:
       "Suite readiness, housekeeping QC, reservations, guest ID verification, cash and folios, night audit, maintenance and do-not-disturb tracking, two-way QR guest messaging, keycard slips, mobile self check-in, an AI desk copilot and WhatsApp messaging.",
     stack: "React, TypeScript, Supabase, WhatsApp Cloud API, AI.",
@@ -65,6 +69,7 @@ export const REAL_PROJECTS: RealProject[] = [
     built: "Website, portfolio presentation and professional marketing materials.",
     stack: "Next.js, Vercel.",
     status: "Website and marketing delivered.",
+    link: { href: "https://mcdesign.theroyeffect.com", label: "Visit MC Design" },
     image: {
       src: MEDIA.mcDesign,
       alt: "MC Design & Construction homepage: Built to impress. Delivered without compromise.",
