@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cueAt } from "./director";
-import { blockCount, buildForms } from "./shapes";
+import { cueAt } from "../director";
+import { blockCount, buildForms } from "../shapes";
 
 const mark = (form: "monogram" | "page" | "tunnel", top: number) => ({
   form,

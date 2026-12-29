@@ -34,7 +34,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "creative-production",
-    form: "iris",
+    form: "camera",
     tone: "red",
     title: ["Creative", "production"],
     body: "The pictures, film and motion a site needs before it deserves attention, made for the scene they appear in.",
@@ -43,7 +43,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "ai-solutions",
-    form: "voice",
+    form: "chat",
     tone: "dark",
     title: ["AI-powered", "solutions"],
     body: "Voice and chat agents that pick up, answer from your own information and pass a real person the details.",
@@ -52,7 +52,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "business-automation",
-    form: "loop",
+    form: "workflow",
     tone: "dark",
     title: ["Business", "automation"],
     body: "The follow-up, the reminder, the copy and paste between two tools. Built once, then it keeps moving without you.",

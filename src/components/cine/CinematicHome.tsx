@@ -80,8 +80,10 @@ export function CinematicHome() {
         if (!cue || !world) return;
         // Opening titles: the blocks gather into the R.
         const gather = 1 - Math.pow(1 - Math.min(1, (now - opened) / 2400), 3);
-        if (gather < 1 && cue.from === "monogram" && cue.mix === 0 && cue.key === "arrival")
-          Object.assign(cue, { from: "voice", to: "monogram", mix: gather });
+        if (gather < 1 && cue.from === "monogram" && cue.mix === 0 && cue.key === "arrival") {
+          cue.from = "survey";
+          cue.mix = gather;
+        }
         world.render(cue, now / 1000, delta);
         if (cue.tone !== tone) {
           tone = cue.tone;
