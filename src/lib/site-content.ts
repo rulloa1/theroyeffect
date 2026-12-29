@@ -215,7 +215,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
     title: "Brief & scope",
-    body: "You send a short brief — goals, audience, timeline, budget. I come back with a fixed scope, a price, and a start date. Nothing begins until both are agreed in writing.",
+    body: "You send a short brief — goals, audience, timeline. I come back with a fixed scope, a price, and a start date. Nothing begins until both are agreed in writing.",
   },
   {
     step: "02",

@@ -12,14 +12,9 @@ export const Route = createFileRoute("/brief")({
   ): {
     session_id?: string | undefined;
     scope_type?: string | undefined;
-    scope_estimate?: string | number | undefined;
   } => ({
     session_id: typeof search["session_id"] === "string" ? search["session_id"] : undefined,
     scope_type: typeof search["scope_type"] === "string" ? search["scope_type"] : undefined,
-    scope_estimate:
-      typeof search["scope_estimate"] === "string" || typeof search["scope_estimate"] === "number"
-        ? search["scope_estimate"]
-        : undefined,
   }),
   head: () => ({
     meta: [
@@ -27,13 +22,12 @@ export const Route = createFileRoute("/brief")({
       {
         name: "description",
         content:
-          "Share your goals, deliverables, budget and timeline so Rory Ulloa can lock in scope and a start date for your commission.",
+          "Share your goals, deliverables and timeline so Rory Ulloa can lock in scope and a start date for your commission.",
       },
       { property: "og:title", content: "Project Brief Intake — theroyeffect.com" },
       {
         property: "og:description",
-        content:
-          "A short guided brief so your project can start with clear scope, budget and timeline.",
+        content: "A short guided brief so your project can start with a clear scope and timeline.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -44,7 +38,6 @@ export const Route = createFileRoute("/brief")({
 });
 
 const PROJECT_TYPES = ["Brand identity", "Website / UI-UX", "Design + Build", "Retainer", "Other"];
-const BUDGETS = ["Under $2.5k", "$2.5k – $5k", "$5k – $10k", "$10k+"];
 const TIMELINES = ["ASAP", "2–4 weeks", "1–2 months", "Flexible"];
 
 const schema = z.object({
@@ -63,14 +56,7 @@ const schema = z.object({
 
 type Form = z.infer<typeof schema>;
 type VisibleField =
-  | "name"
-  | "email"
-  | "company"
-  | "projectType"
-  | "goals"
-  | "referencesLinks"
-  | "budget"
-  | "timeline";
+  "name" | "email" | "company" | "projectType" | "goals" | "referencesLinks" | "timeline";
 type Errors = Partial<Record<VisibleField, string>>;
 
 const EMPTY: Form = {
@@ -91,7 +77,7 @@ const STEPS: ReadonlyArray<{ title: string; fields: readonly VisibleField[] }> =
   { title: "You", fields: ["name", "email", "company"] },
   {
     title: "The project",
-    fields: ["projectType", "goals", "budget", "timeline", "referencesLinks"],
+    fields: ["projectType", "goals", "timeline", "referencesLinks"],
   },
 ];
 
@@ -102,7 +88,6 @@ const FIELD_IDS: Record<VisibleField, string> = {
   projectType: "brief-projectType-0",
   goals: "brief-goals",
   referencesLinks: "brief-references",
-  budget: "brief-budget-0",
   timeline: "brief-timeline-0",
 };
 
@@ -119,24 +104,11 @@ function projectTypeFromScope(scopeType?: string) {
   return "Other";
 }
 
-function budgetFromEstimate(scopeEstimate?: string | number) {
-  if (scopeEstimate === undefined || scopeEstimate === "") return "";
-  const estimate =
-    typeof scopeEstimate === "number"
-      ? scopeEstimate
-      : Number(scopeEstimate.replace(/[^0-9.]/g, ""));
-  if (!Number.isFinite(estimate) || estimate < 0) return "";
-  if (estimate < 2500) return "Under $2.5k";
-  if (estimate <= 5000) return "$2.5k – $5k";
-  if (estimate <= 10000) return "$5k – $10k";
-  return "$10k+";
-}
-
-function initialForm(scopeType?: string, scopeEstimate?: string | number, paid = false): Form {
+function initialForm(scopeType?: string, paid = false): Form {
   return {
     ...EMPTY,
     projectType: projectTypeFromScope(scopeType),
-    budget: paid ? "Already paid" : budgetFromEstimate(scopeEstimate),
+    budget: paid ? "Already paid" : "",
   };
 }
 
@@ -151,7 +123,7 @@ function FieldError({ field, errors }: { field: VisibleField; errors: Errors }) 
 }
 
 interface ChoiceGroupProps {
-  field: "projectType" | "budget" | "timeline";
+  field: "projectType" | "timeline";
   legend: string;
   options: readonly string[];
   value: string;
@@ -203,14 +175,10 @@ function ChoiceGroup({ field, legend, options, value, error, onChange, onBlur }:
 }
 
 function BriefPage() {
-  const {
-    session_id: sessionId,
-    scope_type: scopeType,
-    scope_estimate: scopeEstimate,
-  } = Route.useSearch();
+  const { session_id: sessionId, scope_type: scopeType } = Route.useSearch();
   const paid = Boolean(sessionId);
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState<Form>(() => initialForm(scopeType, scopeEstimate, paid));
+  const [form, setForm] = useState<Form>(() => initialForm(scopeType, paid));
   const [errors, setErrors] = useState<Errors>({});
   const [smsService, setSmsService] = useState(false);
   const [smsMarketing, setSmsMarketing] = useState(false);
@@ -244,13 +212,7 @@ function BriefPage() {
               typeof parsed.referencesLinks === "string"
                 ? parsed.referencesLinks
                 : previous.referencesLinks,
-            budget: paid
-              ? "Already paid"
-              : scopeEstimate
-                ? previous.budget
-                : typeof parsed.budget === "string" && BUDGETS.includes(parsed.budget)
-                  ? parsed.budget
-                  : previous.budget,
+            budget: paid ? "Already paid" : "",
             timeline:
               typeof parsed.timeline === "string" && TIMELINES.includes(parsed.timeline)
                 ? parsed.timeline
@@ -265,7 +227,7 @@ function BriefPage() {
     } catch {
       // Storage unavailable or blocked.
     }
-  }, [paid, scopeEstimate, scopeType, storageKey]);
+  }, [paid, scopeType, storageKey]);
 
   useEffect(() => {
     if (done) return;
@@ -298,7 +260,7 @@ function BriefPage() {
     } catch {
       // Storage remove failed.
     }
-    setForm(initialForm(scopeType, scopeEstimate, paid));
+    setForm(initialForm(scopeType, paid));
     setErrors({});
     setStep(0);
     setLastSaved(null);
@@ -336,7 +298,7 @@ function BriefPage() {
   };
 
   const handleChoiceBlur =
-    (field: "projectType" | "budget" | "timeline") => (event: FocusEvent<HTMLFieldSetElement>) => {
+    (field: "projectType" | "timeline") => (event: FocusEvent<HTMLFieldSetElement>) => {
       const nextTarget = event.relatedTarget;
       if (nextTarget instanceof Node && event.currentTarget.contains(nextTarget)) return;
       validateField(field);
@@ -370,7 +332,7 @@ function BriefPage() {
       audience: "",
       deliverables: "",
       extra: "",
-      budget: paid ? "Already paid" : form.budget,
+      budget: paid ? "Already paid" : "",
     });
     if (!result.success) {
       const allFields = STEPS.flatMap((item) => item.fields);
@@ -618,17 +580,6 @@ function BriefPage() {
                 />
                 <FieldError field="goals" errors={errors} />
               </div>
-              {!paid && (
-                <ChoiceGroup
-                  field="budget"
-                  legend="BUDGET (OPTIONAL)"
-                  options={BUDGETS}
-                  value={form.budget}
-                  error={errors.budget}
-                  onChange={set("budget")}
-                  onBlur={handleChoiceBlur("budget")}
-                />
-              )}
               <ChoiceGroup
                 field="timeline"
                 legend="TIMELINE (OPTIONAL)"
