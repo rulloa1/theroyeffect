@@ -1,5 +1,5 @@
 export const LEGAL_IDENTITY = {
-  legalName: "Rory Chandler", // TODO: confirm — must match A2P registration exactly
+  legalName: "Rory Ulloa", // Must match the A2P registration exactly
   dba: "The Roy Effect",
   city: "Houston, Texas",
   email: "rory@theroyeffect.com",
