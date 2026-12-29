@@ -167,8 +167,8 @@ function StudioTermsPage() {
             </li>
             <li>
               Phone:{" "}
-              <a href="tel:+13464623734" className={GOLD_LINK}>
-                (346) 462-3734
+              <a href="tel:+18323056583" className={GOLD_LINK}>
+                (832) 305-6583
               </a>
             </li>
           </ul>
