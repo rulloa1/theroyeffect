@@ -46,11 +46,11 @@ export function createSculpture(
   camera.position.set(0, 0.6, 11);
 
   // --- Lights ------------------------------------------------------------
-  scene.add(new THREE.AmbientLight(0xffffff, 0.08));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.22));
   const key = new THREE.PointLight(RED, 60, 30, 1.6);
   key.position.set(0, 0.2, 0);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(WARM, 1.1);
+  const rim = new THREE.DirectionalLight(WARM, 1.8);
   rim.position.set(-6, 8, 5);
   scene.add(rim);
   const back = new THREE.DirectionalLight(RED, 0.9);
@@ -65,9 +65,10 @@ export function createSculpture(
   const finsPerRing = opts.lite ? 22 : 34;
   const finGeo = new THREE.BoxGeometry(0.06, 1, 0.42);
   const finMat = new THREE.MeshStandardMaterial({
-    color: 0x1b1b1f,
-    metalness: 0.85,
-    roughness: 0.32,
+    color: 0x2a2a31,
+    metalness: 0.7,
+    roughness: 0.34,
+    emissive: 0x1a0203,
   });
   const fins = new THREE.InstancedMesh(finGeo, finMat, ringCount * finsPerRing);
   const base: { angle: number; y: number; h: number; r: number }[] = [];
@@ -116,9 +117,9 @@ export function createSculpture(
   pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   const pMat = new THREE.PointsMaterial({
     color: WARM,
-    size: opts.lite ? 0.03 : 0.025,
+    size: opts.lite ? 0.045 : 0.04,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.7,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });

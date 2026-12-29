@@ -42,10 +42,10 @@ export function WorkScene() {
         );
         gsap.fromTo(
           img,
-          { yPercent: -8, scale: 1.18 },
+          { yPercent: -7, scale: 1.2 },
           {
-            yPercent: 8,
-            scale: 1.04,
+            yPercent: 7,
+            scale: 1.2,
             ease: "none",
             scrollTrigger: {
               trigger: project,

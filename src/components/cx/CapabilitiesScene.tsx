@@ -106,7 +106,6 @@ export function CapabilitiesScene() {
           onUpdate: (self) => {
             const idx = Math.min(panels.length - 1, Math.floor(self.progress * panels.length));
             setActive(idx);
-            root.style.setProperty("--cx-world-progress", self.progress.toFixed(3));
           },
         },
       });

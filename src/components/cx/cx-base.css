@@ -388,13 +388,20 @@ html:has(.cx) body {
   width: min(96vw, 980px);
   height: min(96vw, 980px);
   border-radius: 50%;
+  opacity: 0.85;
+}
+.cx-arrival-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: radial-gradient(
     circle,
     rgb(224 18 26 / 0.34) 0%,
     rgb(224 18 26 / 0.1) 38%,
     transparent 68%
   );
-  opacity: 0.75;
+  opacity: 0.8;
   animation: cx-breathe 7s ease-in-out infinite;
 }
 .cx-arrival-vignette {
@@ -419,7 +426,7 @@ html:has(.cx) body {
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle at 50% 55%, rgb(224 18 26 / 0.55), var(--cx-char) 70%);
+  background: radial-gradient(circle at 50% 50%, rgb(224 18 26 / 0.5), rgb(13 13 15 / 0) 62%);
 }
 .cx-arrival-content {
   position: relative;
@@ -428,13 +435,13 @@ html:has(.cx) body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 5.5rem var(--cx-gutter) 4rem;
+  padding: 5rem var(--cx-gutter) 5.5rem;
   max-width: 1280px;
 }
 .cx-arrival-logo {
   position: relative;
-  width: clamp(84px, 10vw, 132px);
-  margin-bottom: 1.5rem;
+  width: clamp(72px, min(10vw, 11svh), 124px);
+  margin-bottom: clamp(0.9rem, 2.2svh, 1.5rem);
   animation: cx-logo-in 1.5s var(--cx-ease) 0.1s both;
 }
 .cx-arrival-logo img {
@@ -461,7 +468,7 @@ html:has(.cx) body {
   font-family: var(--cx-display);
   font-weight: 400;
   text-transform: uppercase;
-  font-size: clamp(2.35rem, 10.4vw, 8.4rem);
+  font-size: clamp(2.35rem, min(10.4vw, 10.6svh), 8.4rem);
   line-height: 0.9;
   letter-spacing: 0.004em;
 }
@@ -479,7 +486,7 @@ html:has(.cx) body {
 }
 .cx-arrival-sub {
   max-width: 44ch;
-  margin-top: 1.6rem;
+  margin-top: clamp(1rem, 2.4svh, 1.6rem);
   color: var(--cx-dim);
   font-size: clamp(1rem, 1.5vw, 1.22rem);
   line-height: 1.55;
@@ -490,7 +497,7 @@ html:has(.cx) body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 2.1rem;
+  margin-top: clamp(1.2rem, 3svh, 2.1rem);
   animation: cx-fade 1s ease 1.2s both;
 }
 .cx-arrival-cue {
@@ -511,6 +518,8 @@ html:has(.cx) body {
   text-transform: uppercase;
   color: var(--cx-faint);
   text-decoration: none;
+}
+.cx-arrival-cue > * {
   animation: cx-fade 1s ease 1.6s both;
 }
 .cx-arrival-cue-line {
@@ -530,14 +539,7 @@ html:has(.cx) body {
   background: var(--cx-red-hot);
   animation: cx-drip 1.8s var(--cx-ease) infinite;
 }
-@media (max-height: 700px) and (min-width: 768px) {
-  .cx-arrival-logo {
-    width: 72px;
-    margin-bottom: 1rem;
-  }
-  .cx-arrival-title {
-    font-size: clamp(2.35rem, 8vw, 6.4rem);
-  }
+@media (max-height: 760px) {
   .cx-arrival-cue {
     display: none;
   }

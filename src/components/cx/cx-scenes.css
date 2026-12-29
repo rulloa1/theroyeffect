@@ -163,18 +163,6 @@
   max-width: 1160px;
   transform-origin: 30% 50%;
 }
-.cx-world[data-mode="pin"] .cx-world-stage::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  z-index: 4;
-  background: var(--cx-red);
-  transform-origin: left;
-  transform: scaleX(var(--cx-world-progress, 0));
-}
 
 /* ---- Scene 3: Selected Work ------------------------------------------------------ */
 .cx-work {
@@ -474,7 +462,7 @@
   gap: clamp(3rem, 6vw, 5rem);
 }
 .cx-process-title {
-  font-size: clamp(2.6rem, 6.8vw, 6rem);
+  font-size: clamp(2.6rem, 5.4vw, 5.2rem);
 }
 .cx-process-counter {
   display: none;
@@ -580,7 +568,8 @@
   overflow: hidden;
   padding: var(--cx-section) var(--cx-gutter) 0;
   background:
-    radial-gradient(ellipse at 85% 0%, rgb(224 18 26 / 0.2), transparent 55%), var(--cx-char);
+    radial-gradient(ellipse 70% 50% at 85% 30%, rgb(224 18 26 / 0.18), transparent 70%),
+    var(--cx-char);
 }
 .cx-impact-grid {
   max-width: 1320px;

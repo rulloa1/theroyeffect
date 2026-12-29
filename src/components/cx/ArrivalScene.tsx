@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { SculptureHandle } from "./sculpture";
 import { ensureGsap, gsap, ScrollTrigger, useCxReducedMotion, useMediaQuery } from "./useCxMotion";
@@ -23,6 +23,10 @@ export function ArrivalScene() {
   const sculptureRef = useRef<SculptureHandle | null>(null);
   const reduced = useCxReducedMotion();
   const isPhone = useMediaQuery("(max-width: 767px)");
+  // `?debug3d` in the address shows the 3D object's status to screen readers and snapshots.
+  const [glState, setGlState] = useState("pending");
+  const [debug, setDebug] = useState(false);
+  useEffect(() => setDebug(window.location.search.includes("debug3d")), []);
 
   // 3D sculpture: loaded after first paint, paused when off screen.
   useEffect(() => {
@@ -36,10 +40,21 @@ export function ArrivalScene() {
     const start = async () => {
       const probe = document.createElement("canvas");
       const hasWebGL = Boolean(probe.getContext("webgl2") || probe.getContext("webgl"));
-      if (!hasWebGL) return;
-      const { createSculpture } = await import("./sculpture");
-      if (disposed) return;
-      const handle = createSculpture(canvas, { lite: isPhone, still: reduced });
+      if (!hasWebGL) {
+        setGlState("no-webgl");
+        return;
+      }
+      let handle: SculptureHandle;
+      try {
+        const { createSculpture } = await import("./sculpture");
+        if (disposed) return;
+        handle = createSculpture(canvas, { lite: isPhone, still: reduced });
+      } catch (error) {
+        // The CSS glow stays as the backdrop when 3D can't start.
+        setGlState(`error: ${error instanceof Error ? error.message : String(error)}`);
+        return;
+      }
+      setGlState("ready");
       sculptureRef.current = handle;
       canvas.dataset["ready"] = "true";
 
@@ -120,9 +135,9 @@ export function ArrivalScene() {
       <div ref={stageRef} className="cx-arrival-stage">
         <div className="cx-arrival-glow" aria-hidden="true" />
         <canvas ref={canvasRef} className="cx-arrival-canvas" aria-hidden="true" />
+        <div className="cx-arrival-flash" aria-hidden="true" />
         <div className="cx-arrival-vignette" aria-hidden="true" />
         <div className="cx-grain" aria-hidden="true" />
-        <div className="cx-arrival-flash" aria-hidden="true" />
 
         <div ref={contentRef} className="cx-arrival-content">
           <div className="cx-arrival-logo">
@@ -168,6 +183,7 @@ export function ArrivalScene() {
           </div>
         </div>
 
+        {debug ? <p className="sr-only">3D status: {glState}</p> : null}
         <a href="#capabilities" className="cx-arrival-cue">
           <span className="cx-arrival-cue-line" aria-hidden="true" />
           Scroll to enter

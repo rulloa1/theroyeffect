@@ -94,9 +94,7 @@ export function ProcessScene() {
             <span className="cx-red">05</span> The build process
           </p>
           <h2 id="cx-process-title" className="cx-display cx-process-title">
-            From first call
-            <br />
-            to <span className="cx-red">live.</span>
+            From first call to <span className="cx-red">live.</span>
           </h2>
           <span ref={counterRef} className="cx-process-counter" aria-hidden="true">
             01

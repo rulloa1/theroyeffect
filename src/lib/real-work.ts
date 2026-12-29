@@ -35,7 +35,10 @@ export const REAL_PROJECTS: RealProject[] = [
     status:
       "Live. In progress: a Smart Meter Texas usage lookup (the homeowner approves sharing) and an AI voice agent that calls new leads.",
     link: { href: "https://thepowergenie.com", label: "Visit The Power Genie" },
-    image: { src: MEDIA.powerGenie, alt: "The Power Genie solar sales website" },
+    image: {
+      src: MEDIA.powerGenieSite,
+      alt: "The Power Genie homepage: the sun over the earth beside the question Could solar fit your home?",
+    },
   },
   {
     slug: "roomsync-pro",
