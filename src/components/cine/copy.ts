@@ -152,7 +152,7 @@ export const STAGES: Stage[] = [
     tone: "dark",
     number: "01",
     name: "Discover",
-    body: "We walk the ground first: who your customers are, what they ask, and where the current site loses them.",
+    body: "I walk the ground first: who your customers are, what they ask, and where the current site loses them.",
   },
   {
     id: "design",
@@ -176,7 +176,7 @@ export const STAGES: Stage[] = [
     tone: "red",
     number: "04",
     name: "Launch",
-    body: "Checked on real screens, connected to your tools, then switched on. After that, we watch how people use it.",
+    body: "Checked on real screens, connected to your tools, then switched on. After that, I watch how people use it.",
   },
 ];
 

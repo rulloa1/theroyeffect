@@ -169,10 +169,10 @@ export function CinematicHome() {
           <Still form="monogram" eager />
           <h1 className="cine-headline">
             <span className="cine-headline-quiet">
-              <span>We don&apos;t just</span> <span>build websites.</span>
+              <span>I don&apos;t just</span> <span>build websites.</span>
             </span>{" "}
             <span className="cine-headline-loud">
-              <span>We create</span> <span>experiences.</span>
+              <span>I create</span> <span>experiences.</span>
             </span>
           </h1>
           <div className="cine-arrival-foot">
@@ -182,7 +182,7 @@ export function CinematicHome() {
             </p>
             <div className="cine-actions">
               <a href="#work" className="cine-button cine-button-solid">
-                Explore our work
+                Explore my work
               </a>
               <Link to="/brief" className="cine-button">
                 Start a project
@@ -194,7 +194,7 @@ export function CinematicHome() {
           </a>
         </section>
 
-        <section id="capabilities" className="cine-world-section" aria-label="What we do">
+        <section id="capabilities" className="cine-world-section" aria-label="What I do">
           <div className="cine-stage">
             {CAPABILITIES.map((item) => (
               <article
@@ -276,8 +276,8 @@ export function CinematicHome() {
             <div className="cine-philosophy-text">
               <p>
                 Most ideas are not beaten by a better idea. They get thinner every time they change
-                hands, from the pitch to the mockup to the build. So we don&apos;t hand them over.
-                The same studio draws the scene, shoots it, codes it and wires what happens next.
+                hands, from the pitch to the mockup to the build. So I don&apos;t hand them over. I
+                draw the scene, shoot it, code it and wire what happens next.
               </p>
               <dl>
                 {DISCIPLINES.map((d) => (

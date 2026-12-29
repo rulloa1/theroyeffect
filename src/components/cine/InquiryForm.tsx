@@ -167,7 +167,7 @@ export function InquiryForm() {
               : "Send message"}
         </button>
         <p>
-          Or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See our{" "}
+          Or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See my{" "}
           <Link to="/privacy">privacy policy</Link>.
         </p>
       </div>
