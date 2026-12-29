@@ -26,6 +26,11 @@ const briefSchema = z
 export const Route = createFileRoute("/api/public/contact")({
   server: {
     handlers: {
+      // Lets a form say honestly whether this deployment can deliver a message.
+      GET: async () =>
+        json({
+          ready: Boolean(process.env["RESEND_API_KEY"] && process.env["SUPABASE_SERVICE_ROLE_KEY"]),
+        }),
       POST: async ({ request }) => {
         // Unauthenticated, and it sends mail on every call — throttle per IP.
         const throttled = await requireRateLimit(`contact:${clientIp(request)}`, {

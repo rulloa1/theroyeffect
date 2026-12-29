@@ -81,13 +81,13 @@ export function AuditDeliveryModal({ inquiry, onClose, onDeliver }: AuditDeliver
           <X className="size-5" />
         </button>
 
-        <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">DELIVER AUDIT</span>
+        <span className="font-mono text-[10px] tracking-widest text-[#ff5647]">DELIVER AUDIT</span>
         <h2 className="mt-2 font-display text-2xl text-white">5-Minute Audit Delivery</h2>
         <p className="mt-2 font-mono text-xs text-white/60">
           Recording for <strong className="text-white">{inquiry.name}</strong> ·{" "}
           <button
             onClick={openSite}
-            className="text-[#E5C158] underline inline-flex items-center gap-1"
+            className="text-[#ff5647] underline inline-flex items-center gap-1"
           >
             {domain} <ExternalLink className="size-3" />
           </button>
@@ -104,7 +104,7 @@ export function AuditDeliveryModal({ inquiry, onClose, onDeliver }: AuditDeliver
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
               placeholder="https://www.loom.com/share/..."
-              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
             />
           </div>
           <div>
@@ -118,7 +118,7 @@ export function AuditDeliveryModal({ inquiry, onClose, onDeliver }: AuditDeliver
               onChange={(e) => setFix1(e.target.value)}
               maxLength={300}
               placeholder="Move the booking button above the fold on mobile"
-              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
             />
           </div>
           <div>
@@ -132,7 +132,7 @@ export function AuditDeliveryModal({ inquiry, onClose, onDeliver }: AuditDeliver
               onChange={(e) => setFix2(e.target.value)}
               maxLength={300}
               placeholder="Reduce the contact form from 8 fields to 3"
-              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
             />
           </div>
           <div>
@@ -146,7 +146,7 @@ export function AuditDeliveryModal({ inquiry, onClose, onDeliver }: AuditDeliver
               onChange={(e) => setFix3(e.target.value)}
               maxLength={300}
               placeholder="Add a headline that says what you do, not who you are"
-              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+              className="mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
             />
           </div>
 
@@ -157,7 +157,7 @@ export function AuditDeliveryModal({ inquiry, onClose, onDeliver }: AuditDeliver
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex items-center gap-2 bg-[#E5C158] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-[#ff5647] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
             >
               <Send className="size-3.5" />
               {sending ? "SENDING…" : "DELIVER AUDIT"}

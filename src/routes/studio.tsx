@@ -56,7 +56,7 @@ function StudioPage() {
             Operated by The Roy Effect (Rory Ulloa). Contact:{" "}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="text-[#E5C158] underline underline-offset-4 hover:text-white"
+              className="text-[#ff5647] underline underline-offset-4 hover:text-white"
             >
               {CONTACT_EMAIL}
             </a>
@@ -67,7 +67,7 @@ function StudioPage() {
             <li>
               <a
                 href={PRIVACY_URL}
-                className="text-[#E5C158] underline underline-offset-4 hover:text-white"
+                className="text-[#ff5647] underline underline-offset-4 hover:text-white"
               >
                 Privacy Policy
               </a>
@@ -75,7 +75,7 @@ function StudioPage() {
             <li>
               <a
                 href={TERMS_URL}
-                className="text-[#E5C158] underline underline-offset-4 hover:text-white"
+                className="text-[#ff5647] underline underline-offset-4 hover:text-white"
               >
                 Terms of Service
               </a>

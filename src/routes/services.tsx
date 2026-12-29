@@ -28,12 +28,6 @@ const SERVICE_SCHEMA = {
       url: `https://theroyeffect.com/services#${s.slug}`,
       provider: { "@id": "https://theroyeffect.com/#business" },
       areaServed: { "@type": "Country", name: "United States" },
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "USD",
-        price: s.from.replace(/[^0-9]/g, ""),
-        url: "https://theroyeffect.com/pricing",
-      },
     },
   })),
 };
@@ -123,9 +117,6 @@ function ServicesPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[var(--furnace)]">
                     {s.category}
-                  </span>
-                  <span className="font-mono text-xs font-bold tracking-widest text-[var(--gold)]">
-                    FROM {s.from}
                   </span>
                 </div>
 
@@ -229,7 +220,7 @@ function ServicesPage() {
             to="/pricing"
             className="inline-flex min-h-11 items-center gap-2 bg-[var(--furnace)] px-6 py-3 font-mono text-xs font-bold tracking-widest text-[var(--ground)] transition-colors hover:bg-[var(--ink)]"
           >
-            SEE PRICING &amp; PACKAGES <ArrowUpRight className="size-4" />
+            ASK FOR A PRICE <ArrowUpRight className="size-4" />
           </Link>
           <Link
             to="/audit"

@@ -123,13 +123,13 @@ export function AdminFinancialsView({ orders, money, date }: AdminFinancialsView
       label: "Outstanding",
       value: money(pendingBalanceCents, "usd"),
       sub: `${pendingCount} balance${pendingCount === 1 ? "" : "s"} pending`,
-      tone: pendingBalanceCents > 0 ? "text-[#E5C158]" : "text-white",
+      tone: pendingBalanceCents > 0 ? "text-[#ff5647]" : "text-white",
     },
     {
       label: "Retainer MRR",
       value: money(retainerMrrCents, "usd"),
       sub: `${retainerCount} active retainer${retainerCount === 1 ? "" : "s"}`,
-      tone: "text-[#E5C158]",
+      tone: "text-[#ff5647]",
     },
     {
       label: "Avg. project",
@@ -169,7 +169,7 @@ export function AdminFinancialsView({ orders, money, date }: AdminFinancialsView
                 className="w-full"
                 style={{
                   height: `${m.pct}%`,
-                  background: "linear-gradient(to top, #E5C158, rgba(229, 193, 88,0.35))",
+                  background: "linear-gradient(to top, #ff5647, rgba(255, 86, 71,0.35))",
                 }}
               />
               <span className="font-mono text-[9px] tracking-[0.1em] text-white/35">{m.label}</span>
@@ -201,9 +201,9 @@ export function AdminFinancialsView({ orders, money, date }: AdminFinancialsView
                   <td className="py-3 text-white/60">{o.product_name || "Commission"}</td>
                   <td className="py-3">
                     {o.is_deposit ? (
-                      <span className="text-[#E5C158]">Deposit</span>
+                      <span className="text-[#ff5647]">Deposit</span>
                     ) : o.stripe_subscription_id ? (
-                      <span className="text-[#E5C158]">Retainer</span>
+                      <span className="text-[#ff5647]">Retainer</span>
                     ) : (
                       "Full pay"
                     )}

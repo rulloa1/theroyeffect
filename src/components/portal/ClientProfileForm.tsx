@@ -11,7 +11,7 @@ import {
 } from "@/utils/portal.functions";
 
 const inputClass =
-  "w-full border border-white/15 bg-black/40 px-3 py-2.5 font-mono text-xs text-white placeholder:text-white/25 focus:border-[#E5C158] focus:outline-none";
+  "w-full border border-white/15 bg-black/40 px-3 py-2.5 font-mono text-xs text-white placeholder:text-white/25 focus:border-[#ff5647] focus:outline-none";
 const labelClass = "mb-2 block font-mono text-[10px] tracking-widest text-white/40";
 
 type FormState = {
@@ -85,8 +85,8 @@ export function ClientProfileForm({ email }: { email: string }) {
 
   if (isError) {
     return (
-      <div className="border border-[#E5C158]/40 bg-[#E5C158]/5 p-6">
-        <p className="font-mono text-xs tracking-widest text-[#E5C158]">
+      <div className="border border-[#ff5647]/40 bg-[#ff5647]/5 p-6">
+        <p className="font-mono text-xs tracking-widest text-[#ff5647]">
           COULDN&apos;T LOAD YOUR DETAILS
         </p>
         <button
@@ -129,7 +129,7 @@ export function ClientProfileForm({ email }: { email: string }) {
             ONBOARDED
           </span>
         ) : (
-          <span className="border border-[#E5C158]/50 bg-[#E5C158]/10 px-3 py-1 font-mono text-[10px] tracking-widest text-[#E5C158]">
+          <span className="border border-[#ff5647]/50 bg-[#ff5647]/10 px-3 py-1 font-mono text-[10px] tracking-widest text-[#ff5647]">
             ONBOARDING
           </span>
         )}
@@ -246,7 +246,7 @@ export function ClientProfileForm({ email }: { email: string }) {
       <button
         type="submit"
         disabled={mutation.isPending}
-        className="mt-6 inline-flex items-center gap-2 bg-[#E5C158] px-5 py-2.5 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+        className="mt-6 inline-flex items-center gap-2 bg-[#ff5647] px-5 py-2.5 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
       >
         {mutation.isPending && <Loader2 className="size-3 animate-spin" />}
         {onboarded ? "SAVE CHANGES" : "FINISH ONBOARDING"}

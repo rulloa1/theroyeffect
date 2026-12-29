@@ -37,20 +37,20 @@ function StudyCardCompact({ study }: { study: StudyCard }) {
       <Link
         to="/work/$slug"
         params={{ slug: study.slug }}
-        className="group flex h-full flex-col border border-white/10 bg-white/[0.02] p-3 transition-colors duration-300 hover:border-[#E5C158]/60"
+        className="group flex h-full flex-col border border-white/10 bg-white/[0.02] p-3 transition-colors duration-300 hover:border-[#ff5647]/60"
       >
         <div data-tilt-layer="">
           <SiteShot study={study} />
         </div>
         <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5C158]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ff5647]">
             Study {study.index} · {study.sector}
           </p>
           <h3 className="mt-2 font-display text-2xl leading-tight text-white">{study.name}</h3>
           <p className="mt-2 font-sans text-[15px] leading-relaxed text-white/75">
             {study.summary}
           </p>
-          <span className="mt-auto inline-flex items-center gap-2 pt-5 font-mono text-xs uppercase tracking-[0.2em] text-white transition-colors group-hover:text-[#E5C158]">
+          <span className="mt-auto inline-flex items-center gap-2 pt-5 font-mono text-xs uppercase tracking-[0.2em] text-white transition-colors group-hover:text-[#ff5647]">
             Read the study <ArrowUpRight className="size-4" aria-hidden="true" />
           </span>
         </div>
@@ -120,18 +120,18 @@ export function WorkGrid({ compact = false }: { compact?: boolean }) {
                 <SiteShot study={study} className="mb-5 md:hidden" />
                 <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.9fr)_auto] md:items-center md:gap-8">
                   <div className="flex items-center gap-3">
-                    <h3 className="font-display text-3xl text-white transition-colors group-hover:text-[#E5C158] md:text-5xl">
+                    <h3 className="font-display text-3xl text-white transition-colors group-hover:text-[#ff5647] md:text-5xl">
                       {study.name}
                     </h3>
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="size-5 shrink-0 -translate-x-2 text-white opacity-0 transition-all group-hover:translate-x-0 group-hover:text-[#E5C158] group-hover:opacity-100"
+                      className="size-5 shrink-0 -translate-x-2 text-white opacity-0 transition-all group-hover:translate-x-0 group-hover:text-[#ff5647] group-hover:opacity-100"
                     />
                   </div>
                   <p className="font-sans text-base leading-relaxed text-white/80">
                     {study.summary}
                   </p>
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#E5C158] md:max-w-44 md:text-right">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#ff5647] md:max-w-44 md:text-right">
                     Study {study.index} · {study.sector}
                   </span>
                 </div>
@@ -145,7 +145,7 @@ export function WorkGrid({ compact = false }: { compact?: boolean }) {
               className="pointer-events-none absolute left-0 top-0 z-30 hidden w-[360px] md:block"
             >
               <div
-                className={`relative aspect-[16/10] w-full overflow-hidden border border-[#E5C158]/40 bg-[#0a0a0a] shadow-[18px_18px_0_rgba(229, 193, 88,0.18)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none ${
+                className={`relative aspect-[16/10] w-full overflow-hidden border border-[#ff5647]/40 bg-[#0a0a0a] shadow-[18px_18px_0_rgba(255, 86, 71,0.18)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none ${
                   hoveredIndex === null ? "scale-[0.92] opacity-0" : "scale-100 opacity-100"
                 }`}
               >

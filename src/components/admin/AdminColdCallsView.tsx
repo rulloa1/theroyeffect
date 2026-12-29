@@ -26,10 +26,10 @@ interface Props {
 }
 
 const STATUS_COLOR: Record<string, string> = {
-  failed: "text-[#E5C158]",
+  failed: "text-[#ff5647]",
   ended: "text-emerald-400",
-  queued: "text-[#E5C158]",
-  ringing: "text-[#E5C158]",
+  queued: "text-[#ff5647]",
+  ringing: "text-[#ff5647]",
   "in-progress": "text-white",
 };
 
@@ -54,7 +54,7 @@ export function AdminColdCallsView({ calls, busy, prefill, onStart, onDelete, da
 
   return (
     <div>
-      <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5C158]">
+      <span className="font-mono text-[10px] uppercase tracking-widest text-[#ff5647]">
         Voice agent · outbound
       </span>
       <h2 className="mt-4 font-display text-4xl leading-[0.95] tracking-tight text-white md:text-5xl">
@@ -90,7 +90,7 @@ export function AdminColdCallsView({ calls, busy, prefill, onStart, onDelete, da
             id="cc-name"
             value={businessName}
             onChange={(event) => setBusinessName(event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-white/[0.02] px-4 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#E5C158] focus:outline-none"
+            className="mt-2 w-full border border-white/15 bg-white/[0.02] px-4 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#ff5647] focus:outline-none"
             placeholder="Whitfield Plumbing"
           />
         </div>
@@ -106,7 +106,7 @@ export function AdminColdCallsView({ calls, busy, prefill, onStart, onDelete, da
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
             autoComplete="tel"
-            className="mt-2 w-full border border-white/15 bg-white/[0.02] px-4 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#E5C158] focus:outline-none"
+            className="mt-2 w-full border border-white/15 bg-white/[0.02] px-4 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#ff5647] focus:outline-none"
             placeholder="(713) 555-0114"
           />
         </div>
@@ -121,7 +121,7 @@ export function AdminColdCallsView({ calls, busy, prefill, onStart, onDelete, da
             id="cc-site"
             value={website}
             onChange={(event) => setWebsite(event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-white/[0.02] px-4 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#E5C158] focus:outline-none"
+            className="mt-2 w-full border border-white/15 bg-white/[0.02] px-4 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#ff5647] focus:outline-none"
             placeholder="whitfieldplumbing.com"
           />
         </div>
@@ -137,7 +137,7 @@ export function AdminColdCallsView({ calls, busy, prefill, onStart, onDelete, da
             rows={4}
             value={talkingPoints}
             onChange={(event) => setTalkingPoints(event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-white/[0.02] px-4 py-3 text-sm leading-relaxed text-white placeholder:text-white/25 focus:border-[#E5C158] focus:outline-none"
+            className="mt-2 w-full border border-white/15 bg-white/[0.02] px-4 py-3 text-sm leading-relaxed text-white placeholder:text-white/25 focus:border-[#ff5647] focus:outline-none"
             placeholder="What the agent should open with and ask for."
           />
         </div>
@@ -145,7 +145,7 @@ export function AdminColdCallsView({ calls, busy, prefill, onStart, onDelete, da
           <button
             type="submit"
             disabled={calling || !businessName.trim() || !phone.trim()}
-            className="flex items-center gap-2 bg-[#E5C158] px-7 py-4 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
+            className="flex items-center gap-2 bg-[#ff5647] px-7 py-4 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
           >
             {calling ? (
               <Loader2 className="size-3.5 animate-spin" />
@@ -187,14 +187,14 @@ export function AdminColdCallsView({ calls, busy, prefill, onStart, onDelete, da
                 <button
                   type="button"
                   onClick={() => setOpen(call)}
-                  className="font-mono text-[11px] tracking-widest text-[#E5C158] hover:text-white"
+                  className="font-mono text-[11px] tracking-widest text-[#ff5647] hover:text-white"
                 >
                   OPEN ↗
                 </button>
                 <button
                   type="button"
                   onClick={() => onDelete(call.id)}
-                  className="font-mono text-[11px] tracking-widest text-white/35 hover:text-[#E5C158]"
+                  className="font-mono text-[11px] tracking-widest text-white/35 hover:text-[#ff5647]"
                 >
                   DELETE
                 </button>
@@ -226,7 +226,7 @@ export function AdminColdCallsView({ calls, busy, prefill, onStart, onDelete, da
             </div>
 
             {open.error_message && (
-              <p className="mt-6 border border-[#E5C158]/40 bg-[#E5C158]/10 p-4 font-mono text-xs text-[#E5C158]">
+              <p className="mt-6 border border-[#ff5647]/40 bg-[#ff5647]/10 p-4 font-mono text-xs text-[#ff5647]">
                 {open.error_message}
               </p>
             )}

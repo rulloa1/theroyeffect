@@ -24,7 +24,7 @@ Use these stages consistently in the CRM or tracker. The integration may use dif
 | Won | Project accepted and proper commercial step completed. | Human or payment-verified update. | Project kickoff. |
 | Nurture | Potential fit but not active now. | Human or agent follow-up logic. | Revisit at approved date. |
 | Dormant | Nurture sequence completed without engagement. | Follow-up sequence ends. | No unsolicited repeat contact unless policy allows. |
-| Not a Fit | Need, timing, authority, service, or budget does not align. | Agent escalates; human confirms. | Close or refer. |
+| Not a Fit | Need, timing, authority, or service does not align. | Agent escalates; human confirms. | Close or refer. |
 | Human Follow-up Required | Agent cannot safely or properly resolve the matter. | `create_human_followup` succeeds. | Human response by assigned owner. |
 
 ## 3. Main Inbound Routes
@@ -36,12 +36,12 @@ Use these stages consistently in the CRM or tracker. The integration may use dif
 ```text
 Greet → identify intent → explain matching service briefly
       → ask primary goal → ask audience or target buyer
-      → ask deadline → ask budget range when appropriate
+      → ask deadline
       → capture lead → invite discovery / check availability
       → caller confirms → book → send questionnaire → close
 ```
 
-**Minimum data before booking:** name, email, primary goal, project type, time zone, selected slot, and explicit booking confirmation. Company, phone number, website URL, audience, timeline, budget, and decision authority should be captured when available, but the agent must not make the call feel like a form interrogation.
+**Minimum data before booking:** name, email, primary goal, project type, time zone, selected slot, and explicit booking confirmation. Company, phone number, website URL, audience, timeline, and decision authority should be captured when available, but the agent must not make the call feel like a form interrogation.
 
 **Agent response if the lead is too early:** “It sounds like the project is still taking shape. I can log your details and have Rory follow up with the best next step.” Then create a human follow-up or nurture record, based on caller consent.
 
@@ -63,12 +63,12 @@ Greet → confirm website URL → confirm name + email
 **Caller signals:** “How much is a website?”, “What do you charge?”, “Can you give me a quote?”
 
 ```text
-State approved starting price → say final scope depends on project factors
-                          → ask one qualification question
-                          → capture lead or offer discovery
+Say each project is priced on its own → ask what they want to build or improve
+      → capture name, business, and contact details → confirm them
+      → create human follow-up (“price inquiry”) or offer discovery → close
 ```
 
-**Approved starting-price sequence:** Brand Sprint from $2,500; Website/UI-UX from $5,000; Design + Build from $8,000; Retainer at $3,000/month. Do not say “your project will cost” or offer a discount.
+**No prices on calls:** never state a price, starting price, range, or ballpark, and never confirm or deny a number the caller suggests. Do not offer a discount. After two requests for a number, offer a follow-up from Rory instead of explaining again.
 
 ### Route D — Existing Client or Project Issue
 
@@ -152,7 +152,7 @@ For every completed call, write or update this minimum record using the end-of-c
 | Caller name and confirmed contact method | Required if collected. |
 | Intent | New project; audit; pricing; booking; existing client; billing; other. |
 | Lead stage | Required. |
-| Key facts | Goal, service, timeline, website, budget, and decision authority only if stated. |
+| Key facts | Goal, service, timeline, website, decision authority, and budget only if the caller volunteers it. |
 | Tools called and result | Required. |
 | Follow-up owner and due date | Required for unresolved requests. |
 | Consent to follow up | Required if the conversation triggers email or post-call contact. |

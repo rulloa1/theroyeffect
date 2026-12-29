@@ -56,7 +56,7 @@ function CheckoutReturn() {
       className="flex min-h-screen items-center justify-center bg-[#0B0A08] px-5 py-24"
     >
       <div className="w-full max-w-lg border border-white/10 bg-white/[0.02] p-8">
-        <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
+        <span className="font-mono text-[10px] tracking-widest text-[#ff5647]">
           {isLoading ? "VERIFYING…" : verified ? "PAYMENT RECEIVED" : "NO PAYMENT FOUND"}
         </span>
         <h1 className="mt-4 font-display text-4xl leading-[0.9] text-white">
@@ -73,7 +73,7 @@ function CheckoutReturn() {
             ? "Your commission is reserved. I'll reach out within one business day with the kickoff schedule and scope document. A receipt is on its way to your inbox — take two minutes to fill in the project brief below so I can lock scope and a start date."
             : isLoading
               ? "Confirming your payment with Stripe…"
-              : "We couldn't verify a completed checkout. If you just paid, check your email for a receipt — otherwise start again from the pricing section."}
+              : "We couldn't verify a completed checkout. If you just paid, check your email for a receipt — otherwise email rory@theroyeffect.com and I'll sort it out."}
         </p>
         {verified && summary && (
           <div className="mt-6 space-y-1 font-mono text-[11px] text-white/50">
@@ -92,7 +92,7 @@ function CheckoutReturn() {
             <Link
               to="/brief"
               search={{ session_id: sessionId }}
-              className="inline-flex items-center gap-2 bg-[#E5C158] px-5 py-3 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 bg-[#ff5647] px-5 py-3 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90"
             >
               START YOUR PROJECT BRIEF
             </Link>
@@ -101,14 +101,14 @@ function CheckoutReturn() {
             <Link
               to="/account"
               search={{ session_id: sessionId }}
-              className="inline-flex items-center gap-2 border border-white/15 px-5 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
+              className="inline-flex items-center gap-2 border border-white/15 px-5 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#ff5647] hover:text-[#ff5647]"
             >
               VIEW MY ACCOUNT
             </Link>
           )}
           <Link
             to="/"
-            className="inline-flex items-center gap-2 border border-white/15 px-5 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
+            className="inline-flex items-center gap-2 border border-white/15 px-5 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#ff5647] hover:text-[#ff5647]"
           >
             BACK TO SITE
           </Link>

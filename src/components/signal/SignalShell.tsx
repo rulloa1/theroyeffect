@@ -52,7 +52,7 @@ export function SignalShell<T extends string = string>({
             <LogoMark className="size-10" />
           </Link>
           <div className="min-w-0">
-            <span className="font-mono text-[9px] tracking-[0.26em] text-[#E5C158]">{eyebrow}</span>
+            <span className="font-mono text-[9px] tracking-[0.26em] text-[#ff5647]">{eyebrow}</span>
             <h1 className="text-[22px] leading-[1.1] text-white">{headline}</h1>
           </div>
           <nav className="ml-auto flex flex-wrap gap-2">

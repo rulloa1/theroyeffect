@@ -1,34 +1,22 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { PRICING_TIERS, ADD_ONS } from "@/lib/commerce-catalog";
+import { ENGAGEMENTS } from "@/lib/site-content";
+import { PRICING_NOTE } from "./pricing-note";
 
 export const registerListServices = (server: McpServer) =>
   server.registerTool(
     "list_services",
     {
-      title: "List services and pricing",
+      title: "List services",
       description:
-        "List every service tier Rory Ulloa offers (name, price, what's included) plus the available add-ons.",
+        "List every service Rory Ulloa offers and what's included. Prices are not published: each project is quoted after an inquiry.",
       inputSchema: {},
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
     () => {
-      const tiers = PRICING_TIERS.map((tier) => ({
-        name: tier.name,
-        price: `${tier.note === "from" ? "from " : ""}${tier.price}${tier.note === "/mo" ? "/mo" : ""}`,
-        description: tier.description,
-        features: tier.features,
-        deposit: `${tier.deposit.label} — ${tier.deposit.amountLabel}`,
-        payInFull: `${tier.full.label} — ${tier.full.amountLabel}`,
-      }));
-      const addOns = ADD_ONS.map((a) => ({
-        name: a.name,
-        price: a.amountLabel,
-        description: a.description,
-      }));
-
+      const result = { tiers: ENGAGEMENTS, pricing: PRICING_NOTE };
       return {
-        content: [{ type: "text" as const, text: JSON.stringify({ tiers, addOns }, null, 2) }],
-        structuredContent: { tiers, addOns },
+        content: [{ type: "text" as const, text: JSON.stringify(result, null, 2) }],
+        structuredContent: result,
       };
     },
   );

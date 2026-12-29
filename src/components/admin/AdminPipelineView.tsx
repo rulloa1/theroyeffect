@@ -17,19 +17,19 @@ const STAGE_LABELS: Record<string, string> = {
 
 /** Red = untouched, gold = waiting on them, green = closed, dim = dead. */
 const STAGE_COUNT_COLOR: Record<string, string> = {
-  new: "text-[#E5C158]",
+  new: "text-[#ff5647]",
   contacted: "text-white",
   discovery_scheduled: "text-white",
-  proposal_sent: "text-[#E5C158]",
+  proposal_sent: "text-[#ff5647]",
   won: "text-[#34d399]",
   lost: "text-white/40",
 };
 
 const STAGE_PILL: Record<string, string> = {
-  new: "border-[#E5C158]/50 bg-[#E5C158]/10 text-[#E5C158]",
+  new: "border-[#ff5647]/50 bg-[#ff5647]/10 text-[#ff5647]",
   contacted: "border-amber-400/40 bg-amber-400/10 text-amber-300",
   discovery_scheduled: "border-white/20 bg-white/5 text-white/70",
-  proposal_sent: "border-[#E5C158]/40 bg-[#E5C158]/10 text-[#E5C158]",
+  proposal_sent: "border-[#ff5647]/40 bg-[#ff5647]/10 text-[#ff5647]",
   won: "border-emerald-400/40 bg-emerald-400/10 text-emerald-300",
   lost: "border-white/15 bg-white/5 text-white/40",
 };
@@ -135,7 +135,7 @@ export function AdminPipelineView({
             <div
               key={stage}
               className={`min-w-0 ${
-                active ? "border border-[#E5C158] bg-[#E5C158]/[0.06]" : panel
+                active ? "border border-[#ff5647] bg-[#ff5647]/[0.06]" : panel
               }`}
             >
               <button
@@ -163,7 +163,7 @@ export function AdminPipelineView({
                     key={lead.id}
                     type="button"
                     onClick={() => setDetailLead(lead)}
-                    className="border border-white/[0.08] bg-white/[0.02] p-3 text-left transition-colors hover:border-[#E5C158]/40"
+                    className="border border-white/[0.08] bg-white/[0.02] p-3 text-left transition-colors hover:border-[#ff5647]/40"
                   >
                     <p className="font-display text-[15px] text-white">{lead.full_name}</p>
                     <p className="mt-1 font-mono text-[10px] leading-[1.7] text-white/45">
@@ -239,7 +239,7 @@ export function AdminPipelineView({
                           href={`mailto:${lead.email}`}
                           className="inline-flex items-center gap-1.5 hover:text-white"
                         >
-                          <Mail className="size-3 text-[#E5C158]" />
+                          <Mail className="size-3 text-[#ff5647]" />
                           {lead.email}
                         </a>
                       )}
@@ -248,13 +248,13 @@ export function AdminPipelineView({
                           href={`tel:${lead.phone}`}
                           className="inline-flex items-center gap-1.5 hover:text-white"
                         >
-                          <Phone className="size-3 text-[#E5C158]" />
+                          <Phone className="size-3 text-[#ff5647]" />
                           {lead.phone}
                         </a>
                       )}
                       {lead.website_url && (
                         <span className="inline-flex items-center gap-1.5">
-                          <Globe className="size-3 text-[#E5C158]" />
+                          <Globe className="size-3 text-[#ff5647]" />
                           {lead.website_url}
                         </span>
                       )}
@@ -272,7 +272,7 @@ export function AdminPipelineView({
                     <span className="font-mono text-[9px] tracking-[0.2em] text-white/40">
                       NEXT ACTION
                     </span>
-                    <p className="mt-1 font-mono text-xs leading-[1.7] text-[#E5C158]">
+                    <p className="mt-1 font-mono text-xs leading-[1.7] text-[#ff5647]">
                       {nextAction(lead)}
                     </p>
                     <button
@@ -293,7 +293,7 @@ export function AdminPipelineView({
                         className="flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-white/[0.02] px-3 py-2"
                       >
                         <span className="inline-flex items-center gap-2 font-mono text-[11px] text-white/80">
-                          <CalendarClock className="size-3.5 text-[#E5C158]" />
+                          <CalendarClock className="size-3.5 text-[#ff5647]" />
                           {slotTime(b.slot_start, b.time_zone)} ({b.time_zone})
                         </span>
                         <div className="flex flex-wrap gap-2">

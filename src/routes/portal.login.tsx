@@ -36,7 +36,7 @@ const schema = z.object({
 });
 
 const inputClass =
-  "w-full border border-white/15 bg-transparent px-3 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#E5C158] focus:outline-none";
+  "w-full border border-white/15 bg-transparent px-3 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#ff5647] focus:outline-none";
 
 function PortalLoginPage() {
   const navigate = useNavigate();
@@ -142,7 +142,7 @@ function PortalLoginPage() {
         <button
           type="button"
           onClick={google}
-          className="mt-6 w-full border border-white/20 px-4 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
+          className="mt-6 w-full border border-white/20 px-4 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#ff5647] hover:text-[#ff5647]"
         >
           CONTINUE WITH GOOGLE
         </button>
@@ -172,7 +172,7 @@ function PortalLoginPage() {
           <button
             type="submit"
             disabled={busy}
-            className="flex w-full items-center justify-center gap-2 bg-[#E5C158] px-4 py-3 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 bg-[#ff5647] px-4 py-3 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             <LockKeyhole className="size-3.5" /> ENTER PORTAL
           </button>
@@ -189,7 +189,7 @@ function PortalLoginPage() {
 
         <p className="mt-6 font-mono text-[11px] leading-relaxed text-white/35">
           Don&apos;t have access yet? Email{" "}
-          <a href="mailto:rory@theroyeffect.com" className="text-[#E5C158] underline">
+          <a href="mailto:rory@theroyeffect.com" className="text-[#ff5647] underline">
             rory@theroyeffect.com
           </a>{" "}
           and I&apos;ll set your portal up.

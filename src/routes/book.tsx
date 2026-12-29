@@ -40,7 +40,7 @@ function BookPage() {
 
       <section className="relative z-10 flex-1 px-5 pt-28 pb-20 md:px-10 md:pt-36">
         <div className="mx-auto max-w-5xl">
-          <span className="font-mono text-xs tracking-widest text-[#E5C158]">
+          <span className="font-mono text-xs tracking-widest text-[#ff5647]">
             FREE 15-MINUTE DISCOVERY CALL
           </span>
           <h1 className="mt-3 font-display text-4xl leading-[0.9] text-white md:text-6xl lg:text-7xl">

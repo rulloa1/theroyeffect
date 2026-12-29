@@ -124,7 +124,7 @@ function ProposalPage() {
         tabIndex={-1}
         className="flex min-h-screen items-center justify-center bg-[#0B0A08] text-white"
       >
-        <p className="font-mono text-xs tracking-widest text-[#E5C158]">LOADING AGREEMENT…</p>
+        <p className="font-mono text-xs tracking-widest text-[#ff5647]">LOADING AGREEMENT…</p>
       </main>
     );
   }
@@ -136,14 +136,14 @@ function ProposalPage() {
         tabIndex={-1}
         className="flex min-h-screen flex-col items-center justify-center bg-[#0B0A08] px-5 text-center text-white"
       >
-        <AlertCircle className="size-12 text-[#C9A23F]" />
+        <AlertCircle className="size-12 text-[#ff5647]" />
         <h1 className="mt-4 font-display text-3xl">Proposal Not Found</h1>
         <p className="mt-2 font-mono text-xs text-white/50">
           This link may have expired or is invalid. Please contact Rory Ulloa for an updated link.
         </p>
         <Link
           to="/"
-          className="mt-6 border border-white/20 px-5 py-2.5 font-mono text-xs tracking-widest text-white hover:border-[#E5C158]"
+          className="mt-6 border border-white/20 px-5 py-2.5 font-mono text-xs tracking-widest text-white hover:border-[#ff5647]"
         >
           RETURN TO HOMEPAGE
         </Link>
@@ -182,7 +182,7 @@ function ProposalPage() {
         {/* Top Header */}
         <div className="flex flex-col items-center text-center">
           <Logo variant="stacked" size="lg" href="/" className="mb-6" />
-          <div className="inline-flex items-center gap-2 border border-[#E5C158]/30 bg-[#E5C158]/10 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.25em] text-[#F6DC9A] uppercase">
+          <div className="inline-flex items-center gap-2 border border-[#ff5647]/30 bg-[#ff5647]/10 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.25em] text-[#F6DC9A] uppercase">
             <FileCheck2 className="size-3.5" />
             PROJECT SCOPE &amp; PROPOSAL AGREEMENT
           </div>
@@ -247,7 +247,7 @@ function ProposalPage() {
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
               TOTAL INVESTMENT
             </span>
-            <p className="mt-1 font-display text-3xl text-[#C9A23F]">{formattedTotal}</p>
+            <p className="mt-1 font-display text-3xl text-[#ff5647]">{formattedTotal}</p>
             <p className="mt-1 font-mono text-[11px] text-white/50">
               50% Deposit: {formattedDeposit}
             </p>
@@ -265,7 +265,7 @@ function ProposalPage() {
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
               STATUS
             </span>
-            <p className="mt-1 font-display text-2xl text-[#E5C158]">
+            <p className="mt-1 font-display text-2xl text-[#ff5647]">
               {isSigned ? "ACCEPTED & SIGNED" : "AWAITING SIGNATURE"}
             </p>
             <p className="mt-1 font-mono text-[11px] text-white/50">
@@ -276,7 +276,7 @@ function ProposalPage() {
 
         {/* Section 1: Scope & Deliverables */}
         <div className="mt-8 border border-white/10 bg-white/[0.02] p-6 md:p-8">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E5C158]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff5647]">
             SECTION 1
           </span>
           <h2 className="mt-1 font-display text-2xl text-white">
@@ -290,7 +290,7 @@ function ProposalPage() {
 
         {/* Section 2: Payment Milestones */}
         <div className="mt-8 border border-white/10 bg-white/[0.02] p-6 md:p-8">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E5C158]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff5647]">
             SECTION 2
           </span>
           <h2 className="mt-1 font-display text-2xl text-white">
@@ -299,7 +299,7 @@ function ProposalPage() {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="border border-white/10 bg-white/[0.02] p-4">
-              <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
+              <span className="font-mono text-[10px] tracking-widest text-[#ff5647]">
                 MILESTONE 1 (KICKOFF)
               </span>
               <p className="mt-1 font-display text-xl text-white">{formattedDeposit} (50%)</p>
@@ -324,7 +324,7 @@ function ProposalPage() {
 
         {/* Section 3: Standard Terms & IP */}
         <div className="mt-8 border border-white/10 bg-white/[0.02] p-6 md:p-8">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E5C158]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff5647]">
             SECTION 3
           </span>
           <h2 className="mt-1 font-display text-2xl text-white">
@@ -337,8 +337,8 @@ function ProposalPage() {
         </div>
 
         {/* Section 4: Digital Signature Form / Action */}
-        <div className="mt-8 border border-[#E5C158]/40 bg-[#15120D] p-6 md:p-8 shadow-2xl">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E5C158]">
+        <div className="mt-8 border border-[#ff5647]/40 bg-[#15120D] p-6 md:p-8 shadow-2xl">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff5647]">
             SECTION 4 &bull; DIGITAL SIGNATURE &amp; ACCEPTANCE
           </span>
 
@@ -357,8 +357,8 @@ function ProposalPage() {
               </div>
 
               {depositPaid ? (
-                <div className="border border-[#E5C158]/40 bg-[#E5C158]/5 p-4">
-                  <p className="font-mono text-[10px] tracking-widest text-[#E5C158]">
+                <div className="border border-[#ff5647]/40 bg-[#ff5647]/5 p-4">
+                  <p className="font-mono text-[10px] tracking-widest text-[#ff5647]">
                     KICKOFF DEPOSIT PAID
                   </p>
                   <p className="mt-1 font-mono text-xs text-white/60">
@@ -372,7 +372,7 @@ function ProposalPage() {
               ) : payingDeposit ? (
                 <div className="space-y-4 pt-2">
                   <div className="flex items-center justify-between gap-4">
-                    <p className="font-mono text-[10px] tracking-widest text-[#E5C158]">
+                    <p className="font-mono text-[10px] tracking-widest text-[#ff5647]">
                       KICKOFF DEPOSIT · {formattedDeposit}
                     </p>
                     <button
@@ -390,7 +390,7 @@ function ProposalPage() {
                   <button
                     type="button"
                     onClick={() => setPayingDeposit(true)}
-                    className="bg-[#C9A23F] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black hover:bg-[#E5C158]"
+                    className="bg-[#ff5647] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black hover:bg-[#ff5647]"
                   >
                     PAY KICKOFF DEPOSIT · {formattedDeposit} →
                   </button>
@@ -409,7 +409,7 @@ function ProposalPage() {
                   value={signatureName}
                   onChange={(e) => setSignatureName(e.target.value)}
                   placeholder="e.g. Jane Doe"
-                  className="mt-2 w-full border border-white/15 bg-[#0B0A08] p-3.5 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+                  className="mt-2 w-full border border-white/15 bg-[#0B0A08] p-3.5 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
                 />
               </div>
 
@@ -419,7 +419,7 @@ function ProposalPage() {
                   required
                   checked={agreed}
                   onChange={(e) => setAgreed(e.target.checked)}
-                  className="mt-1 size-4 rounded border-white/20 bg-[#0B0A08] text-[#E5C158] focus:ring-0"
+                  className="mt-1 size-4 rounded border-white/20 bg-[#0B0A08] text-[#ff5647] focus:ring-0"
                 />
                 <span className="font-mono text-xs text-white/80 leading-relaxed">
                   I, <strong>{signatureName || "the Client"}</strong>, confirm that I have reviewed
@@ -431,14 +431,14 @@ function ProposalPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
                 <div className="flex items-center gap-2 font-mono text-[11px] text-white/50">
-                  <ShieldCheck className="size-4 text-[#E5C158]" />
+                  <ShieldCheck className="size-4 text-[#ff5647]" />
                   <span>Legally binding digital acceptance. Encrypted &amp; logged.</span>
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSigning || !agreed || !signatureName.trim()}
-                  className="bg-[#E5C158] px-8 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-all hover:bg-[#F6DC9A] hover:shadow-[0_0_20px_rgba(223,186,115,0.4)] disabled:opacity-40"
+                  className="bg-[#ff5647] px-8 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-all hover:bg-[#F6DC9A] hover:shadow-[0_0_20px_rgba(223,186,115,0.4)] disabled:opacity-40"
                 >
                   {isSigning ? "SIGNING…" : "SIGN & ACCEPT PROPOSAL →"}
                 </button>

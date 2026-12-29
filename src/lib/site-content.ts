@@ -6,7 +6,6 @@ export interface ServiceEntry {
   category: "WEB & BRAND" | "AI & AUTOMATION" | "GROWTH & RETAINER";
   name: string;
   summary: string;
-  from: string;
   idealFor: string;
   deliverables: string[];
 }
@@ -18,7 +17,6 @@ export const SERVICES: ServiceEntry[] = [
     name: "Conversion Websites (Design + Build)",
     summary:
       "Fast, conversion-led websites engineered to explain your offer in seconds, earn trust, and turn visitors into booked calls or paid projects.",
-    from: "$5,000",
     idealFor: "Service businesses, founders, and firms outgrowing a generic template.",
     deliverables: [
       "UX audit & conversion architecture",
@@ -34,7 +32,6 @@ export const SERVICES: ServiceEntry[] = [
     name: "AI Voice & Chat Agents",
     summary:
       "24/7 AI assistants trained on your business that answer enquiries, qualify leads, and book appointments directly onto your calendar.",
-    from: "$3,500",
     idealFor: "Teams losing leads after hours or spending hours screening unqualified calls.",
     deliverables: [
       "Custom AI voice or web chat agent",
@@ -50,7 +47,6 @@ export const SERVICES: ServiceEntry[] = [
     name: "Business & Workflow Automation",
     summary:
       "Connect your website, CRM, inbox, calendar, and invoicing so repetitive handoffs run automatically without manual reminders.",
-    from: "$3,000",
     idealFor: "Operators drowning in copy-paste admin between disconnected tools.",
     deliverables: [
       "End-to-end workflow & bottleneck mapping",
@@ -66,7 +62,6 @@ export const SERVICES: ServiceEntry[] = [
     name: "Lead Generation & Capture Funnels",
     summary:
       "High-converting landing pages, interactive scope calculators, and audit flows built to turn attention into qualified enquiries.",
-    from: "$2,500",
     idealFor: "Businesses running ads or outbound that need a sharper conversion destination.",
     deliverables: [
       "Offer positioning & conversion copy",
@@ -82,7 +77,6 @@ export const SERVICES: ServiceEntry[] = [
     name: "CRM & Automated Follow-Up",
     summary:
       "Every lead tracked, every follow-up sent on time—automated SMS and email sequences so no warm enquiry disappears in an inbox.",
-    from: "$2,500",
     idealFor: "Sales teams and solo founders who need instant speed-to-lead.",
     deliverables: [
       "Pipeline stages & lead status architecture",
@@ -98,7 +92,6 @@ export const SERVICES: ServiceEntry[] = [
     name: "Brand Identity & Digital Strategy",
     summary:
       "Positioning, visual identity, and a clear technical blueprint for how your website, AI, and automation work together before anything is built.",
-    from: "$2,500",
     idealFor: "Early-stage brands and established teams preparing for a full relaunch.",
     deliverables: [
       "Brand & digital strategy workshop",
@@ -114,13 +107,60 @@ export const SERVICES: ServiceEntry[] = [
     name: "Design, Web & Automation Retainer",
     summary:
       "Ongoing creative direction, web development, AI tuning, and workflow automation for teams that ship continuously—pause or cancel anytime.",
-    from: "$3,000/mo",
     idealFor: "Growing businesses that want dedicated senior execution without a full-time hire.",
     deliverables: [
       "Monthly design, web & automation capacity",
       "Priority turnaround & weekly async sync",
       "AI prompt & workflow optimization",
       "Ongoing conversion & landing page updates",
+      "Pause or cancel anytime",
+    ],
+  },
+];
+
+/** The four engagements, without prices: those are only ever sent in reply to an inquiry. */
+export const ENGAGEMENTS = [
+  {
+    name: "BRAND SPRINT",
+    description: "A focused brand identity package for early-stage teams and personal brands.",
+    features: [
+      "Brand strategy workshop",
+      "Logo system + variations",
+      "Color palette & typography",
+      "Basic brand guidelines",
+      "2 revision rounds",
+    ],
+  },
+  {
+    name: "WEBSITE / UI-UX",
+    description: "Full visual design and prototype for websites, apps, or digital products.",
+    features: [
+      "UX audit & wireframes",
+      "High-fidelity UI designs",
+      "Responsive screens",
+      "Clickable prototype",
+      "3 revision rounds",
+    ],
+  },
+  {
+    name: "DESIGN + BUILD",
+    description: "I design it and I ship it on a modern React stack.",
+    features: [
+      "Everything in Website/UI-UX",
+      "Production build on a modern React stack",
+      "CMS & dynamic content setup",
+      "Performance & SEO basics",
+      "Post-launch support (14 days)",
+    ],
+  },
+  {
+    name: "RETAINER",
+    description: "Monthly design capacity with weekly async sync; pause or cancel anytime.",
+    features: [
+      "Monthly design capacity",
+      "Priority turnaround",
+      "Brand stewardship",
+      "Weekly async sync",
       "Pause or cancel anytime",
     ],
   },
@@ -175,7 +215,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
     title: "Brief & scope",
-    body: "You send a short brief — goals, audience, timeline, budget. I come back with a fixed scope, a price, and a start date. Nothing begins until both are agreed in writing.",
+    body: "You send a short brief — goals, audience, timeline. I come back with a fixed scope, a price, and a start date. Nothing begins until both are agreed in writing.",
   },
   {
     step: "02",

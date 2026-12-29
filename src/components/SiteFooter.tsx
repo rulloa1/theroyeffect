@@ -119,10 +119,10 @@ export function SiteFooter() {
                 <Mail className="size-4 shrink-0 text-[var(--gold)]" /> {CONTACT_EMAIL}
               </a>
               <a
-                href="tel:281-323-0450"
+                href="tel:+18323056583"
                 className="flex min-h-11 items-center gap-3 border-b border-[var(--line)] transition-colors hover:text-[var(--gold)] focus-visible:outline-none focus-visible:text-[var(--gold)]"
               >
-                <Phone className="size-4 shrink-0 text-[var(--gold)]" /> (281) 323-0450
+                <Phone className="size-4 shrink-0 text-[var(--gold)]" /> (832) 305-6583
               </a>
               <p className="flex min-h-11 items-center gap-3 text-[var(--ink)]">
                 <MapPin className="size-4 shrink-0 text-[var(--gold)]" /> Houston, Texas

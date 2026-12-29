@@ -1,24 +1,13 @@
-import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-// Split by concern to stay under the 500-line file limit; link order preserves the cascade.
-import cxBaseCss from "@/components/cx/cx-base.css?url";
-import cxScenesCss from "@/components/cx/cx-scenes.css?url";
-import cxVisualsCss from "@/components/cx/cx-visuals.css?url";
-import antonLatin from "@fontsource/anton/files/anton-latin-400-normal.woff2?url";
+import cineCss from "@/components/cine/cine.css?url";
+import { CinematicHome } from "@/components/cine/CinematicHome";
 import { SITE_URL } from "@/lib/site";
 import { MEDIA } from "@/assets/media";
-import { CxNav } from "@/components/cx/CxNav";
-import { ArrivalScene } from "@/components/cx/ArrivalScene";
-import { CapabilitiesScene } from "@/components/cx/CapabilitiesScene";
-import { WorkScene } from "@/components/cx/WorkScene";
-import { PhilosophyScene } from "@/components/cx/PhilosophyScene";
-import { ProcessScene } from "@/components/cx/ProcessScene";
-import { ImpactScene } from "@/components/cx/ImpactScene";
 
 const OG_IMAGE = `${SITE_URL}${MEDIA.ogPreview}`;
-const TITLE = "The Roy Effect — Websites, AI & Automation | Stand Out Online";
+const TITLE = "The Roy Effect | Web development, 3D and AI studio in Houston";
 const DESCRIPTION =
-  "The Roy Effect builds conversion-focused websites, AI agents and business automation that turn attention into customers. Strategy, websites, AI, automation and growth — based in Houston, working nationwide.";
+  "Digital development, immersive design, and intelligent technology that move businesses forward. A creative technology studio in Houston, working nationwide.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,20 +23,11 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE },
-      { name: "theme-color", content: "#0d0d0f" },
+      { name: "theme-color", content: "#1b1c1f" },
     ],
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
-      { rel: "stylesheet", href: cxBaseCss },
-      { rel: "stylesheet", href: cxScenesCss },
-      { rel: "stylesheet", href: cxVisualsCss },
-      {
-        rel: "preload",
-        as: "font",
-        href: antonLatin,
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
+      { rel: "stylesheet", href: cineCss },
       {
         rel: "preload",
         as: "image",
@@ -68,7 +48,7 @@ export const Route = createFileRoute("/")({
           url: SITE_URL,
           logo: `${SITE_URL}/brand/roy-effect-emblem-512.webp`,
           email: "rory@theroyeffect.com",
-          telephone: "+1-281-323-0450",
+          telephone: "+1-832-305-6583",
           founder: { "@type": "Person", name: "Rory Ulloa" },
           address: {
             "@type": "PostalAddress",
@@ -90,25 +70,5 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: Home,
+  component: CinematicHome,
 });
-
-function Home() {
-  const mainRef = useRef<HTMLElement>(null);
-  // Content is fully visible without JavaScript; motion-only hidden states switch on here.
-  useEffect(() => {
-    mainRef.current?.setAttribute("data-js", "");
-  }, []);
-
-  return (
-    <main ref={mainRef} id="main" tabIndex={-1} className="cx">
-      <CxNav />
-      <ArrivalScene />
-      <CapabilitiesScene />
-      <WorkScene />
-      <PhilosophyScene />
-      <ProcessScene />
-      <ImpactScene />
-    </main>
-  );
-}

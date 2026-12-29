@@ -29,7 +29,7 @@ function H2({ children }: { children: React.ReactNode }) {
 
 function H3({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="mt-6 font-mono text-sm font-bold tracking-widest text-[#E5C158]">{children}</h3>
+    <h3 className="mt-6 font-mono text-sm font-bold tracking-widest text-[#ff5647]">{children}</h3>
   );
 }
 
@@ -44,7 +44,7 @@ function Scope({ children }: { children: React.ReactNode }) {
 }
 
 const GOLD_LINK =
-  "text-[#E5C158] underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]";
+  "text-[#ff5647] underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5647]";
 
 function CrossLinks() {
   return (
@@ -293,8 +293,8 @@ function StudioPrivacyPage() {
             </li>
             <li>
               Phone:{" "}
-              <a href="tel:+13464623734" className={GOLD_LINK}>
-                (346) 462-3734
+              <a href="tel:+18323056583" className={GOLD_LINK}>
+                (832) 305-6583
               </a>
             </li>
           </ul>

@@ -25,7 +25,7 @@ export function SmsConsent({
           name="smsService"
           checked={smsService}
           onChange={(e) => onChange("smsService", e.target.checked)}
-          className="mt-0.5 size-4 shrink-0 accent-[#E5C158]"
+          className="mt-0.5 size-4 shrink-0 accent-[#ff5647]"
         />
         <span className="font-mono text-[11px] leading-relaxed text-white/70">
           Text me about my project — appointment confirmations, reminders, and updates from The Roy
@@ -40,7 +40,7 @@ export function SmsConsent({
           name="smsMarketing"
           checked={smsMarketing}
           onChange={(e) => onChange("smsMarketing", e.target.checked)}
-          className="mt-0.5 size-4 shrink-0 accent-[#E5C158]"
+          className="mt-0.5 size-4 shrink-0 accent-[#ff5647]"
         />
         <span className="font-mono text-[11px] leading-relaxed text-white/70">
           Text me occasional offers and news from The Roy Effect. Consent is not a condition of
@@ -51,11 +51,11 @@ export function SmsConsent({
 
       <p className="font-mono text-[11px] leading-relaxed text-white/50">
         By submitting this form you agree to our{" "}
-        <Link to="/privacy" className="underline hover:text-[#E5C158]">
+        <Link to="/privacy" className="underline hover:text-[#ff5647]">
           Privacy Policy
         </Link>{" "}
         and{" "}
-        <Link to="/terms" className="underline hover:text-[#E5C158]">
+        <Link to="/terms" className="underline hover:text-[#ff5647]">
           Terms of Service
         </Link>
         . The Roy Effect will not share your mobile information with third parties or affiliates for

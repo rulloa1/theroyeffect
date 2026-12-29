@@ -73,7 +73,7 @@ export function LeadDetailDrawer({ lead, onClose }: Props) {
           >
             <header className="flex items-start justify-between gap-4 border-b border-white/10 p-5">
               <div className="min-w-0">
-                <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
+                <span className="font-mono text-[10px] tracking-widest text-[#ff5647]">
                   LEAD DETAIL
                 </span>
                 <h2 className="truncate font-display text-2xl text-white">{lead.full_name}</h2>
@@ -85,7 +85,7 @@ export function LeadDetailDrawer({ lead, onClose }: Props) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close lead detail"
-                className="border border-white/15 p-2 text-white/60 transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
+                className="border border-white/15 p-2 text-white/60 transition-colors hover:border-[#ff5647] hover:text-[#ff5647]"
               >
                 <X className="size-4" />
               </button>
@@ -154,14 +154,14 @@ export function LeadDetailDrawer({ lead, onClose }: Props) {
                           </span>
                           <span
                             className={`font-mono text-[9px] tracking-widest ${
-                              log.ok ? "text-emerald-300" : "text-[#E5C158]"
+                              log.ok ? "text-emerald-300" : "text-[#ff5647]"
                             }`}
                           >
                             {log.ok ? "OK" : "FAILED"} · {stamp(log.created_at)}
                           </span>
                         </div>
                         {log.error_message && (
-                          <p className="mt-1 font-mono text-[11px] text-[#E5C158]">
+                          <p className="mt-1 font-mono text-[11px] text-[#ff5647]">
                             {log.error_message}
                           </p>
                         )}

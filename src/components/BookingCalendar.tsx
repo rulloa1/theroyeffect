@@ -114,8 +114,8 @@ export function BookingCalendar() {
   if (result) {
     return (
       <div className="rounded border border-white/10 bg-white/[0.02] p-8 text-center md:p-12">
-        <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-[#E5C158]/10">
-          <Check className="size-8 text-[#E5C158]" />
+        <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-[#ff5647]/10">
+          <Check className="size-8 text-[#ff5647]" />
         </div>
         <h3 className="font-display text-2xl text-white md:text-3xl">You&apos;re booked</h3>
         <p className="mx-auto mt-3 max-w-md font-mono text-sm leading-relaxed text-white/70">
@@ -124,7 +124,7 @@ export function BookingCalendar() {
         </p>
         <a
           href="/brief"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#E5C158] px-6 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:bg-[#E5C158] hover:text-black"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#ff5647] px-6 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:bg-[#ff5647] hover:text-black"
         >
           Complete your intake <ArrowLeft className="size-3 rotate-180" />
         </a>
@@ -149,7 +149,7 @@ export function BookingCalendar() {
         </p>
         <a
           href="mailto:rory@theroyeffect.com"
-          className="mt-4 inline-block font-mono text-xs text-[#E5C158] underline"
+          className="mt-4 inline-block font-mono text-xs text-[#ff5647] underline"
         >
           rory@theroyeffect.com
         </a>
@@ -160,7 +160,7 @@ export function BookingCalendar() {
   return (
     <div className="rounded border border-white/10 bg-white/[0.02] p-5 md:p-8">
       <div className="mb-6 flex items-center gap-3">
-        <Calendar className="size-5 text-[#E5C158]" />
+        <Calendar className="size-5 text-[#ff5647]" />
         <h2 className="font-display text-xl text-white">Pick a time</h2>
       </div>
 
@@ -177,7 +177,7 @@ export function BookingCalendar() {
               }}
               className={`rounded border px-3 py-3 text-left transition-all ${
                 active
-                  ? "border-[#E5C158] bg-[#E5C158]/10 text-black"
+                  ? "border-[#ff5647] bg-[#ff5647]/10 text-black"
                   : "border-white/10 bg-white/[0.02] text-white/60 hover:border-white/30 hover:text-white"
               }`}
             >
@@ -215,7 +215,7 @@ export function BookingCalendar() {
                     onClick={() => setSelectedSlot(slot.slot_start)}
                     className={`rounded border px-3 py-3 font-mono text-xs transition-all ${
                       active
-                        ? "border-[#E5C158] bg-[#E5C158] text-black"
+                        ? "border-[#ff5647] bg-[#ff5647] text-black"
                         : "border-white/10 bg-white/[0.02] text-white/70 hover:border-white/30 hover:text-white"
                     }`}
                   >
@@ -238,7 +238,7 @@ export function BookingCalendar() {
             onSubmit={handleSubmit}
             className="space-y-4 overflow-hidden border-t border-white/10 pt-6"
           >
-            <div className="mb-4 flex items-center gap-2 font-mono text-xs tracking-widest text-[#E5C158]">
+            <div className="mb-4 flex items-center gap-2 font-mono text-xs tracking-widest text-[#ff5647]">
               <User className="size-3" />
               YOUR DETAILS
             </div>
@@ -249,7 +249,7 @@ export function BookingCalendar() {
                 placeholder="Full name"
                 required
                 maxLength={120}
-                className="w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+                className="w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
               />
               <input
                 name="email"
@@ -257,7 +257,7 @@ export function BookingCalendar() {
                 placeholder="Email address"
                 required
                 maxLength={255}
-                className="w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+                className="w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
               />
             </div>
             <input
@@ -265,14 +265,14 @@ export function BookingCalendar() {
               type="tel"
               placeholder="Phone (optional)"
               maxLength={40}
-              className="w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+              className="w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
             />
             <textarea
               name="notes"
               rows={3}
               placeholder="What would you like to discuss? (optional)"
               maxLength={2000}
-              className="w-full resize-none border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+              className="w-full resize-none border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
             />
             <SmsConsent
               smsService={smsService}
@@ -286,7 +286,7 @@ export function BookingCalendar() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E5C158] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black transition-all hover:bg-[#F0D27A] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#ff5647] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black transition-all hover:bg-[#F0D27A] disabled:opacity-50"
               >
                 {submitting ? <Loader2 className="size-4 animate-spin" /> : null} CONFIRM MY CALL
               </button>

@@ -173,7 +173,7 @@ export const template = {
   previewData: {
     name: "Marta Reyes",
     email: "marta@mcdesign.bio",
-    phone: "(281) 323-0450",
+    phone: "(832) 305-6583",
     projectType: "5-Minute Website Audit",
     websiteUrl: "https://www.mcdesign.bio",
     bottleneck: "Conversion Rate & Inbound Leads",

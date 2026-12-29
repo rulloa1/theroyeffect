@@ -37,8 +37,8 @@ export function EmbeddedCheckoutFrame({ fetchClientSecret }: EmbeddedCheckoutFra
 
   if (error) {
     return (
-      <div className="border border-[#E5C158]/40 bg-[#E5C158]/5 p-6 text-center">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-[#E5C158]">
+      <div className="border border-[#ff5647]/40 bg-[#ff5647]/5 p-6 text-center">
+        <p className="font-mono text-[10px] uppercase tracking-widest text-[#ff5647]">
           Checkout unavailable
         </p>
         <p className="mt-3 font-mono text-xs text-white/70">{error}</p>
