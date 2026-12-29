@@ -91,9 +91,7 @@ function WorkStudyPage() {
               <p className="font-mono text-xs font-bold tracking-widest text-[var(--gold)]">
                 CONCEPT STUDY · {study.index}
               </p>
-              <h1 className="mt-4 max-w-5xl font-portfolio text-[length:var(--type-display)] font-bold leading-[0.92]">
-                {study.name}
-              </h1>
+              <h1 className="page-title mt-4 max-w-5xl">{study.name}</h1>
               <p className="mt-4 font-mono text-xs tracking-widest text-[var(--ink-muted)]">
                 {study.sector.toUpperCase()}
               </p>
@@ -120,7 +118,7 @@ function WorkStudyPage() {
               {study.scopeTags.map((tag) => (
                 <span
                   key={tag}
-                  className="font-mono text-[10px] tracking-widest text-[var(--ink-faint)]"
+                  className="font-mono text-[11px] tracking-widest text-[var(--ink-faint)]"
                 >
                   {tag.toUpperCase()}
                 </span>

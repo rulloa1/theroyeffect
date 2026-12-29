@@ -43,10 +43,8 @@ function BookPage() {
           <span className="font-mono text-xs tracking-widest text-[#ff5647]">
             FREE 15-MINUTE DISCOVERY CALL
           </span>
-          <h1 className="mt-3 font-display text-4xl leading-[0.9] text-white md:text-6xl lg:text-7xl">
-            Book a time to talk
-          </h1>
-          <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-white/60">
+          <h1 className="page-title mt-3 text-white">Book a time to talk</h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
             Pick a time that works. I&apos;ll call you then to talk through your project, scope,
             budget and timeline. You&apos;ll leave with a written recommendation, and there&apos;s
             no pitch.

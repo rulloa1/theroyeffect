@@ -92,7 +92,7 @@ function ConnectPage() {
         <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
           AI ASSISTANTS
         </span>
-        <h1 className="mt-3 font-display text-4xl leading-[0.95] text-[var(--ink)] md:text-6xl">
+        <h1 className="page-title page-title-long mt-3 text-[var(--ink)]">
           Connect an assistant to {APP_NAME}
         </h1>
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)]">

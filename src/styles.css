@@ -287,6 +287,22 @@
     letter-spacing: -0.02em;
   }
 
+  /* One voice for every page title: the homepage's loud half, at reading size. */
+  h1.page-title {
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 800;
+    font-stretch: 108%;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+  }
+
+  /* For titles that run to a full sentence. */
+  h1.page-title-long {
+    font-size: clamp(1.75rem, 3.8vw, 3.25rem);
+  }
+
   pre,
   code,
   kbd {
@@ -423,7 +439,7 @@
 .particle-background {
   background-color: var(--ground);
   background-image:
-    linear-gradient(rgba(223, 186, 115, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(255, 86, 71, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 86, 71, 0.03) 1px, transparent 1px);
   background-size: 44px 44px;
 }
@@ -431,8 +447,8 @@
 .services-texture {
   background-image: repeating-linear-gradient(
     45deg,
-    rgba(223, 186, 115, 0.035) 0,
-    rgba(223, 186, 115, 0.035) 1px,
+    rgba(255, 86, 71, 0.035) 0,
+    rgba(255, 86, 71, 0.035) 1px,
     transparent 1px,
     transparent 9px
   );
@@ -441,11 +457,7 @@
 }
 
 .portfolio-dot-grid {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    rgba(223, 186, 115, 0.16) 1px,
-    transparent 0
-  );
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 86, 71, 0.16) 1px, transparent 0);
   background-size: 36px 36px;
   -webkit-mask-image: linear-gradient(to left, #000, transparent 86%);
   mask-image: linear-gradient(to left, #000, transparent 86%);
@@ -456,12 +468,12 @@
     linear-gradient(
       90deg,
       transparent calc(50% - 0.5px),
-      rgba(223, 186, 115, 0.35) 50%,
+      rgba(255, 86, 71, 0.35) 50%,
       transparent calc(50% + 0.5px)
     ),
     linear-gradient(
       transparent calc(50% - 0.5px),
-      rgba(223, 186, 115, 0.35) 50%,
+      rgba(255, 86, 71, 0.35) 50%,
       transparent calc(50% + 0.5px)
     );
 }

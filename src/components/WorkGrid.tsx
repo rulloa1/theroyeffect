@@ -21,6 +21,8 @@ function SiteShot({ study, className }: { study: StudyCard; className?: string }
         <img
           src={study.image}
           alt={study.imageAlt}
+          width={1200}
+          height={750}
           loading="lazy"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -99,6 +101,9 @@ export function WorkGrid({ compact = false }: { compact?: boolean }) {
 
   return (
     <div>
+      <p className="mb-8 max-w-[70ch] font-sans text-base leading-relaxed text-white/75">
+        {STUDIES_NOTE}
+      </p>
       {compact ? (
         <div className="grid gap-4 md:grid-cols-3">
           {STUDY_CARDS.map((study) => (
@@ -166,9 +171,6 @@ export function WorkGrid({ compact = false }: { compact?: boolean }) {
           ) : null}
         </div>
       )}
-      <p className="mt-5 max-w-[70ch] font-sans text-sm leading-relaxed text-white/60">
-        {STUDIES_NOTE}
-      </p>
     </div>
   );
 }

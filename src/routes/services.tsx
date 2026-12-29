@@ -72,7 +72,7 @@ function ServicesPage() {
         <KineticHeading
           text="Websites, AI & automation built as one system"
           triggerOnMount
-          className="mt-3 max-w-4xl font-display text-4xl leading-[0.95] text-[var(--ink)] md:text-6xl"
+          className="page-title page-title-long mt-3 max-w-4xl text-[var(--ink)]"
         />
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           Most businesses run on disconnected tools — a website here, an inbox there, follow-up in

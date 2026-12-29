@@ -50,9 +50,7 @@ function PrivacyPage() {
     <div className="min-h-screen bg-[var(--ground)]">
       <main id="main" tabIndex={-1} className="px-5 pb-16 pt-28 md:px-10 md:pt-36">
         <article className="mx-auto max-w-3xl">
-          <h1 className="font-display text-4xl leading-[0.95] text-white md:text-6xl">
-            Privacy Policy
-          </h1>
+          <h1 className="page-title text-white">Privacy Policy</h1>
 
           <P>
             Last updated: {L.lastUpdated}. This policy explains how {L.legalName}, doing business as{" "}

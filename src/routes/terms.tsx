@@ -41,9 +41,7 @@ function TermsPage() {
     <div className="min-h-screen bg-[var(--ground)]">
       <main id="main" tabIndex={-1} className="px-5 pb-16 pt-28 md:px-10 md:pt-36">
         <article className="mx-auto max-w-3xl">
-          <h1 className="font-display text-4xl leading-[0.95] text-white md:text-6xl">
-            Terms of Service
-          </h1>
+          <h1 className="page-title text-white">Terms of Service</h1>
 
           <P>
             Last updated: {L.lastUpdated}. These terms govern your use of {L.site} and the services

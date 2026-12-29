@@ -408,7 +408,7 @@ export default function Ecosystem3DScene({ className = "" }: Ecosystem3DScenePro
             type="button"
             aria-pressed={!connected}
             onClick={() => setConnected(false)}
-            className={`min-h-9 border px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-colors ${
+            className={`min-h-9 border px-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${
               !connected
                 ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]"
                 : "border-[var(--line)] text-[var(--ink-muted)] hover:border-[var(--gold)]"
@@ -420,7 +420,7 @@ export default function Ecosystem3DScene({ className = "" }: Ecosystem3DScenePro
             type="button"
             aria-pressed={connected}
             onClick={() => setConnected(true)}
-            className={`min-h-9 border px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-colors ${
+            className={`min-h-9 border px-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${
               connected
                 ? "border-[var(--gold)] bg-[var(--gold)] text-[var(--ground)]"
                 : "border-[var(--line)] text-[var(--ink-muted)] hover:border-[var(--gold)]"
@@ -459,7 +459,7 @@ export default function Ecosystem3DScene({ className = "" }: Ecosystem3DScenePro
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveId(node.id)}
-                className={`min-h-9 border px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-colors ${
+                className={`min-h-9 border px-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${
                   isSelected
                     ? "border-[var(--furnace)] bg-[var(--furnace)] text-[var(--ground)]"
                     : "border-[var(--line)] bg-[var(--ground-raised)] text-[var(--ink-muted)] hover:border-[var(--gold)] hover:text-[var(--ink)]"

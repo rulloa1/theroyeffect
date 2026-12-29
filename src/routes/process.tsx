@@ -35,7 +35,7 @@ function ProcessPage() {
         <KineticHeading
           text="From brief to launch"
           triggerOnMount
-          className="mt-3 font-display text-5xl leading-[0.95] text-[var(--ink)] md:text-7xl"
+          className="page-title mt-3 text-[var(--ink)]"
         />
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           A straightforward, milestone-driven build process with zero handoff surprises.

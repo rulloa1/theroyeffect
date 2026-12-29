@@ -2,7 +2,7 @@
 export const MEDIA = {
   logo: "/media/roy-effect-logo-192.webp",
   portrait: "/media/rory-portrait-clean.webp",
-  ogPreview: "/media/og-preview.jpg",
+  ogPreview: "/media/og-card.jpg",
   cutBefore: "/media/cut-before.webp",
   cutAfter: "/media/cut-after.webp",
   haleVerdeSite: "/media/hale-verde-site.webp",

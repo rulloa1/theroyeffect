@@ -19,6 +19,7 @@ import { Route as BriefRouteImport } from './routes/brief'
 import { Route as CaseStudyRouteImport } from './routes/case-study'
 import { Route as ClientsRouteImport } from './routes/clients'
 import { Route as ConnectRouteImport } from './routes/connect'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -105,6 +106,11 @@ const ClientsRoute = ClientsRouteImport.update({
 const ConnectRoute = ConnectRouteImport.update({
   id: '/connect',
   path: '/connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -320,6 +326,7 @@ export interface FileRoutesByFullPath {
   '/case-study': typeof CaseStudyRoute
   '/clients': typeof ClientsRoute
   '/connect': typeof ConnectRoute
+  '/contact': typeof ContactRoute
   '/mcp': typeof McpRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -369,6 +376,7 @@ export interface FileRoutesByTo {
   '/case-study': typeof CaseStudyRoute
   '/clients': typeof ClientsRoute
   '/connect': typeof ConnectRoute
+  '/contact': typeof ContactRoute
   '/mcp': typeof McpRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -420,6 +428,7 @@ export interface FileRoutesById {
   '/case-study': typeof CaseStudyRoute
   '/clients': typeof ClientsRoute
   '/connect': typeof ConnectRoute
+  '/contact': typeof ContactRoute
   '/mcp': typeof McpRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -471,6 +480,7 @@ export interface FileRouteTypes {
     | '/case-study'
     | '/clients'
     | '/connect'
+    | '/contact'
     | '/mcp'
     | '/pricing'
     | '/privacy'
@@ -520,6 +530,7 @@ export interface FileRouteTypes {
     | '/case-study'
     | '/clients'
     | '/connect'
+    | '/contact'
     | '/mcp'
     | '/pricing'
     | '/privacy'
@@ -570,6 +581,7 @@ export interface FileRouteTypes {
     | '/case-study'
     | '/clients'
     | '/connect'
+    | '/contact'
     | '/mcp'
     | '/pricing'
     | '/privacy'
@@ -621,6 +633,7 @@ export interface RootRouteChildren {
   CaseStudyRoute: typeof CaseStudyRoute
   ClientsRoute: typeof ClientsRoute
   ConnectRoute: typeof ConnectRoute
+  ContactRoute: typeof ContactRoute
   McpRoute: typeof McpRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -725,6 +738,13 @@ declare module '@tanstack/react-router' {
       path: '/connect'
       fullPath: '/connect'
       preLoaderRoute: typeof ConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -1028,6 +1048,7 @@ const rootRouteChildren: RootRouteChildren = {
   CaseStudyRoute: CaseStudyRoute,
   ClientsRoute: ClientsRoute,
   ConnectRoute: ConnectRoute,
+  ContactRoute: ContactRoute,
   McpRoute: McpRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
