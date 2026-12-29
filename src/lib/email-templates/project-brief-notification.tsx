@@ -108,11 +108,11 @@ const container = {
 const kicker = {
   fontSize: "11px",
   letterSpacing: "3px",
-  color: "#E5C158",
+  color: "#ff5647",
   margin: "0 0 8px",
   fontWeight: "bold",
 };
 const heading = { fontSize: "26px", margin: "0 0 16px", color: "#ffffff", fontWeight: "bold" };
 const row = { fontSize: "14px", lineHeight: "22px", color: "#e5e7eb", margin: "0 0 8px" };
 const hr = { borderColor: "rgba(255, 255, 255, 0.1)", margin: "20px 0" };
-const link = { color: "#C9A23F", textDecoration: "underline", fontWeight: "bold" };
+const link = { color: "#ff5647", textDecoration: "underline", fontWeight: "bold" };

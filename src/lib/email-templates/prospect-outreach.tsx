@@ -24,7 +24,7 @@ const container = { padding: "28px 24px", maxWidth: "560px" };
 const text = { fontSize: "15px", lineHeight: "24px", color: "#111111", margin: "0 0 14px" };
 const button = {
   backgroundColor: "#0B0F1A",
-  color: "#C8FF3D",
+  color: "#ff5647",
   borderRadius: "6px",
   padding: "12px 22px",
   fontSize: "15px",

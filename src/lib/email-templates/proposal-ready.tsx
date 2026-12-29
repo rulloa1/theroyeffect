@@ -67,10 +67,10 @@ const Email = ({
 
 const main = { backgroundColor: "#050505", fontFamily: "Helvetica, Arial, sans-serif" };
 const container = { margin: "0 auto", padding: "32px 24px", maxWidth: "560px" };
-const kicker = { color: "#E5C158", fontSize: "11px", letterSpacing: "2px", margin: "0" };
+const kicker = { color: "#ff5647", fontSize: "11px", letterSpacing: "2px", margin: "0" };
 const headingStyle = { color: "#ffffff", fontSize: "26px", margin: "12px 0 20px" };
 const text = { color: "#d4d4d4", fontSize: "14px", lineHeight: "22px" };
-const link = { color: "#E5C158", fontWeight: "bold" as const };
+const link = { color: "#ff5647", fontWeight: "bold" as const };
 const hr = { borderColor: "#262626", margin: "24px 0" };
 const footer = { color: "#737373", fontSize: "12px" };
 

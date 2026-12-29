@@ -195,12 +195,12 @@ const container = {
   maxWidth: "560px",
   width: "100%",
   border: "1px solid rgba(255,255,255,0.08)",
-  borderTop: "2px solid #E5C158",
+  borderTop: "2px solid #ff5647",
 };
 const eyebrow = {
   fontSize: "11px",
   letterSpacing: "2px",
-  color: "#E5C158",
+  color: "#ff5647",
   textTransform: "uppercase" as const,
   margin: "0 0 10px",
   fontWeight: "bold",
@@ -254,8 +254,8 @@ const notesEmpty = {
 const primaryButton = {
   display: "block",
   width: "100%",
-  backgroundColor: "#E5C158",
-  color: "#111111",
+  backgroundColor: "#ff5647",
+  color: "#1b1c1f",
   fontSize: "14px",
   fontWeight: "bold",
   textAlign: "center" as const,
@@ -267,8 +267,8 @@ const primaryButton = {
 const secondaryButton = {
   display: "block",
   width: "100%",
-  border: "1px solid #E5C158",
-  color: "#E5C158",
+  border: "1px solid #ff5647",
+  color: "#ff5647",
   fontSize: "14px",
   fontWeight: "bold",
   textAlign: "center" as const,
@@ -279,6 +279,6 @@ const secondaryButton = {
   boxSizing: "border-box" as const,
 };
 const tertiaryLink = { color: "#9ca3af", fontSize: "13px", textDecoration: "underline" };
-const link = { color: "#E5C158", textDecoration: "underline" };
+const link = { color: "#ff5647", textDecoration: "underline" };
 const hr = { borderColor: "rgba(255,255,255,0.08)", margin: "28px 0 16px" };
 const footer = { fontSize: "11px", color: "#9ca3af", margin: "0" };
