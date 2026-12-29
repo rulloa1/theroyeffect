@@ -79,9 +79,11 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Name the generated config explicitly. Wrangler rejects environments in
+          # a config it finds through the build's redirect file.
           # Sentry is optional: an empty SENTRY_DSN just leaves reporting off.
           command: >-
-            deploy --env ${{ env.TARGET_ENV }}
+            deploy --config .output/server/wrangler.json --env ${{ env.TARGET_ENV }}
             --var APP_RELEASE:${{ github.sha }}
             ${{ secrets.SENTRY_DSN && format('--var SENTRY_DSN:{0}', secrets.SENTRY_DSN) || '' }}
 
