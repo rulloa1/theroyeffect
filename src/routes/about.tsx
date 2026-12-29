@@ -69,7 +69,7 @@ function AboutPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Rory Ulloa on LinkedIn"
-                className="inline-flex size-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-[#E5C158] hover:text-[#E5C158] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]"
+                className="inline-flex size-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-[#ff5647] hover:text-[#ff5647] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5647]"
               >
                 <Linkedin className="size-4" aria-hidden="true" />
               </a>
@@ -80,7 +80,7 @@ function AboutPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Rory Ulloa on X"
-                className="inline-flex size-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-[#E5C158] hover:text-[#E5C158] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]"
+                className="inline-flex size-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-[#ff5647] hover:text-[#ff5647] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5647]"
               >
                 <Twitter className="size-4" aria-hidden="true" />
               </a>
@@ -88,7 +88,7 @@ function AboutPage() {
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               aria-label={`Email Rory Ulloa at ${CONTACT_EMAIL}`}
-              className="inline-flex size-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-[#E5C158] hover:text-[#E5C158] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]"
+              className="inline-flex size-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-[#ff5647] hover:text-[#ff5647] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5647]"
             >
               <Mail className="size-4" aria-hidden="true" />
             </a>
@@ -98,8 +98,8 @@ function AboutPage() {
             <div aria-hidden="true" className="portfolio-dot-grid absolute inset-0 opacity-40" />
             <div className="relative">
               <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-[#E5C158]" aria-hidden="true" />
-                <p className="font-mono text-xs font-bold tracking-widest text-[#E5C158]">ABOUT</p>
+                <span className="h-px w-8 bg-[#ff5647]" aria-hidden="true" />
+                <p className="font-mono text-xs font-bold tracking-widest text-[#ff5647]">ABOUT</p>
               </div>
               <h1 className="mt-5 font-portfolio text-5xl font-bold leading-[0.9] text-foreground sm:text-6xl md:text-7xl xl:text-8xl">
                 Rory Ulloa
@@ -111,7 +111,7 @@ function AboutPage() {
                 <Button
                   asChild
                   size="lg"
-                  className="rounded-none bg-[#E5C158] px-7 font-mono text-xs font-bold tracking-widest text-background hover:bg-[#E5C158]/90"
+                  className="rounded-none bg-[#ff5647] px-7 font-mono text-xs font-bold tracking-widest text-background hover:bg-[#ff5647]/90"
                 >
                   <Link to="/book">
                     HIRE ME <ArrowUpRight />
@@ -122,7 +122,7 @@ function AboutPage() {
                     asChild
                     size="lg"
                     variant="outline"
-                    className="rounded-none border-border bg-transparent px-7 font-mono text-xs font-bold tracking-widest text-foreground hover:border-[#E5C158] hover:bg-foreground/5"
+                    className="rounded-none border-border bg-transparent px-7 font-mono text-xs font-bold tracking-widest text-foreground hover:border-[#ff5647] hover:bg-foreground/5"
                   >
                     <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
                       RESUME <ArrowUpRight />
@@ -152,7 +152,7 @@ function AboutPage() {
 
           <dl className="order-4 grid divide-y divide-border border-t border-border lg:flex lg:flex-col lg:justify-end lg:border-l lg:border-t-0">
             <div className="p-5 lg:p-6">
-              <dt className="font-mono text-[10px] font-bold tracking-widest text-[#E5C158]">
+              <dt className="font-mono text-[10px] font-bold tracking-widest text-[#ff5647]">
                 BASED IN
               </dt>
               <dd className="mt-2 font-portfolio text-lg font-semibold text-foreground">
@@ -160,7 +160,7 @@ function AboutPage() {
               </dd>
             </div>
             <div className="p-5 lg:p-6">
-              <dt className="font-mono text-[10px] font-bold tracking-widest text-[#E5C158]">
+              <dt className="font-mono text-[10px] font-bold tracking-widest text-[#ff5647]">
                 SPECIALIZING IN
               </dt>
               <dd className="mt-2 font-portfolio text-lg font-semibold text-foreground">
@@ -168,14 +168,14 @@ function AboutPage() {
               </dd>
             </div>
             <div className="p-5 lg:p-6">
-              <dt className="font-mono text-[10px] font-bold tracking-widest text-[#E5C158]">
+              <dt className="font-mono text-[10px] font-bold tracking-widest text-[#ff5647]">
                 FEATURED WORK
               </dt>
               <dd className="mt-2">
                 <Link
                   to="/work"
                   hash="power-genie"
-                  className="inline-flex min-h-11 items-center gap-2 font-portfolio text-lg font-semibold text-foreground transition-colors hover:text-[#E5C158]"
+                  className="inline-flex min-h-11 items-center gap-2 font-portfolio text-lg font-semibold text-foreground transition-colors hover:text-[#ff5647]"
                 >
                   The Power Genie <ArrowUpRight className="size-4" />
                 </Link>
@@ -191,7 +191,7 @@ function AboutPage() {
           respectEffectsGuard
         >
           <div>
-            <p className="font-mono text-xs font-bold tracking-widest text-[#E5C158]">HOW I WORK</p>
+            <p className="font-mono text-xs font-bold tracking-widest text-[#ff5647]">HOW I WORK</p>
             <h2 className="mt-4 font-portfolio text-5xl font-bold leading-[0.92] text-foreground md:text-7xl">
               One point of view, from first look to launch.
             </h2>
@@ -208,7 +208,7 @@ function AboutPage() {
             <p>
               You approve the design before the build begins. What you approve is what goes live.
             </p>
-            <blockquote className="border-l-2 border-[#E5C158] py-3 pl-6 font-portfolio text-3xl font-bold leading-tight text-foreground md:text-5xl">
+            <blockquote className="border-l-2 border-[#ff5647] py-3 pl-6 font-portfolio text-3xl font-bold leading-tight text-foreground md:text-5xl">
               “Dirt, refined into gold.”
             </blockquote>
           </div>
@@ -219,7 +219,7 @@ function AboutPage() {
         <ScrollReveal className="mx-auto max-w-7xl" respectEffectsGuard>
           <div className="flex flex-col gap-4 border-b border-border pb-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-xs font-bold tracking-widest text-[#E5C158]">
+              <p className="font-mono text-xs font-bold tracking-widest text-[#ff5647]">
                 WHAT I DO
               </p>
               <h2 className="mt-4 font-portfolio text-5xl font-bold leading-[0.92] text-foreground md:text-7xl">
@@ -228,7 +228,7 @@ function AboutPage() {
             </div>
             <Link
               to="/pricing"
-              className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#E5C158] transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#ff5647] transition-colors hover:text-foreground"
             >
               VIEW ALL PRICING <ArrowUpRight className="size-4" />
             </Link>
@@ -245,7 +245,7 @@ function AboutPage() {
                 <h3 className="mt-5 font-portfolio text-2xl font-bold text-foreground">
                   {tier.name}
                 </h3>
-                <p className="mt-3 font-mono text-xs font-bold tracking-widest text-[#E5C158]">
+                <p className="mt-3 font-mono text-xs font-bold tracking-widest text-[#ff5647]">
                   {tier.note === "/mo" ? `${tier.price}/mo` : `${tier.note} ${tier.price}`}
                 </p>
                 <p className="mt-4 line-clamp-2 font-portfolio-body text-sm leading-relaxed text-foreground/60">
@@ -253,7 +253,7 @@ function AboutPage() {
                 </p>
                 <Link
                   to="/pricing"
-                  className="mt-auto inline-flex min-h-11 items-end gap-2 pt-5 font-mono text-xs font-bold tracking-widest text-foreground transition-colors group-hover:text-[#E5C158]"
+                  className="mt-auto inline-flex min-h-11 items-end gap-2 pt-5 font-mono text-xs font-bold tracking-widest text-foreground transition-colors group-hover:text-[#ff5647]"
                 >
                   VIEW PRICING <ArrowUpRight className="size-4" />
                 </Link>
@@ -263,7 +263,7 @@ function AboutPage() {
         </ScrollReveal>
       </section>
 
-      <section className="relative z-20 overflow-hidden bg-[#E5C158] px-5 py-24 text-background md:px-10 md:py-36">
+      <section className="relative z-20 overflow-hidden bg-[#ff5647] px-5 py-24 text-background md:px-10 md:py-36">
         <div
           aria-hidden="true"
           className="absolute -right-10 -top-20 font-portfolio text-[18rem] font-bold leading-none text-background/5"

@@ -127,7 +127,7 @@ function AuthPage() {
         <button
           type="button"
           onClick={google}
-          className="mt-6 w-full border border-white/20 px-4 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
+          className="mt-6 w-full border border-white/20 px-4 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:border-[#ff5647] hover:text-[#ff5647]"
         >
           CONTINUE WITH GOOGLE
         </button>
@@ -152,7 +152,7 @@ function AuthPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 autoComplete="name"
-                className="mt-1 w-full border border-white/15 bg-transparent px-3 py-2.5 font-mono text-sm text-white outline-none focus:border-[#E5C158]"
+                className="mt-1 w-full border border-white/15 bg-transparent px-3 py-2.5 font-mono text-sm text-white outline-none focus:border-[#ff5647]"
               />
             </div>
           )}
@@ -167,7 +167,7 @@ function AuthPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
-              className="mt-1 w-full border border-white/15 bg-transparent px-3 py-2.5 font-mono text-sm text-white outline-none focus:border-[#E5C158]"
+              className="mt-1 w-full border border-white/15 bg-transparent px-3 py-2.5 font-mono text-sm text-white outline-none focus:border-[#ff5647]"
             />
           </div>
           <div>
@@ -184,13 +184,13 @@ function AuthPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete={mode === "signin" ? "current-password" : "new-password"}
-              className="mt-1 w-full border border-white/15 bg-transparent px-3 py-2.5 font-mono text-sm text-white outline-none focus:border-[#E5C158]"
+              className="mt-1 w-full border border-white/15 bg-transparent px-3 py-2.5 font-mono text-sm text-white outline-none focus:border-[#ff5647]"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="w-full bg-[#E5C158] px-4 py-3 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="w-full bg-[#ff5647] px-4 py-3 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {busy ? "WORKING…" : mode === "signin" ? "SIGN IN" : "CREATE ACCOUNT"}
           </button>
@@ -199,7 +199,7 @@ function AuthPage() {
         <button
           type="button"
           onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-          className="mt-5 font-mono text-[11px] tracking-widest text-white/50 transition-colors hover:text-[#E5C158]"
+          className="mt-5 font-mono text-[11px] tracking-widest text-white/50 transition-colors hover:text-[#ff5647]"
         >
           {mode === "signin" ? "NEED AN ACCOUNT? SIGN UP" : "ALREADY HAVE AN ACCOUNT? SIGN IN"}
         </button>

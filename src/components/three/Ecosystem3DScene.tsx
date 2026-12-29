@@ -33,7 +33,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
       "Voice and chat assistants answer in seconds, ask qualifying questions, and route leads.",
     pos: [-1.1, -1.05, 1.35],
     scatter: [-1.9, -1.6, 1.6],
-    color: "#E5C158",
+    color: "#ff5647",
   },
   {
     id: "crm",
@@ -43,7 +43,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
       "Every lead, call transcript, and follow-up sequence logs automatically—nothing gets lost.",
     pos: [0.0, 1.35, -0.9],
     scatter: [0.3, 1.9, -1.7],
-    color: "#E5C158",
+    color: "#ff5647",
   },
   {
     id: "calendar",
@@ -61,7 +61,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     detail: "Proposals, deposits, onboarding, and review requests fire without manual chasing.",
     pos: [2.45, 0.75, -0.35],
     scatter: [2.95, 1.35, -1.2],
-    color: "#E5C158",
+    color: "#ff5647",
   },
 ];
 

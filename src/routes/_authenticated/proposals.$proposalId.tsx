@@ -95,7 +95,7 @@ function PortalProposalPage() {
   if (isLoading) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#0B0A08] text-white">
-        <p className="font-mono text-xs tracking-widest text-[#E5C158]">LOADING AGREEMENT…</p>
+        <p className="font-mono text-xs tracking-widest text-[#ff5647]">LOADING AGREEMENT…</p>
       </main>
     );
   }
@@ -103,14 +103,14 @@ function PortalProposalPage() {
   if (!proposal) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center bg-[#0B0A08] px-5 text-center text-white">
-        <AlertCircle className="size-10 text-[#E5C158]" />
+        <AlertCircle className="size-10 text-[#ff5647]" />
         <h1 className="mt-4 font-display text-3xl">Proposal not available</h1>
         <p className="mt-2 font-mono text-xs text-white/50">
           It may not be published yet, or it belongs to another account.
         </p>
         <Link
           to="/portal"
-          className="mt-6 border border-white/20 px-5 py-2.5 font-mono text-xs tracking-widest text-white hover:border-[#E5C158]"
+          className="mt-6 border border-white/20 px-5 py-2.5 font-mono text-xs tracking-widest text-white hover:border-[#ff5647]"
         >
           BACK TO DASHBOARD
         </Link>
@@ -135,7 +135,7 @@ function PortalProposalPage() {
         </div>
 
         <div className="mt-10">
-          <div className="inline-flex items-center gap-2 border border-[#E5C158]/30 bg-[#E5C158]/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-[#E5C158]">
+          <div className="inline-flex items-center gap-2 border border-[#ff5647]/30 bg-[#ff5647]/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-[#ff5647]">
             <FileCheck2 className="size-3.5" />
             PROJECT SCOPE &amp; PROPOSAL AGREEMENT
           </div>
@@ -179,7 +179,7 @@ function PortalProposalPage() {
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
               TOTAL INVESTMENT
             </span>
-            <p className="mt-1 font-display text-3xl text-[#E5C158]">
+            <p className="mt-1 font-display text-3xl text-[#ff5647]">
               {money(proposal.total_price_cents)}
             </p>
             <p className="mt-1 font-mono text-[11px] text-white/50">
@@ -197,7 +197,7 @@ function PortalProposalPage() {
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
               STATUS
             </span>
-            <p className="mt-1 font-display text-2xl text-[#E5C158]">
+            <p className="mt-1 font-display text-2xl text-[#ff5647]">
               {isSigned ? "SIGNED" : "AWAITING SIGNATURE"}
             </p>
             <p className="mt-1 font-mono text-[11px] text-white/50">
@@ -220,8 +220,8 @@ function PortalProposalPage() {
           </div>
         </section>
 
-        <section className="mt-8 border border-[#E5C158]/40 bg-[#15120D] p-6 shadow-2xl md:p-8">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E5C158]">
+        <section className="mt-8 border border-[#ff5647]/40 bg-[#15120D] p-6 shadow-2xl md:p-8">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff5647]">
             DIGITAL SIGNATURE &amp; ACCEPTANCE
           </span>
 
@@ -253,7 +253,7 @@ function PortalProposalPage() {
                   value={signatureName}
                   onChange={(e) => setSignatureName(e.target.value)}
                   placeholder="e.g. Jane Doe"
-                  className="mt-2 w-full border border-white/15 bg-[#0B0A08] p-3.5 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none"
+                  className="mt-2 w-full border border-white/15 bg-[#0B0A08] p-3.5 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
                 />
               </div>
 
@@ -274,13 +274,13 @@ function PortalProposalPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
                 <div className="flex items-center gap-2 font-mono text-[11px] text-white/50">
-                  <ShieldCheck className="size-4 text-[#E5C158]" />
+                  <ShieldCheck className="size-4 text-[#ff5647]" />
                   <span>Legally binding digital acceptance. Encrypted &amp; logged.</span>
                 </div>
                 <button
                   type="submit"
                   disabled={isSigning || !agreed || !signatureName.trim()}
-                  className="bg-[#E5C158] px-8 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-all hover:opacity-90 disabled:opacity-40"
+                  className="bg-[#ff5647] px-8 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-all hover:opacity-90 disabled:opacity-40"
                 >
                   {isSigning ? "SIGNING…" : "SIGN & RETURN PROPOSAL →"}
                 </button>
@@ -293,7 +293,7 @@ function PortalProposalPage() {
           <button
             type="button"
             onClick={handleDownload}
-            className="mt-6 border border-white/15 px-4 py-2 font-mono text-[10px] tracking-widest text-white hover:border-[#E5C158]"
+            className="mt-6 border border-white/15 px-4 py-2 font-mono text-[10px] tracking-widest text-white hover:border-[#ff5647]"
           >
             DOWNLOAD A COPY ↓
           </button>

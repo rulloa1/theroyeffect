@@ -84,7 +84,7 @@ function StatusPill({ status }: { status: string }) {
       className={`border px-3 py-[5px] font-mono text-[10px] tracking-[0.2em] whitespace-nowrap ${
         done
           ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-400"
-          : "border-[#E5C158]/50 bg-[#E5C158]/10 text-[#E5C158]"
+          : "border-[#ff5647]/50 bg-[#ff5647]/10 text-[#ff5647]"
       }`}
     >
       {STATUS_LABELS[status] ?? status.toUpperCase()}
@@ -119,7 +119,7 @@ function ProjectSummary({ project }: { project: PortalProject }) {
       )}
 
       <div className="mt-5 h-1.5 w-full bg-white/10">
-        <div className="h-full bg-[#E5C158] transition-all" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-[#ff5647] transition-all" style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-2 font-mono text-[10px] tracking-[0.2em] text-white/40">
         {pct}% COMPLETE · {done}/{total} MILESTONES
@@ -148,7 +148,7 @@ function Timeline({ project }: { project: PortalProject }) {
             <span
               aria-hidden="true"
               className={`absolute -left-[35px] top-px flex size-5 items-center justify-center rounded-full bg-[#0B0A08] text-[13px] ${
-                done ? "text-emerald-400" : active ? "text-[#E5C158]" : "text-white/25"
+                done ? "text-emerald-400" : active ? "text-[#ff5647]" : "text-white/25"
               }`}
             >
               {done ? "✓" : active ? "◍" : "○"}
@@ -163,7 +163,7 @@ function Timeline({ project }: { project: PortalProject }) {
                 {m.title}
               </span>
               {active && (
-                <span className="bg-[#E5C158] px-1.5 py-0.5 font-mono text-[9px] tracking-[0.2em] text-black">
+                <span className="bg-[#ff5647] px-1.5 py-0.5 font-mono text-[9px] tracking-[0.2em] text-black">
                   YOUR TURN
                 </span>
               )}
@@ -188,7 +188,7 @@ function Timeline({ project }: { project: PortalProject }) {
                 href={m.link}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2.5 inline-flex items-center gap-1.5 border border-[#E5C158]/40 bg-[#E5C158]/10 px-3.5 py-[7px] font-mono text-[10px] tracking-[0.2em] text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
+                className="mt-2.5 inline-flex items-center gap-1.5 border border-[#ff5647]/40 bg-[#ff5647]/10 px-3.5 py-[7px] font-mono text-[10px] tracking-[0.2em] text-[#ff5647] transition-colors hover:bg-[#ff5647] hover:text-black"
               >
                 VIEW DELIVERABLE <ExternalLink className="size-3" />
               </a>
@@ -232,14 +232,14 @@ function Invoices({
         <div
           className={`p-5 ${
             outstanding > 0
-              ? "border border-[#E5C158]/40 bg-[#E5C158]/[0.05]"
+              ? "border border-[#ff5647]/40 bg-[#ff5647]/[0.05]"
               : "border border-emerald-400/30 bg-emerald-400/[0.05]"
           }`}
         >
           <span className="font-mono text-[9px] tracking-[0.22em] text-white/40">BALANCE DUE</span>
           <p
             className={`mt-2 font-display text-[32px] ${
-              outstanding > 0 ? "text-[#E5C158]" : "text-emerald-400"
+              outstanding > 0 ? "text-[#ff5647]" : "text-emerald-400"
             }`}
           >
             {money(outstanding, currency)}
@@ -272,7 +272,7 @@ function Invoices({
               <button
                 type="button"
                 onClick={() => onPayBalance(inv.id)}
-                className="inline-flex items-center gap-1.5 border border-[#E5C158] bg-[#E5C158]/10 px-3.5 py-[7px] font-mono text-[10px] tracking-[0.2em] text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 border border-[#ff5647] bg-[#ff5647]/10 px-3.5 py-[7px] font-mono text-[10px] tracking-[0.2em] text-[#ff5647] transition-colors hover:bg-[#ff5647] hover:text-black whitespace-nowrap"
               >
                 PAY {money(inv.balance_due_cents, inv.currency)}
               </button>
@@ -318,7 +318,7 @@ function Proposals({ proposals }: { proposals: ProjectProposal[] }) {
               </div>
               <span
                 className={`px-2 py-[3px] font-mono text-[9px] font-bold tracking-[0.2em] whitespace-nowrap ${
-                  signed ? "bg-[#34d399] text-black" : "bg-[#E5C158] text-black"
+                  signed ? "bg-[#34d399] text-black" : "bg-[#ff5647] text-black"
                 }`}
               >
                 {signed ? "SIGNED" : "AWAITING SIGNATURE"}
@@ -529,8 +529,8 @@ function PortalPage() {
         {isLoading && <p className="font-mono text-xs text-white/40">Loading your dashboard…</p>}
 
         {isError && (
-          <div className="border border-[#E5C158]/40 bg-[#E5C158]/5 p-6">
-            <p className="font-mono text-xs tracking-[0.2em] text-[#E5C158]">
+          <div className="border border-[#ff5647]/40 bg-[#ff5647]/5 p-6">
+            <p className="font-mono text-xs tracking-[0.2em] text-[#ff5647]">
               COULDN&apos;T LOAD YOUR DASHBOARD
             </p>
             <button type="button" onClick={() => void refetch()} className={`mt-4 ${btnGhost}`}>
@@ -542,7 +542,7 @@ function PortalPage() {
         {data && (
           <>
             {needsOnboarding && tab !== "profile" && (
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border border-[#E5C158]/40 bg-[#E5C158]/5 p-5">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border border-[#ff5647]/40 bg-[#ff5647]/5 p-5">
                 <p className="font-mono text-xs leading-[1.8] text-white/70">
                   Finish onboarding so I have your contact details and can reach you the way you
                   prefer.
@@ -562,7 +562,7 @@ function PortalPage() {
                     onClick={() => setActiveProjectId(p.id)}
                     className={
                       activeProject?.id === p.id
-                        ? "border border-[#E5C158] px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-[#E5C158]"
+                        ? "border border-[#ff5647] px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-[#ff5647]"
                         : "border border-white/10 px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-white/50 transition-colors hover:text-white"
                     }
                   >
@@ -596,8 +596,8 @@ function PortalPage() {
                         <span
                           className={
                             activeMilestone
-                              ? "bg-[#E5C158] px-2 py-[3px] font-mono text-[9px] font-bold tracking-[0.2em] text-black"
-                              : "border border-[#E5C158]/50 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-[#E5C158]"
+                              ? "bg-[#ff5647] px-2 py-[3px] font-mono text-[9px] font-bold tracking-[0.2em] text-black"
+                              : "border border-[#ff5647]/50 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-[#ff5647]"
                           }
                         >
                           {activeMilestone ? "YOUR TURN" : "UP NEXT"}
@@ -620,7 +620,7 @@ function PortalPage() {
                               href={activeMilestone.link}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 bg-[#E5C158] px-5 py-[11px] font-mono text-[10px] font-bold tracking-[0.2em] text-black transition-opacity hover:opacity-90"
+                              className="inline-flex items-center gap-1.5 bg-[#ff5647] px-5 py-[11px] font-mono text-[10px] font-bold tracking-[0.2em] text-black transition-opacity hover:opacity-90"
                             >
                               OPEN THE SCREENS ↗
                             </a>
@@ -657,7 +657,7 @@ function PortalPage() {
                       </span>
                       <p
                         className={`mt-2 font-display text-[30px] ${
-                          outstanding > 0 ? "text-[#E5C158]" : "text-emerald-400"
+                          outstanding > 0 ? "text-[#ff5647]" : "text-emerald-400"
                         }`}
                       >
                         {money(outstanding, currency)}
@@ -671,7 +671,7 @@ function PortalPage() {
                         <button
                           type="button"
                           onClick={() => setPayingOrderId(payableInvoice.id)}
-                          className="mt-3 w-full border border-[#E5C158] bg-[#E5C158]/10 py-[9px] font-mono text-[10px] tracking-[0.2em] text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
+                          className="mt-3 w-full border border-[#ff5647] bg-[#ff5647]/10 py-[9px] font-mono text-[10px] tracking-[0.2em] text-[#ff5647] transition-colors hover:bg-[#ff5647] hover:text-black"
                         >
                           PAY {money(payableInvoice.balance_due_cents, payableInvoice.currency)}
                         </button>

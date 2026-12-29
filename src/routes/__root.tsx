@@ -12,8 +12,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import spaceGroteskLatin from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
-import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
+import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url";
 import { captureClientError, initSentryClient } from "../lib/sentry/client";
 import { AuthProvider } from "@/hooks/useAuth";
 import { FirebaseProvider } from "@/integrations/firebase/provider";
@@ -44,7 +43,7 @@ function NotFoundComponent() {
           >
             BACK TO THE WORK
           </Link>
-          <Link to="/audit" className={`${SQUARE_BUTTON} bg-[var(--furnace)] text-black`}>
+          <Link to="/audit" className={`${SQUARE_BUTTON} bg-[var(--furnace)] text-white`}>
             GET YOUR FREE AUDIT
           </Link>
         </div>
@@ -82,7 +81,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           >
             TRY AGAIN
           </button>
-          <a href="/audit" className={`${SQUARE_BUTTON} bg-[var(--furnace)] text-black`}>
+          <a href="/audit" className={`${SQUARE_BUTTON} bg-[var(--furnace)] text-white`}>
             GET YOUR FREE AUDIT
           </a>
         </div>
@@ -166,7 +165,8 @@ const STRUCTURED_DATA = {
             itemOffered: {
               "@type": "Service",
               name: "Design + Build",
-              description: "End-to-end design paired with a production build on a modern React stack.",
+              description:
+                "End-to-end design paired with a production build on a modern React stack.",
             },
             price: "8000",
             priceCurrency: "USD",
@@ -202,8 +202,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "The Roy Effect — Websites, AI & Automation" },
       {
         property: "og:description",
-        content:
-          "Websites, AI agents and automations designed and built by Rory Ulloa in Houston.",
+        content: "Websites, AI agents and automations designed and built by Rory Ulloa in Houston.",
       },
       { property: "og:site_name", content: "The Roy Effect" },
       { property: "og:type", content: "website" },
@@ -212,14 +211,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-site-verification", content: "abyZ_limkEmpSFo8qAaXN9SRvACJ8wTWriZNi-XPtAI" },
     ],
     links: [
-      // Fonts are self-hosted; these two files are above the fold.
-      {
-        rel: "preload",
-        href: spaceGroteskLatin,
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
+      // Fonts are self-hosted; one variable file covers every width and weight.
       {
         rel: "preload",
         href: archivoLatin,
@@ -333,7 +325,8 @@ function RootComponent() {
             <Outlet />
             {/* The studio hub and client portal are signed-in tools, not marketing
                 surfaces: the public footer stays off them. */}
-            {!isSignedInTool && <SiteFooter />}
+            {/* The homepage closes with its own end card. */}
+            {!isSignedInTool && pathname !== "/" && <SiteFooter />}
           </LenisProvider>
         </FirebaseProvider>
       </AuthProvider>

@@ -66,7 +66,7 @@ function StackCard({
         <span className="absolute right-5 top-3 font-display text-6xl text-white/10 md:text-7xl">
           {item.step}
         </span>
-        <span className="font-mono text-xs tracking-widest text-[#E5C158]">STEP {item.step}</span>
+        <span className="font-mono text-xs tracking-widest text-[#ff5647]">STEP {item.step}</span>
         <h3 className="mt-3 max-w-md font-display text-2xl text-white md:text-3xl">{item.title}</h3>
         <p className="mt-3 max-w-lg font-mono text-base leading-[1.6] text-white/90">{item.body}</p>
       </motion.div>

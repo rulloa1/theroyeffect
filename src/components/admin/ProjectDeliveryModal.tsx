@@ -120,7 +120,7 @@ export function ProjectDeliveryModal({
   };
 
   const inputClass =
-    "mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#E5C158] focus:outline-none";
+    "mt-1.5 w-full border border-white/15 bg-[#0B0A08] p-3 font-mono text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none";
 
   return (
     <div
@@ -135,11 +135,11 @@ export function ProjectDeliveryModal({
           <X className="size-5" />
         </button>
 
-        <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
+        <span className="font-mono text-[10px] tracking-widest text-[#ff5647]">
           PROJECT DELIVERY
         </span>
         <h2 className="mt-2 flex items-center gap-2 font-display text-2xl text-white">
-          <Icon className="size-5 text-[#E5C158]" />
+          <Icon className="size-5 text-[#ff5647]" />
           {config.title}
         </h2>
         <p className="mt-2 font-mono text-xs text-white/60">
@@ -237,7 +237,7 @@ export function ProjectDeliveryModal({
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex items-center gap-2 bg-[#E5C158] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-[#ff5647] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black disabled:opacity-50"
             >
               <Send className="size-3.5" />
               {sending ? "SENDING…" : config.label}

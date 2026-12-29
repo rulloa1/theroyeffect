@@ -1,0 +1,1041 @@
+/* The homepage. Tones are set by the scene in view, so text, navigation and
+   ground always change together. */
+.cine-shell {
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --warm: #f2ece2;
+  --charcoal: #1b1c1f;
+  --red: #d1130c;
+  background: var(--charcoal);
+  color: var(--warm);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.cine,
+.cine-footer,
+.tone-dark {
+  --fg: #f2ece2;
+  --soft: rgb(242 236 226 / 0.8);
+  --rule: rgb(242 236 226 / 0.3);
+  --button: #d1130c;
+  --button-text: #fff;
+}
+.cine[data-tone="light"],
+.cine[data-live="false"] .tone-light {
+  --fg: #1b1c1f;
+  --soft: rgb(27 28 31 / 0.82);
+  --rule: rgb(27 28 31 / 0.35);
+}
+.cine[data-tone="red"],
+.cine[data-live="false"] .tone-red {
+  --fg: #fff8ee;
+  --soft: #fff0e2;
+  --rule: rgb(255 240 226 / 0.5);
+  --button: #f2ece2;
+  --button-text: #1b1c1f;
+}
+.cine[data-live="true"] :is(.tone-dark, .tone-light, .tone-red) {
+  --fg: inherit;
+  --soft: inherit;
+  --rule: inherit;
+  --button: inherit;
+  --button-text: inherit;
+}
+.cine {
+  position: relative;
+  overflow-x: clip;
+  color: var(--fg);
+  outline: none;
+}
+:where(.cine) :where(h1, h2, h3, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+.cine ul {
+  list-style: none;
+}
+.cine :is(a, button, input, select, textarea):focus-visible,
+.cine-footer :is(a, button):focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 4px;
+}
+
+.cine-world {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.cine-world canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cine[data-live="true"] .cine-world {
+  opacity: 1;
+}
+.cine > section {
+  position: relative;
+}
+.cine[data-live="true"] .cine-still {
+  display: none;
+}
+
+/* ---- Type: the quiet half is thin and narrow, the loud half opens wide. ---- */
+.cine-headline,
+.cine-title,
+.cine-endcard-name {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.cine-headline {
+  font-size: min(5.5vw, 13svh);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+.cine-headline-wide {
+  font-size: min(5.6vw, 12svh);
+}
+.cine-headline > span > span {
+  display: block;
+  white-space: nowrap;
+}
+.cine-headline-quiet {
+  font-weight: 300;
+  font-stretch: 70%;
+  letter-spacing: 0;
+}
+.cine-headline-loud {
+  font-weight: 850;
+  font-stretch: 118%;
+}
+.cine-title {
+  font-size: clamp(2.1rem, 5vw, 5.4rem);
+  font-weight: 800;
+  font-stretch: 108%;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+.cine-title > span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ---- Buttons and links ---- */
+.cine-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.6rem;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  font-weight: 650;
+  font-stretch: 104%;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.cine-button:hover {
+  background: var(--fg);
+  color: var(--fg-inverse, #1b1c1f);
+}
+.cine-button-solid {
+  border-color: var(--button);
+  background: var(--button);
+  color: var(--button-text);
+}
+.cine-button-solid:hover {
+  border-color: var(--fg);
+}
+.cine[data-tone="light"] .cine-button:hover {
+  --fg-inverse: #f2ece2;
+}
+.cine-button:disabled {
+  opacity: 0.6;
+}
+.cine-button svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.cine-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.cine-text-link:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* ---- Navigation ---- */
+.cine-nav {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.9rem var(--gutter);
+  color: var(--fg);
+  transition: color 0.3s;
+  pointer-events: none;
+}
+.cine-nav > * {
+  position: relative;
+  pointer-events: auto;
+}
+/* Keeps headings from colliding with the links as they pass underneath. */
+.cine-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  background: linear-gradient(var(--nav-ground, #1b1c1f) 62%, transparent);
+  opacity: 0.94;
+}
+.cine[data-tone="light"] .cine-nav {
+  --nav-ground: #efe9df;
+}
+.cine[data-tone="red"] .cine-nav {
+  --nav-ground: #b80f0a;
+}
+.cine-emblem img {
+  display: block;
+  width: 3.75rem;
+  height: 3.75rem;
+}
+.cine-nav-links {
+  display: flex;
+  gap: clamp(1.25rem, 2.6vw, 2.75rem);
+  font-weight: 600;
+}
+.cine-nav-links a,
+.cine-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.cine-nav-links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+.cine-nav-end {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cine-nav-cta {
+  padding: 0 1.25rem;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 650;
+}
+.cine-nav-cta:hover {
+  background: var(--fg);
+  color: #1b1c1f;
+}
+.cine[data-tone="light"] .cine-nav-cta:hover {
+  color: #f2ece2;
+}
+.cine-menu-button {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid currentcolor;
+  font-weight: 650;
+}
+.cine-nav > .cine-nav-end > .cine-menu-button {
+  display: none;
+}
+.cine-menu {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0.9rem var(--gutter) 2rem;
+  overflow-y: auto;
+  border: 0;
+  background: var(--red);
+  color: #fff8ee;
+}
+.cine-menu[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.cine-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cine-menu nav a {
+  display: block;
+  padding: 0.12em 0;
+  font-family: var(--font-display);
+  font-size: min(12vw, 9.5dvh);
+  font-weight: 800;
+  font-stretch: 100%;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.cine-menu li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---- Arrival ---- */
+.cine-arrival {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(1.5rem, 4svh, 2.75rem);
+  min-height: 100svh;
+  padding: 6.5rem var(--gutter) clamp(2rem, 6svh, 4rem);
+}
+.cine-arrival-foot {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 34rem;
+}
+.cine-arrival-foot > p {
+  max-width: 30em;
+  color: var(--soft);
+  font-size: 1.15rem;
+}
+.cine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.cine-scroll-cue {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  padding: 0 1rem 4.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.cine-scroll-cue::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  height: 3.6rem;
+  background: linear-gradient(var(--red) 50%, var(--rule) 50%) 0 0 / 100% 200%;
+}
+
+.cine-arrival > :not(.cine-still, .cine-scroll-cue) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Scenes that share one pinned stage ---- */
+.cine-stage {
+  position: relative;
+}
+.cine-steps {
+  display: none;
+}
+.cine-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 7rem var(--gutter);
+  background: var(--ground);
+  color: var(--fg);
+}
+.cine[data-live="false"] {
+  --ground: #1b1c1f;
+}
+.cine[data-live="false"] .tone-light {
+  --ground: #efe9df;
+}
+.cine[data-live="false"] .tone-red {
+  --ground: #b80f0a;
+}
+.cine[data-live="false"] :is(.cine-philosophy, .cine-arrival) {
+  background: var(--ground);
+  color: var(--fg);
+}
+.cine-panel-text {
+  position: relative;
+  display: grid;
+  gap: 1.35rem;
+  max-width: min(42vw, 40rem);
+}
+.cine-panel-text > p {
+  max-width: 32em;
+  color: var(--soft);
+  font-size: clamp(1.1rem, 1.35vw, 1.35rem);
+}
+.cine-panel-text ul {
+  display: grid;
+  gap: 0.2rem;
+  font-weight: 650;
+  font-size: 1.1rem;
+}
+.cine-panel-text > a {
+  justify-self: start;
+}
+.cine-still {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: min(54vw, 58rem);
+  height: auto;
+  transform: translateY(-50%);
+}
+.cine[data-live="true"] .cine-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.cine[data-live="true"] .cine-steps {
+  display: block;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.cine[data-live="true"] .cine-steps > div {
+  height: 135svh;
+}
+.cine[data-live="true"] .cine-panel {
+  position: absolute;
+  inset: 0;
+  background: none;
+  pointer-events: none;
+}
+.cine[data-live="true"] .cine-panel-text > * {
+  opacity: 0;
+  transform: translateX(-1.5rem);
+  transition:
+    opacity 0.28s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    font-stretch 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cine[data-live="true"] .cine-panel-text > .cine-title {
+  font-stretch: 62%;
+}
+.cine[data-live="true"] .cine-panel[data-active="true"] {
+  pointer-events: auto;
+}
+.cine[data-live="true"] .cine-panel[data-active="true"] .cine-panel-text > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.16s;
+}
+.cine[data-live="true"] .cine-panel[data-active="true"] .cine-panel-text > .cine-title {
+  font-stretch: 108%;
+}
+
+/* The tunnel surrounds the words, so they stand on a slab of their own. */
+.cine[data-live="true"] [data-panel="immersive-3d"] .cine-panel-text {
+  padding: 2rem 2.25rem;
+  margin-left: calc(var(--gutter) * -1);
+  padding-left: var(--gutter);
+  max-width: calc(min(42vw, 40rem) + var(--gutter) + 2.25rem);
+  background: #141416;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cine[data-live="true"] [data-panel="immersive-3d"][data-active="true"] .cine-panel-text {
+  opacity: 1;
+}
+
+/* ---- Work ---- */
+.cine-work-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 88svh;
+  padding: 7rem var(--gutter) 3rem;
+}
+.cine-work-intro > p {
+  color: var(--soft);
+  font-size: 1.25rem;
+}
+.cine-title-open {
+  font-size: min(13vw, 24svh);
+  font-stretch: 112%;
+  line-height: 0.86;
+}
+.cine[data-live="false"] .cine-work {
+  background: #161719;
+}
+.cine-project-stage {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.42fr) 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 4rem);
+  min-height: 100svh;
+  padding: 6rem var(--gutter) 3rem;
+  overflow: clip;
+}
+.cine[data-live="true"] .cine-project {
+  height: 230svh;
+}
+.cine[data-live="true"] .cine-project-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.cine-project-text {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+}
+.cine-project-text > p {
+  color: var(--soft);
+}
+.cine-project-text > .cine-kind {
+  color: var(--fg);
+  font-weight: 650;
+}
+.cine-project-text > .cine-title {
+  font-size: clamp(2.1rem, 3.7vw, 4.4rem);
+  font-stretch: 104%;
+}
+.cine-project-text > .cine-privacy {
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--red);
+}
+.cine-project-visual {
+  width: min(100%, calc((100svh - 14rem) * 1.6));
+  margin-left: auto;
+  perspective: 1500px;
+}
+.cine-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0f1012;
+  box-shadow: 0 3rem 6rem -1.5rem rgb(0 0 0 / 0.75);
+}
+.cine[data-live="true"] .cine-screen {
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--arrive, 1)) * 34svh))
+    rotateX(calc((1 - var(--arrive, 1)) * 58deg)) scale(calc(0.7 + var(--arrive, 1) * 0.3));
+}
+.cine-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  opacity: 0;
+  transform: scale(var(--zoom));
+  transition: opacity 0.35s ease;
+}
+.cine-screen img[data-on="true"] {
+  opacity: 1;
+}
+.cine-views {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+}
+.cine-views button {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.cine-views button::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 2px) 0.2rem auto;
+  height: 4px;
+  background: var(--rule);
+}
+.cine-views button[aria-pressed="true"]::before {
+  background: var(--red);
+}
+.cine-views button:hover::before {
+  background: var(--fg);
+}
+.cine-views > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-left: 0.75rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+.cine-work-more {
+  padding: 2rem var(--gutter) 30svh;
+  font-size: 1.25rem;
+}
+
+/* Words stay readable when the skyline passes behind them. */
+.cine[data-live="true"] .cine-project-text {
+  background: rgb(22 23 25 / 0.84);
+  box-shadow: 0 0 0 0.9rem rgb(22 23 25 / 0.84);
+}
+
+/* ---- Philosophy ---- */
+.cine-philosophy {
+  display: grid;
+  align-content: start;
+  gap: clamp(1.75rem, 5svh, 3.5rem);
+  padding: 8rem var(--gutter) 5rem;
+}
+.cine-philosophy-text {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(1.5rem, 5vw, 6rem);
+  max-width: 78rem;
+}
+.cine-philosophy-text > p {
+  max-width: 34em;
+  font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+}
+.cine-philosophy dl {
+  display: grid;
+  gap: 0.55rem;
+  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+}
+.cine-philosophy :is(dt, dd) {
+  display: inline;
+}
+.cine-philosophy dt {
+  font-weight: 800;
+}
+.cine-philosophy-hold {
+  display: grid;
+  gap: inherit;
+}
+.cine-philosophy .cine-still {
+  position: static;
+  order: 3;
+  width: 100%;
+  max-width: 60rem;
+  transform: none;
+}
+
+/* ---- Process ---- */
+.cine-panel-stage .cine-panel-text {
+  gap: 1rem;
+}
+.cine-panel-stage .cine-title {
+  font-size: clamp(2.8rem, 7.6vw, 8.5rem);
+}
+.cine-number {
+  font-weight: 300;
+  font-stretch: 70%;
+}
+.cine-progress {
+  display: none;
+}
+.cine[data-live="true"] .cine-progress {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--gutter) 3.5rem;
+  display: flex;
+  gap: 0.5rem;
+  max-width: 40rem;
+}
+.cine-progress span {
+  flex: 1;
+  height: 4px;
+  background: var(--rule);
+}
+.cine-progress span::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.cine-progress span[data-active="true"]::after {
+  transform: scaleX(var(--local, 0));
+}
+.cine-progress span:has(~ span[data-active="true"])::after {
+  transform: none;
+}
+
+/* ---- Impact ---- */
+.cine-impact {
+  display: grid;
+  align-content: center;
+  gap: clamp(2rem, 6svh, 4rem);
+  min-height: 130svh;
+  padding: 9rem var(--gutter) 6rem;
+}
+.cine-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem 1.5rem;
+  max-width: min(46vw, 44rem);
+}
+.cine-field {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.cine-field-wide,
+.cine-form-end,
+.cine-demo,
+.cine-form > .cine-error {
+  grid-column: 1 / -1;
+}
+.cine-field label {
+  font-weight: 650;
+}
+.cine-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgb(242 236 226 / 0.5);
+  border-radius: 0;
+  background: #141517;
+  color: #f2ece2;
+  font: inherit;
+}
+.cine-field textarea {
+  resize: vertical;
+}
+.cine-field [aria-invalid="true"] {
+  border-color: #ff7a6e;
+}
+.cine-error {
+  color: #ff9a90;
+  font-size: 1rem;
+}
+.cine-error a,
+.cine-form-end p a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.cine-demo {
+  padding: 0.85rem 1rem;
+  background: #f2ece2;
+  color: #1b1c1f;
+}
+.cine-form-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+.cine-form-end p {
+  color: var(--soft);
+  font-size: 1rem;
+}
+.cine-form-sent {
+  display: block;
+}
+
+/* ---- End card and footer ---- */
+.cine-footer {
+  position: relative;
+  z-index: 2;
+  background: #141517;
+  color: var(--fg);
+}
+.cine-endcard {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: clamp(4rem, 14svh, 9rem) var(--gutter);
+  text-align: center;
+  perspective: 1200px;
+}
+.cine-endcard img {
+  width: min(62vw, 22rem);
+  height: auto;
+}
+.cine-endcard-name {
+  font-size: min(8.3vw, 11rem);
+  font-weight: 850;
+  font-stretch: 112%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.cine-endcard a {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+.cine-footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1.5rem 2rem;
+  padding: 2.5rem var(--gutter);
+  border-top: 1px solid var(--rule);
+}
+.cine-footer-links li {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.cine-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.cine-footer-links a:hover,
+.cine-footer-end a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.cine-footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  padding: 1rem var(--gutter) 5.5rem;
+  color: var(--soft);
+}
+.cine-footer-end a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.cine-footer .motion-toggle {
+  color: inherit;
+  font: inherit;
+}
+
+/* ---- Opening titles. CSS only, so they play from the first paint. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="paused"]) .cine-emblem img {
+    animation: cine-emblem 1.7s cubic-bezier(0.7, 0, 0.15, 1) both;
+  }
+  html:not([data-motion="paused"]) .cine-arrival .cine-headline-quiet {
+    animation: cine-appear 0.8s 0.75s ease both;
+  }
+  html:not([data-motion="paused"]) .cine-arrival .cine-headline-loud {
+    animation: cine-open 1.2s 1s cubic-bezier(0.2, 0.8, 0.15, 1) both;
+  }
+  html:not([data-motion="paused"]) :is(.cine-arrival-foot, .cine-scroll-cue, .cine-nav-links) {
+    animation: cine-appear 0.7s 1.45s ease both;
+  }
+  html:not([data-motion="paused"]) .cine-scroll-cue::after {
+    animation: cine-line 2.2s 2s ease-in-out infinite;
+  }
+  .cine-endcard img {
+    transition:
+      transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.6s;
+  }
+  .cine-endcard-name {
+    transition: font-stretch 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html:not([data-motion="paused"]) .cine-endcard[data-seen="false"] img {
+    opacity: 0;
+    transform: rotateY(-170deg) scale(0.6);
+  }
+  html:not([data-motion="paused"]) .cine-endcard[data-seen="false"] .cine-endcard-name {
+    font-stretch: 62%;
+  }
+}
+@keyframes cine-emblem {
+  0% {
+    opacity: 0;
+    transform: translate(calc(50vw - var(--gutter) - 50%), calc(50svh - 0.9rem - 50%)) scale(3.4);
+  }
+  22%,
+  48% {
+    opacity: 1;
+    transform: translate(calc(50vw - var(--gutter) - 50%), calc(50svh - 0.9rem - 50%)) scale(4);
+  }
+}
+@keyframes cine-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cine-open {
+  from {
+    opacity: 0;
+    font-stretch: 62%;
+  }
+}
+@keyframes cine-line {
+  0% {
+    background-position: 0 100%;
+  }
+  100% {
+    background-position: 0 -100%;
+  }
+}
+
+/* ---- Tablets and phones: sculpture above, words below. ---- */
+@media (max-width: 1000px) {
+  .cine-nav-links {
+    display: none;
+  }
+  .cine-nav > .cine-nav-end > .cine-menu-button {
+    display: block;
+  }
+  .cine-project-stage {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 1.25rem;
+    padding: 5.5rem var(--gutter) 1.5rem;
+  }
+  .cine-project-visual {
+    order: -1;
+    width: min(100%, 46svh * 1.6);
+    margin: 0;
+  }
+  .cine-project-text {
+    gap: 0.75rem;
+  }
+  .cine-project-text > .cine-title span {
+    display: inline;
+  }
+}
+@media (max-width: 1000px) and (max-aspect-ratio: 95/100) {
+  .cine-headline,
+  .cine-headline-wide {
+    font-size: min(9.3vw, 8svh);
+  }
+  .cine-headline-loud {
+    font-stretch: 106%;
+  }
+  .cine-title {
+    font-size: clamp(1.9rem, 8.6vw, 4.6rem);
+  }
+  .cine-panel {
+    align-items: flex-end;
+    padding: 6rem var(--gutter) max(5.5rem, 9svh);
+  }
+  .cine-panel-text,
+  .cine[data-live="true"] [data-panel="immersive-3d"] .cine-panel-text {
+    max-width: 36rem;
+    gap: 0.9rem;
+  }
+  .cine-panel-text ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.25rem;
+    font-size: 1rem;
+  }
+  .cine-panel-stage .cine-title {
+    font-size: 12.5vw;
+  }
+  .cine-scroll-cue {
+    display: none;
+  }
+  .cine-title-open {
+    font-size: 14.5vw;
+  }
+  .cine-project-text > .cine-title {
+    font-size: min(8vw, 3.6rem);
+  }
+  .cine-arrival-foot > p {
+    font-size: 1.0625rem;
+  }
+  .cine-still {
+    position: absolute;
+    inset: 4.5rem 0 auto;
+    width: 100%;
+    height: 42svh;
+    object-fit: contain;
+    transform: none;
+  }
+  .cine-philosophy .cine-still {
+    height: auto;
+  }
+  .cine-philosophy-text {
+    grid-template-columns: 1fr;
+  }
+  .cine[data-live="true"] .cine-philosophy {
+    padding-top: 50svh;
+  }
+  .cine[data-live="true"] .cine-impact {
+    gap: 0;
+    padding-top: 56svh;
+  }
+  /* On a narrow screen the words scroll over the sculpture on solid ground. */
+  .cine[data-live="true"] :is(.cine-philosophy-hold, .cine-impact > *) {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 1.25rem var(--gutter);
+    background: #1b1c1f;
+  }
+  .cine[data-live="true"] .cine-philosophy-hold {
+    display: grid;
+    gap: 1.5rem;
+    background: #efe9df;
+  }
+  .cine-form {
+    max-width: none;
+  }
+  .cine[data-live="true"] .cine-progress {
+    bottom: 2.75rem;
+  }
+}
+@media (min-width: 1001px), (min-aspect-ratio: 95/100) {
+  .cine[data-live="true"] .cine-philosophy {
+    min-height: 175svh;
+    padding-top: 0;
+    align-content: stretch;
+    display: block;
+  }
+  .cine[data-live="true"] .cine-philosophy-hold {
+    position: sticky;
+    top: 0;
+    display: grid;
+    gap: clamp(1.25rem, 4svh, 3rem);
+    padding: clamp(6rem, 15svh, 9rem) 0 0;
+  }
+}
+@media (max-height: 700px) and (max-aspect-ratio: 95/100) {
+  .cine-panel {
+    padding-bottom: 3.25rem;
+  }
+  .cine-panel-text {
+    gap: 0.6rem;
+  }
+  .cine-panel-text > p {
+    font-size: 1rem;
+  }
+  .cine-panel-text ul {
+    display: none;
+  }
+  .cine-still {
+    inset-block-start: 3.5rem;
+    height: 32svh;
+  }
+}
+@media (max-width: 560px) {
+  .cine-nav-cta {
+    display: none;
+  }
+  .cine-form {
+    grid-template-columns: 1fr;
+  }
+  .cine-actions .cine-button {
+    flex: 1 1 100%;
+  }
+}

@@ -146,7 +146,7 @@ export function AdminProjectsView({
               key={order.id}
               className={`p-[22px] ${
                 isDepositPending
-                  ? "border border-[#E5C158]/45 bg-[#E5C158]/[0.05]"
+                  ? "border border-[#ff5647]/45 bg-[#ff5647]/[0.05]"
                   : `${panel} transition-colors hover:border-white/20`
               }`}
             >
@@ -212,7 +212,7 @@ export function AdminProjectsView({
 
                   <div className="mt-3.5 h-[3px] w-full bg-white/10">
                     <div
-                      className={`h-full ${complete ? "bg-emerald-400" : "bg-[#E5C158]"}`}
+                      className={`h-full ${complete ? "bg-emerald-400" : "bg-[#ff5647]"}`}
                       style={{ width: `${progress}%` }}
                     />
                   </div>

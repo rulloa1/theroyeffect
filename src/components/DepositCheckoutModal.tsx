@@ -64,7 +64,7 @@ export function DepositCheckoutModal({
         <PaymentTestModeBanner />
         <div className="flex items-start justify-between gap-4 border-b border-white/10 p-5">
           <div>
-            <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">{kicker}</span>
+            <span className="font-mono text-[10px] tracking-widest text-[#ff5647]">{kicker}</span>
             <h2 className="mt-2 font-display text-2xl text-white">{tierName}</h2>
             <p className="mt-1 font-mono text-xs text-white/50">
               {depositLabel}
@@ -75,7 +75,7 @@ export function DepositCheckoutModal({
             type="button"
             onClick={onClose}
             aria-label="Close checkout"
-            className="shrink-0 border border-white/20 p-2 text-white transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
+            className="shrink-0 border border-white/20 p-2 text-white transition-colors hover:border-[#ff5647] hover:text-[#ff5647]"
           >
             <X className="size-4" />
           </button>
@@ -97,7 +97,7 @@ export function DepositCheckoutModal({
                     onClick={() => toggleAddOn(addOn.priceId)}
                     className={`flex flex-col justify-between border p-3 text-left transition-colors ${
                       isChecked
-                        ? "border-[#E5C158] bg-[#E5C158]/10"
+                        ? "border-[#ff5647] bg-[#ff5647]/10"
                         : "border-white/10 bg-white/[0.02] hover:border-white/20"
                     }`}
                   >
@@ -107,7 +107,7 @@ export function DepositCheckoutModal({
                       </span>
                       <div
                         className={`flex size-4 shrink-0 items-center justify-center border transition-colors ${
-                          isChecked ? "border-[#E5C158] bg-[#E5C158] text-black" : "border-white/30"
+                          isChecked ? "border-[#ff5647] bg-[#ff5647] text-black" : "border-white/30"
                         }`}
                       >
                         {isChecked ? (
@@ -121,7 +121,7 @@ export function DepositCheckoutModal({
                       <span className="font-mono text-[10px] text-white/40">
                         {addOn.description.slice(0, 32)}…
                       </span>
-                      <span className="font-mono text-xs font-semibold text-[#E5C158]">
+                      <span className="font-mono text-xs font-semibold text-[#ff5647]">
                         {addOn.amountLabel}
                       </span>
                     </div>

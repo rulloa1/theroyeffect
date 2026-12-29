@@ -65,7 +65,7 @@ function MilestoneRow({ m }: { m: PortalMilestone }) {
         {m.status === "done" ? (
           <CheckCircle2 className="size-4 text-emerald-400" />
         ) : m.status === "active" ? (
-          <Loader2 className="size-4 animate-spin text-[#E5C158]" />
+          <Loader2 className="size-4 animate-spin text-[#ff5647]" />
         ) : (
           <Circle className="size-4 text-white/25" />
         )}
@@ -95,7 +95,7 @@ function MilestoneRow({ m }: { m: PortalMilestone }) {
           href={m.link}
           target="_blank"
           rel="noreferrer"
-          className="mt-2 inline-flex items-center gap-1.5 border border-[#E5C158]/40 bg-[#E5C158]/10 px-3 py-1.5 font-mono text-[11px] tracking-widest text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
+          className="mt-2 inline-flex items-center gap-1.5 border border-[#ff5647]/40 bg-[#ff5647]/10 px-3 py-1.5 font-mono text-[11px] tracking-widest text-[#ff5647] transition-colors hover:bg-[#ff5647] hover:text-black"
         >
           VIEW DELIVERABLE <ExternalLink className="size-3" />
         </a>
@@ -117,7 +117,7 @@ function ProposalCard({ p }: { p: ProjectProposal }) {
         </div>
         <span
           className={`px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
-            signed ? "bg-emerald-500 text-black" : "bg-[#E5C158] text-black"
+            signed ? "bg-emerald-500 text-black" : "bg-[#ff5647] text-black"
           }`}
         >
           {signed ? "SIGNED" : p.status === "viewed" ? "VIEWED" : "AWAITING SIGNATURE"}
@@ -130,7 +130,7 @@ function ProposalCard({ p }: { p: ProjectProposal }) {
       </div>
       <a
         href={`/proposal/${p.share_token}`}
-        className="mt-4 inline-flex items-center gap-1.5 border border-[#E5C158] bg-[#E5C158]/10 px-3 py-1.5 font-mono text-[10px] tracking-widest text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
+        className="mt-4 inline-flex items-center gap-1.5 border border-[#ff5647] bg-[#ff5647]/10 px-3 py-1.5 font-mono text-[10px] tracking-widest text-[#ff5647] transition-colors hover:bg-[#ff5647] hover:text-black"
       >
         {signed ? "VIEW PROPOSAL" : "REVIEW & SIGN"} <ExternalLink className="size-3" />
       </a>
@@ -172,7 +172,7 @@ function ProjectDetailPage() {
         <Logo variant="compact" size="md" href="/" className="mb-6" />
         <Link
           to="/portal"
-          className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest text-white/50 transition-colors hover:text-[#E5C158]"
+          className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest text-white/50 transition-colors hover:text-[#ff5647]"
         >
           <ArrowLeft className="size-3" /> BACK TO DASHBOARD
         </Link>
@@ -181,7 +181,7 @@ function ProjectDetailPage() {
           <p className="mt-10 font-mono text-xs text-white/50">Loading your project…</p>
         )}
         {isError && (
-          <p className="mt-10 font-mono text-xs text-[#E5C158]">
+          <p className="mt-10 font-mono text-xs text-[#ff5647]">
             We couldn&apos;t load this project. Please refresh and try again.
           </p>
         )}
@@ -197,7 +197,7 @@ function ProjectDetailPage() {
             <header className="mt-6 border border-white/10 bg-white/[0.02] p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <h1 className="font-display text-3xl leading-tight text-white">{project.title}</h1>
-                <span className="border border-[#E5C158]/50 bg-[#E5C158]/10 px-3 py-1 font-mono text-[10px] tracking-widest text-[#E5C158]">
+                <span className="border border-[#ff5647]/50 bg-[#ff5647]/10 px-3 py-1 font-mono text-[10px] tracking-widest text-[#ff5647]">
                   {STATUS_LABELS[project.status] ?? project.status.toUpperCase()}
                 </span>
               </div>
@@ -207,7 +207,7 @@ function ProjectDetailPage() {
                 </p>
               )}
               <div className="mt-6 h-1.5 w-full bg-white/10">
-                <div className="h-full bg-[#E5C158] transition-all" style={{ width: `${pct}%` }} />
+                <div className="h-full bg-[#ff5647] transition-all" style={{ width: `${pct}%` }} />
               </div>
               <p className="mt-2 font-mono text-[10px] tracking-widest text-white/40">
                 {pct}% COMPLETE · {done}/{total} MILESTONES
@@ -282,7 +282,7 @@ function ProjectDetailPage() {
                   <div className="p-4">
                     <Link
                       to="/portal"
-                      className="font-mono text-[10px] tracking-widest text-[#E5C158] hover:underline"
+                      className="font-mono text-[10px] tracking-widest text-[#ff5647] hover:underline"
                     >
                       PAY A BALANCE IN YOUR DASHBOARD →
                     </Link>

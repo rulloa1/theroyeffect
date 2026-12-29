@@ -1689,7 +1689,7 @@ function AdminPage() {
             <div className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-white/15 bg-[#0B0A08] p-6 shadow-2xl">
               <div className="flex items-start justify-between border-b border-white/10 pb-4">
                 <div>
-                  <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
+                  <span className="font-mono text-[10px] tracking-widest text-[#ff5647]">
                     PROJECT BRIEF INTAKE
                   </span>
                   <h2 className="mt-1 font-display text-2xl text-white">{selectedBrief.name}</h2>
@@ -1706,31 +1706,31 @@ function AdminPage() {
 
               <div className="mt-6 space-y-4 font-mono text-xs text-white/80">
                 <div>
-                  <span className="text-[#E5C158]">PROJECT TYPE:</span> {selectedBrief.project_type}
+                  <span className="text-[#ff5647]">PROJECT TYPE:</span> {selectedBrief.project_type}
                 </div>
                 <div>
-                  <span className="text-[#E5C158]">GOALS:</span> {selectedBrief.goals}
+                  <span className="text-[#ff5647]">GOALS:</span> {selectedBrief.goals}
                 </div>
                 {selectedBrief.audience && (
                   <div>
-                    <span className="text-[#E5C158]">TARGET AUDIENCE:</span>{" "}
+                    <span className="text-[#ff5647]">TARGET AUDIENCE:</span>{" "}
                     {selectedBrief.audience}
                   </div>
                 )}
                 {selectedBrief.deliverables && (
                   <div>
-                    <span className="text-[#E5C158]">DELIVERABLES:</span>{" "}
+                    <span className="text-[#ff5647]">DELIVERABLES:</span>{" "}
                     {selectedBrief.deliverables}
                   </div>
                 )}
                 {selectedBrief.budget && (
                   <div>
-                    <span className="text-[#E5C158]">BUDGET RANGE:</span> {selectedBrief.budget}
+                    <span className="text-[#ff5647]">BUDGET RANGE:</span> {selectedBrief.budget}
                   </div>
                 )}
                 {selectedBrief.timeline && (
                   <div>
-                    <span className="text-[#E5C158]">TIMELINE:</span> {selectedBrief.timeline}
+                    <span className="text-[#ff5647]">TIMELINE:</span> {selectedBrief.timeline}
                   </div>
                 )}
               </div>
@@ -1738,7 +1738,7 @@ function AdminPage() {
               <div className="mt-8 flex justify-end gap-3 border-t border-white/10 pt-4">
                 <button
                   onClick={() => handleOpenProposalFromBrief(selectedBrief)}
-                  className="bg-[#E5C158] px-4 py-2 font-mono text-xs font-bold text-black hover:opacity-90"
+                  className="bg-[#ff5647] px-4 py-2 font-mono text-xs font-bold text-black hover:opacity-90"
                 >
                   GENERATE PROPOSAL FROM BRIEF →
                 </button>
@@ -1759,7 +1759,7 @@ function AdminPage() {
             <div className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto border border-white/15 bg-[#0B0A08] p-6 shadow-2xl">
               <div className="flex items-start justify-between border-b border-white/10 pb-4">
                 <div>
-                  <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
+                  <span className="font-mono text-[10px] tracking-widest text-[#ff5647]">
                     PORTFOLIO CMS
                   </span>
                   <h2 className="mt-1 font-display text-2xl text-white">
@@ -1779,7 +1779,7 @@ function AdminPage() {
                 <div>
                   <label className="block text-[10px] text-white/40">PROJECT TITLE</label>
                   <input
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={projectForm.title}
                     onChange={(e) => setProjectForm({ ...projectForm, title: e.target.value })}
                     required
@@ -1788,7 +1788,7 @@ function AdminPage() {
                 <div>
                   <label className="block text-[10px] text-white/40">TAGLINE</label>
                   <input
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={projectForm.tagline}
                     onChange={(e) => setProjectForm({ ...projectForm, tagline: e.target.value })}
                   />
@@ -1796,7 +1796,7 @@ function AdminPage() {
                 <div>
                   <label className="block text-[10px] text-white/40">CATEGORY</label>
                   <select
-                    className="mt-1 w-full border border-white/15 bg-[#0B0A08] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-[#0B0A08] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={projectForm.category}
                     onChange={(e) =>
                       setProjectForm({
@@ -1813,7 +1813,7 @@ function AdminPage() {
                 <div>
                   <label className="block text-[10px] text-white/40">LIVE DEMO URL</label>
                   <input
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={projectForm.url}
                     onChange={(e) => setProjectForm({ ...projectForm, url: e.target.value })}
                   />
@@ -1822,7 +1822,7 @@ function AdminPage() {
                   <label className="block text-[10px] text-white/40">DESCRIPTION</label>
                   <textarea
                     rows={3}
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={projectForm.description}
                     onChange={(e) =>
                       setProjectForm({ ...projectForm, description: e.target.value })
@@ -1836,7 +1836,7 @@ function AdminPage() {
                   </label>
                   <input
                     placeholder="e.g. 40% faster checkout"
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={projectForm.metric}
                     onChange={(e) => setProjectForm({ ...projectForm, metric: e.target.value })}
                   />
@@ -1845,7 +1845,7 @@ function AdminPage() {
                   <label className="block text-[10px] text-white/40">TAGS (COMMA SEPARATED)</label>
                   <input
                     placeholder="UI/UX, Brand Identity, No-Code Build"
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={projectForm.tags}
                     onChange={(e) => setProjectForm({ ...projectForm, tags: e.target.value })}
                   />
@@ -1854,7 +1854,7 @@ function AdminPage() {
                 <div className="mt-6 flex justify-end gap-3 border-t border-white/10 pt-4">
                   <button
                     type="submit"
-                    className="bg-[#E5C158] px-4 py-2 font-mono text-xs font-bold text-black hover:opacity-90"
+                    className="bg-[#ff5647] px-4 py-2 font-mono text-xs font-bold text-black hover:opacity-90"
                   >
                     SAVE PROJECT →
                   </button>
@@ -1877,7 +1877,7 @@ function AdminPage() {
             <div className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto border border-white/15 bg-[#0B0A08] p-6 shadow-2xl">
               <div className="flex items-start justify-between border-b border-white/10 pb-4">
                 <div>
-                  <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
+                  <span className="font-mono text-[10px] tracking-widest text-[#ff5647]">
                     PROPOSAL BUILDER
                   </span>
                   <h2 className="mt-1 font-display text-2xl text-white">
@@ -1906,7 +1906,7 @@ function AdminPage() {
                 <div>
                   <label className="block text-[10px] text-white/40">CLIENT NAME</label>
                   <input
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={proposalForm.clientName}
                     onChange={(e) =>
                       setProposalForm({ ...proposalForm, clientName: e.target.value })
@@ -1918,7 +1918,7 @@ function AdminPage() {
                   <label className="block text-[10px] text-white/40">CLIENT EMAIL</label>
                   <input
                     type="email"
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={proposalForm.clientEmail}
                     onChange={(e) =>
                       setProposalForm({ ...proposalForm, clientEmail: e.target.value })
@@ -1929,7 +1929,7 @@ function AdminPage() {
                 <div>
                   <label className="block text-[10px] text-white/40">COMPANY NAME (OPTIONAL)</label>
                   <input
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={proposalForm.clientCompany}
                     onChange={(e) =>
                       setProposalForm({ ...proposalForm, clientCompany: e.target.value })
@@ -1939,7 +1939,7 @@ function AdminPage() {
                 <div>
                   <label className="block text-[10px] text-white/40">PROJECT TITLE</label>
                   <input
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={proposalForm.projectTitle}
                     onChange={(e) =>
                       setProposalForm({ ...proposalForm, projectTitle: e.target.value })
@@ -1951,7 +1951,7 @@ function AdminPage() {
                   <label className="block text-[10px] text-white/40">SCOPE DELIVERABLES</label>
                   <textarea
                     rows={4}
-                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                    className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                     value={proposalForm.scopeDeliverables}
                     onChange={(e) =>
                       setProposalForm({ ...proposalForm, scopeDeliverables: e.target.value })
@@ -1963,7 +1963,7 @@ function AdminPage() {
                   <div>
                     <label className="block text-[10px] text-white/40">TIMELINE</label>
                     <input
-                      className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                      className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                       value={proposalForm.timelineWeeks}
                       onChange={(e) =>
                         setProposalForm({ ...proposalForm, timelineWeeks: e.target.value })
@@ -1975,7 +1975,7 @@ function AdminPage() {
                     <label className="block text-[10px] text-white/40">TOTAL PRICE ($ USD)</label>
                     <input
                       type="number"
-                      className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#E5C158] focus:outline-none"
+                      className="mt-1 w-full border border-white/15 bg-white/[0.02] p-2 text-white focus:border-[#ff5647] focus:outline-none"
                       value={proposalForm.totalPriceDollars}
                       onChange={(e) =>
                         setProposalForm({
@@ -1992,13 +1992,13 @@ function AdminPage() {
                   <button
                     type="button"
                     onClick={() => void submitProposal("draft")}
-                    className="border border-white/20 px-4 py-2 font-mono text-xs text-white hover:border-[#E5C158]"
+                    className="border border-white/20 px-4 py-2 font-mono text-xs text-white hover:border-[#ff5647]"
                   >
                     SAVE DRAFT
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#E5C158] px-4 py-2 font-mono text-xs font-bold text-black hover:opacity-90"
+                    className="bg-[#ff5647] px-4 py-2 font-mono text-xs font-bold text-black hover:opacity-90"
                   >
                     SEND TO CLIENT →
                   </button>

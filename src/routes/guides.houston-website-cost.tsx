@@ -171,7 +171,7 @@ function HoustonWebsiteCostGuide() {
               {APPROACHES.map((row) => (
                 <tr key={row.approach} className="border-b border-white/5 align-top">
                   <td className="py-4 pr-4 font-display text-sm text-white">{row.approach}</td>
-                  <td className="py-4 pr-4 font-mono text-xs text-[#E5C158]">{row.typical}</td>
+                  <td className="py-4 pr-4 font-mono text-xs text-[#ff5647]">{row.typical}</td>
                   <td className="py-4 pr-4 font-mono text-xs leading-relaxed text-white/60">
                     {row.youGet}
                   </td>
@@ -207,7 +207,7 @@ function HoustonWebsiteCostGuide() {
           {MY_PRICES.map((p) => (
             <div key={p.name} className="border border-white/10 bg-white/[0.02] p-6">
               <h3 className="font-display text-lg text-white">{p.name}</h3>
-              <p className="mt-1 font-mono text-sm text-[#E5C158]">{p.price}</p>
+              <p className="mt-1 font-mono text-sm text-[#ff5647]">{p.price}</p>
               <p className="mt-2 font-mono text-xs leading-relaxed text-white/50">{p.note}</p>
             </div>
           ))}
@@ -229,7 +229,7 @@ function HoustonWebsiteCostGuide() {
           weighing a builder subscription against custom work, read my{" "}
           <a
             href="/guides/squarespace-vs-custom-website"
-            className="text-[#E5C158] underline underline-offset-4"
+            className="text-[#ff5647] underline underline-offset-4"
           >
             Squarespace vs custom cost breakdown
           </a>{" "}

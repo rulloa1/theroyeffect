@@ -41,8 +41,11 @@ export default defineConfig(({ command }) => ({
         client: { files: ["**/server/**"], specifiers: ["server-only"] },
       },
     }),
-    // Builds the Cloudflare Worker in .output; see wrangler.toml.
-    ...(command === "build" ? [nitro({ preset: "cloudflare-module" })] : []),
+    // Builds the Cloudflare Worker in .output; see wrangler.toml. Vercel is only
+    // used for private previews and needs its own output format.
+    ...(command === "build"
+      ? [nitro({ preset: process.env["VERCEL"] ? "vercel" : "cloudflare-module" })]
+      : []),
     viteReact(),
     // Only active in CI, where SENTRY_AUTH_TOKEN is provided.
     ...(process.env["SENTRY_AUTH_TOKEN"] &&

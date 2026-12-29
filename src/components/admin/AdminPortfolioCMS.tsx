@@ -27,7 +27,7 @@ export function AdminPortfolioCMS({
         </div>
         <button
           onClick={onOpenNewModal}
-          className="inline-flex items-center gap-2 bg-[#E5C158] px-4 py-2 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-2 bg-[#ff5647] px-4 py-2 font-mono text-xs font-bold tracking-widest text-black transition-opacity hover:opacity-90"
         >
           <Plus className="size-4" />
           ADD WORK SHOWCASE
@@ -43,7 +43,7 @@ export function AdminPortfolioCMS({
             <div>
               <div className="flex items-start justify-between gap-2">
                 <span className="font-display text-lg tracking-wide text-white">{proj.title}</span>
-                <span className="border border-[#E5C158]/40 bg-[#E5C158]/10 px-2 py-0.5 font-mono text-[9px] text-[#E5C158]">
+                <span className="border border-[#ff5647]/40 bg-[#ff5647]/10 px-2 py-0.5 font-mono text-[9px] text-[#ff5647]">
                   {proj.category}
                 </span>
               </div>
@@ -74,9 +74,9 @@ export function AdminPortfolioCMS({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => onEditProject(proj)}
-                  className="inline-flex items-center gap-1 border border-white/15 px-2.5 py-1 font-mono text-[10px] text-white hover:border-[#E5C158]"
+                  className="inline-flex items-center gap-1 border border-white/15 px-2.5 py-1 font-mono text-[10px] text-white hover:border-[#ff5647]"
                 >
-                  <Edit2 className="size-3 text-[#E5C158]" />
+                  <Edit2 className="size-3 text-[#ff5647]" />
                   EDIT
                 </button>
                 <a

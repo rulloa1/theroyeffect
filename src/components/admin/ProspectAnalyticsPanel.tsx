@@ -70,7 +70,7 @@ export function ProspectAnalyticsPanel({ analytics, busy, onSync }: ProspectAnal
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4 border border-white/10 bg-white/[0.02] p-4">
         <div className="flex items-start gap-3">
-          <TrendingUp className="mt-0.5 size-5 text-[#E5C158]" />
+          <TrendingUp className="mt-0.5 size-5 text-[#ff5647]" />
           <div>
             <p className="font-mono text-xs tracking-widest text-white">OUTREACH PERFORMANCE</p>
             <p className="mt-1 max-w-lg font-mono text-[10px] leading-relaxed text-white/40">

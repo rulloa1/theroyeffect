@@ -34,7 +34,7 @@ function P({ children }: { children: React.ReactNode }) {
 }
 
 const GOLD_LINK =
-  "text-[#E5C158] underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]";
+  "text-[#ff5647] underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5647]";
 
 function CrossLinks() {
   return (

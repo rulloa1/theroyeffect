@@ -100,7 +100,7 @@ export function AdminProposalsView({
                         ? "bg-[#34d399] px-2 py-[3px] font-mono text-[9px] font-bold tracking-[0.2em] text-black whitespace-nowrap"
                         : prop.status === "archived"
                           ? "border border-white/15 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-white/50 whitespace-nowrap"
-                          : "border border-[#E5C158]/50 bg-[#E5C158]/10 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-[#E5C158] whitespace-nowrap"
+                          : "border border-[#ff5647]/50 bg-[#ff5647]/10 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-[#ff5647] whitespace-nowrap"
                     }
                   >
                     {/* `viewed` and `archived` are declared statuses too — neither is a
@@ -200,7 +200,7 @@ export function AdminProposalsView({
                       toast.success("Proposal deleted");
                     }
                   }}
-                  className="p-1.5 text-white/40 transition-colors hover:text-[#E5C158]"
+                  className="p-1.5 text-white/40 transition-colors hover:text-[#ff5647]"
                   title="Delete proposal"
                   aria-label={`Delete proposal for ${prop.client_name}`}
                 >

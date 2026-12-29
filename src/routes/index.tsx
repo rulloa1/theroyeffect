@@ -1,26 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-// Split by concern to stay under the 500-line file limit; link order preserves the cascade.
-import homeBaseCss from "@/components/home/home-base.css?url";
-import homeExperienceCss from "@/components/home/home-experience.css?url";
-import homeExperienceMotionCss from "@/components/home/home-experience-motion.css?url";
-import homeSectionsCss from "@/components/home/home-sections.css?url";
+import cineCss from "@/components/cine/cine.css?url";
+import { CinematicHome } from "@/components/cine/CinematicHome";
 import { SITE_URL } from "@/lib/site";
 import { MEDIA } from "@/assets/media";
-import { HomeNav } from "@/components/home/HomeNav";
-import { CustomCursor } from "@/components/home/CustomCursor";
-import { HomeHero } from "@/components/home/HomeHero";
-import { EmblemScroll } from "@/components/home/sections/EmblemScroll";
-import { Services } from "@/components/home/sections/Services";
-import { EffectProcess } from "@/components/home/sections/EffectProcess";
-import { SelectedWork } from "@/components/home/sections/SelectedWork";
-import { WhyEcosystem } from "@/components/home/sections/WhyEcosystem";
-import { Founder } from "@/components/home/sections/Founder";
-import { FinalCTA } from "@/components/home/sections/FinalCTA";
 
 const OG_IMAGE = `${SITE_URL}${MEDIA.ogPreview}`;
-const TITLE = "The Roy Effect — Websites, AI & Automation | Stand Out Online";
+const TITLE = "The Roy Effect | Web development, 3D and AI studio in Houston";
 const DESCRIPTION =
-  "The Roy Effect builds conversion-focused websites, AI agents and business automation that turn attention into customers. Strategy, websites, AI, automation and growth — based in Houston, working nationwide.";
+  "Digital development, immersive design, and intelligent technology that move businesses forward. A creative technology studio in Houston, working nationwide.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,18 +23,15 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE },
-      { name: "theme-color", content: "#050505" },
+      { name: "theme-color", content: "#1b1c1f" },
     ],
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
-      { rel: "stylesheet", href: homeBaseCss },
-      { rel: "stylesheet", href: homeExperienceCss },
-      { rel: "stylesheet", href: homeExperienceMotionCss },
-      { rel: "stylesheet", href: homeSectionsCss },
+      { rel: "stylesheet", href: cineCss },
       {
         rel: "preload",
         as: "image",
-        href: "/brand/roy-seal-gold.webp",
+        href: "/brand/roy-effect-emblem-512.webp",
         type: "image/webp",
       },
     ],
@@ -62,7 +46,7 @@ export const Route = createFileRoute("/")({
           slogan: "Stand Out Online",
           description: DESCRIPTION,
           url: SITE_URL,
-          logo: `${SITE_URL}/brand/roy-seal-gold.webp`,
+          logo: `${SITE_URL}/brand/roy-effect-emblem-512.webp`,
           email: "rory@theroyeffect.com",
           telephone: "+1-281-323-0450",
           founder: { "@type": "Person", name: "Rory Ulloa" },
@@ -86,24 +70,5 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: Home,
+  component: CinematicHome,
 });
-
-function Home() {
-  return (
-    <main id="main" tabIndex={-1} className="home">
-      {/* First focusable element: keyboard users can bypass the pinned sequence. */}
-      <HomeNav />
-      <CustomCursor />
-      <HomeHero />
-      <div id="experience-end" aria-hidden="true" />
-      <EmblemScroll />
-      <Services />
-      <EffectProcess />
-      <SelectedWork />
-      <WhyEcosystem />
-      <Founder />
-      <FinalCTA />
-    </main>
-  );
-}
