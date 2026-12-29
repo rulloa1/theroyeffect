@@ -22,6 +22,12 @@ name = "theroyeffect-staging"
 [env.staging.vars]
 APP_ENV = "staging"
 
+# Delivers inquiries to Rory without a Resend key. Free, because the address is
+# verified in Cloudflare Email Routing. Mail to clients still goes through Resend.
+[[env.staging.send_email]]
+name = "EMAIL"
+destination_address = "rory@theroyeffect.com"
+
 # ---------------------------------------------------------------------------
 # Production
 # ---------------------------------------------------------------------------
@@ -30,3 +36,9 @@ name = "theroyeffect-production"
 
 [env.production.vars]
 APP_ENV = "production"
+
+# Delivers inquiries to Rory without a Resend key. Free, because the address is
+# verified in Cloudflare Email Routing. Mail to clients still goes through Resend.
+[[env.production.send_email]]
+name = "EMAIL"
+destination_address = "rory@theroyeffect.com"

@@ -38,6 +38,7 @@ export function InquiryForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [delivery, setDelivery] = useState<Delivery>("checking");
   const [status, setStatus] = useState<Status>("idle");
+  const [copySent, setCopySent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   // Ask the server whether it can deliver mail before promising anything.
@@ -84,6 +85,10 @@ export function InquiryForm() {
           notes: form.business ? `Business: ${form.business}` : "",
         }),
       });
+      if (response.ok) {
+        const result = (await response.json()) as { copySent?: boolean };
+        setCopySent(result.copySent === true);
+      }
       setStatus(response.ok ? "sent" : "failed");
     } catch {
       setStatus("failed");
@@ -97,7 +102,10 @@ export function InquiryForm() {
           <span>Message sent.</span>
         </p>
         <p>
-          Thanks, {form.name.trim()}. A copy is on its way to {form.email.trim()}.
+          Thanks, {form.name.trim()}.{" "}
+          {copySent
+            ? `A copy is on its way to ${form.email.trim()}.`
+            : `I'll reply to ${form.email.trim()}.`}
         </p>
       </div>
     );

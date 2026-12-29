@@ -1,6 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { sendTemplateEmail } from "@/lib/email-templates/send-email";
+import { canEmail, sendTemplateEmail } from "@/lib/email-templates/send-email";
 
 const OWNER_EMAIL = "rory@theroyeffect.com";
 
@@ -57,20 +57,32 @@ export const registerSendInquiry = (server: McpServer) =>
           idempotencyKey: `mcp-inquiry-notification-${submissionId}`,
           replyTo: email,
         });
-        await sendTemplateEmail("brief-confirmation", email, {
-          templateData,
-          idempotencyKey: `mcp-inquiry-confirmation-${submissionId}`,
-          replyTo: OWNER_EMAIL,
-        });
       } catch (error) {
         throw new Error(
           `Could not send the inquiry: ${error instanceof Error ? error.message : String(error)}`,
         );
       }
 
+      let copySent = false;
+      if (canEmail(email)) {
+        try {
+          await sendTemplateEmail("brief-confirmation", email, {
+            templateData,
+            idempotencyKey: `mcp-inquiry-confirmation-${submissionId}`,
+            replyTo: OWNER_EMAIL,
+          });
+          copySent = true;
+        } catch (error) {
+          console.error("Inquiry confirmation failed (non-fatal):", error);
+        }
+      }
+
       return {
         content: [
-          { type: "text" as const, text: `Inquiry sent to Rory. A confirmation went to ${email}.` },
+          {
+            type: "text" as const,
+            text: `Inquiry sent to Rory.${copySent ? ` A confirmation went to ${email}.` : ""}`,
+          },
         ],
         structuredContent: { sent: true, submissionId },
       };
