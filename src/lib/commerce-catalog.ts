@@ -75,8 +75,7 @@ export const PRICING_TIERS: CatalogTier[] = [
     name: "DESIGN + BUILD",
     price: "$8,000",
     note: "from",
-    description:
-      "I design it and I ship it on a modern React stack. Typical sites land at $7–9k.",
+    description: "I design it and I ship it on a modern React stack. Typical sites land at $7–9k.",
     features: [
       "Everything in Website/UI-UX",
       "Production build on a modern React stack",
