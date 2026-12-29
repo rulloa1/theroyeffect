@@ -55,7 +55,7 @@
   list-style: none;
 }
 .cine :is(a, button, input, select, textarea):focus-visible,
-.cine-footer :is(a, button):focus-visible {
+.cine-footer :is(a, button, summary):focus-visible {
   outline: 3px solid var(--fg);
   outline-offset: 4px;
 }
@@ -202,8 +202,7 @@
   content: "";
   position: absolute;
   inset: 0 0 -1.5rem;
-  background: linear-gradient(var(--nav-ground, #1b1c1f) 62%, transparent);
-  opacity: 0.94;
+  background: linear-gradient(var(--nav-ground, #1b1c1f) 74%, transparent);
 }
 .cine[data-tone="light"] .cine-nav {
   --nav-ground: #efe9df;
@@ -823,6 +822,59 @@
 .cine-footer .motion-toggle {
   color: inherit;
   font: inherit;
+}
+
+.cine-footer-more {
+  display: none;
+}
+/* Small screens: the menu already lists the main pages, so the footer keeps
+   contact details and folds the rest away. */
+@media (max-width: 1000px) {
+  .cine-footer .cine-footer-wide {
+    display: none;
+  }
+  .cine-endcard {
+    padding-block: 7rem 3rem;
+  }
+  .cine-footer-links {
+    display: block;
+    padding-block: 1.25rem;
+  }
+  .cine-footer-contact a {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .cine-footer-more {
+    display: block;
+  }
+  .cine-footer-more summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    color: var(--soft);
+    cursor: pointer;
+    list-style: none;
+  }
+  .cine-footer-more summary::-webkit-details-marker {
+    display: none;
+  }
+  .cine-footer-more summary::after {
+    content: "+";
+    font-size: 1.3em;
+    line-height: 1;
+  }
+  .cine-footer-more[open] summary::after {
+    content: "\2212";
+  }
+  .cine-footer-end {
+    gap: 0 1.5rem;
+    padding-block: 0.5rem 1.5rem;
+    /* Keeps the last line clear of the chat button. */
+    padding-inline-end: 6rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.95rem;
+  }
 }
 
 /* ---- Opening titles. CSS only, so they play from the first paint. ---- */

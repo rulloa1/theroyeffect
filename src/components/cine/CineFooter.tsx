@@ -26,6 +26,9 @@ const COLUMNS = [
   ],
 ] as const;
 
+/** On small screens: only what the menu does not already list. */
+const MORE = [COLUMNS[1][0], ...COLUMNS[2], COLUMNS[1][4]] as const;
+
 /** The closing title card: the emblem turns to face you, then the name. */
 export function CineFooter() {
   const card = useRef<HTMLDivElement>(null);
@@ -63,7 +66,7 @@ export function CineFooter() {
       </div>
       <div className="cine-footer-links">
         {COLUMNS.map((column, i) => (
-          <ul key={i}>
+          <ul key={i} className="cine-footer-wide">
             {column.map((l) => (
               <li key={l.to}>
                 <Link to={l.to}>{l.label}</Link>
@@ -71,14 +74,14 @@ export function CineFooter() {
             ))}
           </ul>
         ))}
-        <ul>
+        <ul className="cine-footer-contact">
           <li>
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </li>
           <li>
             <a href="tel:+12813230450">(281) 323-0450</a>
           </li>
-          <li>Houston, Texas</li>
+          <li className="cine-footer-wide">Houston, Texas</li>
           {LINKEDIN_URL ? (
             <li>
               <a href={LINKEDIN_URL}>LinkedIn</a>
@@ -90,11 +93,25 @@ export function CineFooter() {
             </li>
           ) : null}
         </ul>
+        <details className="cine-footer-more">
+          <summary>More links</summary>
+          <ul>
+            {MORE.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
       <div className="cine-footer-end">
         <span>© {new Date().getFullYear()} The Roy Effect</span>
-        <Link to="/privacy">Privacy policy</Link>
-        <Link to="/terms">Terms of service</Link>
+        <Link to="/privacy">
+          Privacy<span className="cine-footer-wide">&nbsp;policy</span>
+        </Link>
+        <Link to="/terms">
+          Terms<span className="cine-footer-wide">&nbsp;of service</span>
+        </Link>
         <MotionToggle />
       </div>
     </footer>
