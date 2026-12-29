@@ -30,7 +30,7 @@ export function PhilosophyScene() {
     const root = rootRef.current;
     if (!root || reduced) return;
     ensureGsap();
-    const spread = isPhone ? 70 : 130;
+    const spread = isPhone ? 36 : 130;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".cx-philo-word",

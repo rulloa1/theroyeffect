@@ -756,11 +756,11 @@
   position: relative;
   margin-top: 2.2rem;
   font-family: var(--cx-display);
-  font-size: clamp(2.4rem, 9.5vw, 8.4rem);
+  font-size: clamp(2.2rem, 9.5vw, 8.4rem);
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 .cx-finale-url {
   position: relative;

@@ -113,13 +113,27 @@ export function createSculpture(
     positions[p * 3 + 1] = (Math.random() - 0.5) * 9;
     positions[p * 3 + 2] = Math.sin(theta) * radius - 1;
   }
+  // Soft round sprite so particles read as specks of light, not squares.
+  const dot = document.createElement("canvas");
+  dot.width = dot.height = 32;
+  const dctx = dot.getContext("2d");
+  if (dctx) {
+    const g = dctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, "rgba(255,255,255,1)");
+    g.addColorStop(0.35, "rgba(255,255,255,0.55)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    dctx.fillStyle = g;
+    dctx.fillRect(0, 0, 32, 32);
+  }
+  const dotTexture = new THREE.CanvasTexture(dot);
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   const pMat = new THREE.PointsMaterial({
     color: WARM,
-    size: opts.lite ? 0.045 : 0.04,
+    size: opts.lite ? 0.07 : 0.06,
+    map: dotTexture,
     transparent: true,
-    opacity: 0.7,
+    opacity: 0.75,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
@@ -135,7 +149,8 @@ export function createSculpture(
   let camY = 0;
   let running = false;
   let raf = 0;
-  const clock = new THREE.Clock();
+  const startTime = performance.now();
+  const elapsed = () => (performance.now() - startTime) / 1000;
 
   function layoutFins(time: number, spread: number) {
     let n = 0;
@@ -162,7 +177,7 @@ export function createSculpture(
   }
 
   function frame() {
-    const t = clock.getElapsedTime();
+    const t = elapsed();
     smoothProgress += (progress - smoothProgress) * 0.08;
     camX += (pointerX * 0.6 - camX) * 0.04;
     camY += (pointerY * 0.35 - camY) * 0.04;
@@ -208,7 +223,6 @@ export function createSculpture(
       if (opts.still || next === running) return;
       running = next;
       if (running) {
-        clock.start();
         loop();
       } else {
         cancelAnimationFrame(raf);
@@ -221,6 +235,7 @@ export function createSculpture(
       finMat.dispose();
       pGeo.dispose();
       pMat.dispose();
+      dotTexture.dispose();
       coreMat.dispose();
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh) {

@@ -221,7 +221,7 @@ export function ImpactScene() {
         )
         .fromTo(
           ".cx-finale-name",
-          { letterSpacing: "0.6em", opacity: 0 },
+          { letterSpacing: "0.32em", opacity: 0 },
           { letterSpacing: "0.08em", opacity: 1, duration: 0.8 },
           0.3,
         )
