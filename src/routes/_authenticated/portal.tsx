@@ -84,7 +84,7 @@ function StatusPill({ status }: { status: string }) {
       className={`border px-3 py-[5px] font-mono text-[10px] tracking-[0.2em] whitespace-nowrap ${
         done
           ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-400"
-          : "border-[#FF3333]/50 bg-[#FF3333]/10 text-[#FF3333]"
+          : "border-[#E5C158]/50 bg-[#E5C158]/10 text-[#E5C158]"
       }`}
     >
       {STATUS_LABELS[status] ?? status.toUpperCase()}
@@ -101,7 +101,7 @@ function ProjectSummary({ project }: { project: PortalProject }) {
     <section className={`p-6 ${panel}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-[22px] uppercase leading-[1.1] text-white">{project.title}</h3>
+          <h3 className="text-[22px] leading-[1.1] text-white">{project.title}</h3>
           <p className="mt-1 font-mono text-[11px] text-white/40">
             {project.start_date
               ? `Started ${date(project.start_date)}`
@@ -119,7 +119,7 @@ function ProjectSummary({ project }: { project: PortalProject }) {
       )}
 
       <div className="mt-5 h-1.5 w-full bg-white/10">
-        <div className="h-full bg-[#FF3333] transition-all" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-[#E5C158] transition-all" style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-2 font-mono text-[10px] tracking-[0.2em] text-white/40">
         {pct}% COMPLETE · {done}/{total} MILESTONES
@@ -147,8 +147,8 @@ function Timeline({ project }: { project: PortalProject }) {
           <li key={m.id} className="relative">
             <span
               aria-hidden="true"
-              className={`absolute -left-[35px] top-px flex size-5 items-center justify-center rounded-full bg-[#030014] text-[13px] ${
-                done ? "text-emerald-400" : active ? "text-[#FF3333]" : "text-white/25"
+              className={`absolute -left-[35px] top-px flex size-5 items-center justify-center rounded-full bg-[#0B0A08] text-[13px] ${
+                done ? "text-emerald-400" : active ? "text-[#E5C158]" : "text-white/25"
               }`}
             >
               {done ? "✓" : active ? "◍" : "○"}
@@ -163,7 +163,7 @@ function Timeline({ project }: { project: PortalProject }) {
                 {m.title}
               </span>
               {active && (
-                <span className="bg-[#FF3333] px-1.5 py-0.5 font-mono text-[9px] tracking-[0.2em] text-black">
+                <span className="bg-[#E5C158] px-1.5 py-0.5 font-mono text-[9px] tracking-[0.2em] text-black">
                   YOUR TURN
                 </span>
               )}
@@ -188,7 +188,7 @@ function Timeline({ project }: { project: PortalProject }) {
                 href={m.link}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2.5 inline-flex items-center gap-1.5 border border-[#FF3333]/40 bg-[#FF3333]/10 px-3.5 py-[7px] font-mono text-[10px] tracking-[0.2em] text-[#FF3333] transition-colors hover:bg-[#FF3333] hover:text-black"
+                className="mt-2.5 inline-flex items-center gap-1.5 border border-[#E5C158]/40 bg-[#E5C158]/10 px-3.5 py-[7px] font-mono text-[10px] tracking-[0.2em] text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
               >
                 VIEW DELIVERABLE <ExternalLink className="size-3" />
               </a>
@@ -210,7 +210,7 @@ function Invoices({
   if (invoices.length === 0) {
     return (
       <div className={emptyState}>
-        <p className="font-display text-[22px] uppercase text-white/70">No invoices yet</p>
+        <p className="font-display text-[22px] text-white/70">No invoices yet</p>
         <p className="mt-2 font-mono text-[11px] text-white/40">
           Payments and receipts show up here automatically.
         </p>
@@ -232,14 +232,14 @@ function Invoices({
         <div
           className={`p-5 ${
             outstanding > 0
-              ? "border border-[#FF3333]/40 bg-[#FF3333]/[0.05]"
+              ? "border border-[#E5C158]/40 bg-[#E5C158]/[0.05]"
               : "border border-emerald-400/30 bg-emerald-400/[0.05]"
           }`}
         >
           <span className="font-mono text-[9px] tracking-[0.22em] text-white/40">BALANCE DUE</span>
           <p
             className={`mt-2 font-display text-[32px] ${
-              outstanding > 0 ? "text-[#FF3333]" : "text-emerald-400"
+              outstanding > 0 ? "text-[#E5C158]" : "text-emerald-400"
             }`}
           >
             {money(outstanding, currency)}
@@ -254,7 +254,7 @@ function Invoices({
             className="flex flex-wrap items-center gap-3 border-b border-white/[0.08] p-4 last:border-b-0"
           >
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[15px] uppercase text-white">{inv.description}</p>
+              <p className="font-display text-[15px] text-white">{inv.description}</p>
               <p className="mt-1 font-mono text-[10px] text-white/40">
                 {date(inv.issued_at)} · {inv.kind === "retainer" ? "RETAINER" : "COMMISSION"} ·{" "}
                 {inv.status.replace(/_/g, " ").toUpperCase()}
@@ -272,7 +272,7 @@ function Invoices({
               <button
                 type="button"
                 onClick={() => onPayBalance(inv.id)}
-                className="inline-flex items-center gap-1.5 border border-[#FF3333] bg-[#FF3333]/10 px-3.5 py-[7px] font-mono text-[10px] tracking-[0.2em] text-[#FF3333] transition-colors hover:bg-[#FF3333] hover:text-black whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 border border-[#E5C158] bg-[#E5C158]/10 px-3.5 py-[7px] font-mono text-[10px] tracking-[0.2em] text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black whitespace-nowrap"
               >
                 PAY {money(inv.balance_due_cents, inv.currency)}
               </button>
@@ -294,7 +294,7 @@ function Proposals({ proposals }: { proposals: ProjectProposal[] }) {
   if (proposals.length === 0) {
     return (
       <div className={emptyState}>
-        <p className="font-display text-[22px] uppercase text-white/70">No proposals yet</p>
+        <p className="font-display text-[22px] text-white/70">No proposals yet</p>
         <p className="mt-2 font-mono text-[11px] text-white/40">
           When Rory sends a scope agreement it appears here to review and sign.
         </p>
@@ -311,14 +311,14 @@ function Proposals({ proposals }: { proposals: ProjectProposal[] }) {
           <article key={p.id} className={`p-[22px] ${signed ? panel : panelUrgent}`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 className="text-[19px] uppercase text-white">{p.project_title}</h3>
+                <h3 className="text-[19px] text-white">{p.project_title}</h3>
                 <p className="mt-1 font-mono text-[11px] text-white/45">
                   {date(p.created_at)} · TIMELINE {p.timeline_weeks.toUpperCase()}
                 </p>
               </div>
               <span
                 className={`px-2 py-[3px] font-mono text-[9px] font-bold tracking-[0.2em] whitespace-nowrap ${
-                  signed ? "bg-[#34d399] text-black" : "bg-[#FF3333] text-black"
+                  signed ? "bg-[#34d399] text-black" : "bg-[#E5C158] text-black"
                 }`}
               >
                 {signed ? "SIGNED" : "AWAITING SIGNATURE"}
@@ -482,12 +482,12 @@ function PortalPage() {
   // Stripe's embedded checkout owns the whole screen while it is open.
   if (payingOrderId) {
     return (
-      <div className="signal-root min-h-screen bg-[#030014] px-5 py-16 md:px-10">
+      <div className="signal-root min-h-screen bg-[#0B0A08] px-5 py-16 md:px-10">
         <Toaster />
         <div className="mx-auto max-w-3xl">
           <Logo size="sm" href="/" className="mb-6" />
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-2xl uppercase text-white">Pay remaining balance</h1>
+            <h1 className="text-2xl text-white">Pay remaining balance</h1>
             <button type="button" onClick={() => setPayingOrderId(null)} className={btnGhost}>
               CANCEL
             </button>
@@ -529,8 +529,8 @@ function PortalPage() {
         {isLoading && <p className="font-mono text-xs text-white/40">Loading your dashboard…</p>}
 
         {isError && (
-          <div className="border border-[#FF3333]/40 bg-[#FF3333]/5 p-6">
-            <p className="font-mono text-xs tracking-[0.2em] text-[#FF3333]">
+          <div className="border border-[#E5C158]/40 bg-[#E5C158]/5 p-6">
+            <p className="font-mono text-xs tracking-[0.2em] text-[#E5C158]">
               COULDN&apos;T LOAD YOUR DASHBOARD
             </p>
             <button type="button" onClick={() => void refetch()} className={`mt-4 ${btnGhost}`}>
@@ -542,7 +542,7 @@ function PortalPage() {
         {data && (
           <>
             {needsOnboarding && tab !== "profile" && (
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border border-[#FF3333]/40 bg-[#FF3333]/5 p-5">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border border-[#E5C158]/40 bg-[#E5C158]/5 p-5">
                 <p className="font-mono text-xs leading-[1.8] text-white/70">
                   Finish onboarding so I have your contact details and can reach you the way you
                   prefer.
@@ -562,7 +562,7 @@ function PortalPage() {
                     onClick={() => setActiveProjectId(p.id)}
                     className={
                       activeProject?.id === p.id
-                        ? "border border-[#FF3333] px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-[#FF3333]"
+                        ? "border border-[#E5C158] px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-[#E5C158]"
                         : "border border-white/10 px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-white/50 transition-colors hover:text-white"
                     }
                   >
@@ -575,9 +575,7 @@ function PortalPage() {
             {tab === "overview" &&
               (projects.length === 0 ? (
                 <div className={emptyState}>
-                  <p className="font-display text-[22px] uppercase text-white/70">
-                    Nothing here yet
-                  </p>
+                  <p className="font-display text-[22px] text-white/70">Nothing here yet</p>
                   <p className="mt-2 font-mono text-[11px] leading-[1.8] text-white/40">
                     Once your commission kicks off, live milestones and deliverables show up here.
                   </p>
@@ -598,13 +596,13 @@ function PortalPage() {
                         <span
                           className={
                             activeMilestone
-                              ? "bg-[#FF3333] px-2 py-[3px] font-mono text-[9px] font-bold tracking-[0.2em] text-black"
-                              : "border border-[#DFBA73]/50 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-[#DFBA73]"
+                              ? "bg-[#E5C158] px-2 py-[3px] font-mono text-[9px] font-bold tracking-[0.2em] text-black"
+                              : "border border-[#E5C158]/50 px-2 py-[3px] font-mono text-[9px] tracking-[0.2em] text-[#E5C158]"
                           }
                         >
                           {activeMilestone ? "YOUR TURN" : "UP NEXT"}
                         </span>
-                        <h2 className="mt-3.5 text-[clamp(1.5rem,3vw,2rem)] uppercase leading-[1.05] text-white">
+                        <h2 className="mt-3.5 text-[clamp(1.5rem,3vw,2rem)] leading-[1.05] text-white">
                           {activeMilestone
                             ? `${activeMilestone.title} is waiting on you`
                             : activeProject!.next_step}
@@ -622,7 +620,7 @@ function PortalPage() {
                               href={activeMilestone.link}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 bg-[#FF3333] px-5 py-[11px] font-mono text-[10px] font-bold tracking-[0.2em] text-black transition-opacity hover:opacity-90"
+                              className="inline-flex items-center gap-1.5 bg-[#E5C158] px-5 py-[11px] font-mono text-[10px] font-bold tracking-[0.2em] text-black transition-opacity hover:opacity-90"
                             >
                               OPEN THE SCREENS ↗
                             </a>
@@ -659,7 +657,7 @@ function PortalPage() {
                       </span>
                       <p
                         className={`mt-2 font-display text-[30px] ${
-                          outstanding > 0 ? "text-[#FF3333]" : "text-emerald-400"
+                          outstanding > 0 ? "text-[#E5C158]" : "text-emerald-400"
                         }`}
                       >
                         {money(outstanding, currency)}
@@ -673,7 +671,7 @@ function PortalPage() {
                         <button
                           type="button"
                           onClick={() => setPayingOrderId(payableInvoice.id)}
-                          className="mt-3 w-full border border-[#FF3333] bg-[#FF3333]/10 py-[9px] font-mono text-[10px] tracking-[0.2em] text-[#FF3333] transition-colors hover:bg-[#FF3333] hover:text-black"
+                          className="mt-3 w-full border border-[#E5C158] bg-[#E5C158]/10 py-[9px] font-mono text-[10px] tracking-[0.2em] text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
                         >
                           PAY {money(payableInvoice.balance_due_cents, payableInvoice.currency)}
                         </button>
@@ -721,7 +719,7 @@ function PortalPage() {
             {tab === "timeline" &&
               (activeProject ? (
                 <section className={`max-w-[56rem] p-6 ${panel}`}>
-                  <h2 className="text-xl uppercase text-white">{activeProject.title}</h2>
+                  <h2 className="text-xl text-white">{activeProject.title}</h2>
                   <Timeline project={activeProject} />
                 </section>
               ) : (

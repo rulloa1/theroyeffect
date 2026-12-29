@@ -44,7 +44,7 @@ export function SiteFooter() {
                 className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--ground)]"
               />
               <div>
-                <p className="font-display text-2xl uppercase text-[var(--ink)]">The Roy Effect</p>
+                <p className="font-display text-2xl text-[var(--ink)]">The Roy Effect</p>
                 <p className="font-mono text-xs uppercase tracking-widest text-[var(--gold)]">
                   Rory Ulloa · Houston, Texas
                 </p>

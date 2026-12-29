@@ -11,7 +11,7 @@ import {
 } from "@/utils/portal.functions";
 
 const inputClass =
-  "w-full border border-white/15 bg-black/40 px-3 py-2.5 font-mono text-xs text-white placeholder:text-white/25 focus:border-[#FF3333] focus:outline-none";
+  "w-full border border-white/15 bg-black/40 px-3 py-2.5 font-mono text-xs text-white placeholder:text-white/25 focus:border-[#E5C158] focus:outline-none";
 const labelClass = "mb-2 block font-mono text-[10px] tracking-widest text-white/40";
 
 type FormState = {
@@ -85,8 +85,8 @@ export function ClientProfileForm({ email }: { email: string }) {
 
   if (isError) {
     return (
-      <div className="border border-[#FF3333]/40 bg-[#FF3333]/5 p-6">
-        <p className="font-mono text-xs tracking-widest text-[#FF3333]">
+      <div className="border border-[#E5C158]/40 bg-[#E5C158]/5 p-6">
+        <p className="font-mono text-xs tracking-widest text-[#E5C158]">
           COULDN&apos;T LOAD YOUR DETAILS
         </p>
         <button
@@ -117,7 +117,7 @@ export function ClientProfileForm({ email }: { email: string }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl uppercase text-white">
+          <h2 className="font-display text-xl text-white">
             {onboarded ? "Your details" : "Welcome — tell us about you"}
           </h2>
           <p className="mt-1 font-mono text-[11px] text-white/40">
@@ -129,7 +129,7 @@ export function ClientProfileForm({ email }: { email: string }) {
             ONBOARDED
           </span>
         ) : (
-          <span className="border border-[#FF3333]/50 bg-[#FF3333]/10 px-3 py-1 font-mono text-[10px] tracking-widest text-[#FF3333]">
+          <span className="border border-[#E5C158]/50 bg-[#E5C158]/10 px-3 py-1 font-mono text-[10px] tracking-widest text-[#E5C158]">
             ONBOARDING
           </span>
         )}
@@ -246,7 +246,7 @@ export function ClientProfileForm({ email }: { email: string }) {
       <button
         type="submit"
         disabled={mutation.isPending}
-        className="mt-6 inline-flex items-center gap-2 bg-[#FF3333] px-5 py-2.5 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+        className="mt-6 inline-flex items-center gap-2 bg-[#E5C158] px-5 py-2.5 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
       >
         {mutation.isPending && <Loader2 className="size-3 animate-spin" />}
         {onboarded ? "SAVE CHANGES" : "FINISH ONBOARDING"}

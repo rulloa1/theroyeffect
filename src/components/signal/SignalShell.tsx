@@ -42,18 +42,18 @@ export function SignalShell<T extends string = string>({
   children,
 }: SignalShellProps<T>) {
   return (
-    <div className="signal-root relative min-h-screen overflow-hidden bg-[#030014]">
+    <div className="signal-root relative min-h-screen overflow-hidden bg-[#0B0A08]">
       <div className="signal-grid" aria-hidden="true" />
 
       {/* The border and blur run full width; the contents line up with `main`. */}
-      <header className="relative z-10 border-b border-white/10 bg-[#030014]/85 px-6 py-4 backdrop-blur-md">
+      <header className="relative z-10 border-b border-white/10 bg-[#0B0A08]/85 px-6 py-4 backdrop-blur-md">
         <div className={`${CONTAINER} flex flex-wrap items-center gap-4`}>
           <Link to="/" aria-label="The Roy Effect home" className="group shrink-0 outline-none">
             <LogoMark className="size-10" />
           </Link>
           <div className="min-w-0">
-            <span className="font-mono text-[9px] tracking-[0.26em] text-[#FF3333]">{eyebrow}</span>
-            <h1 className="text-[22px] uppercase leading-[1.1] text-white">{headline}</h1>
+            <span className="font-mono text-[9px] tracking-[0.26em] text-[#E5C158]">{eyebrow}</span>
+            <h1 className="text-[22px] leading-[1.1] text-white">{headline}</h1>
           </div>
           <nav className="ml-auto flex flex-wrap gap-2">
             {nav.map((item) => (

@@ -38,7 +38,7 @@ function RedesignMessage({ title }: { title: string }) {
       className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[var(--ground)] px-6 text-center text-[var(--ink)]"
     >
       <Logo className="h-8 w-auto" />
-      <h1 className="font-display text-2xl uppercase tracking-tight">{title}</h1>
+      <h1 className="font-display text-2xl tracking-tight">{title}</h1>
       <Link
         to="/audit"
         className="inline-flex items-center gap-2 bg-[var(--furnace)] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black"
@@ -83,7 +83,7 @@ function RedesignPage() {
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--furnace)]">
             The redesign
           </span>
-          <h1 className="mt-4 max-w-[24ch] font-display text-[var(--type-display)] uppercase leading-[0.9]">
+          <h1 className="mt-4 max-w-[24ch] font-display text-[var(--type-display)] leading-[0.9]">
             {headline}
           </h1>
           {subheadline && (
@@ -106,7 +106,7 @@ function RedesignPage() {
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--gold)]">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h2 className="mt-3 font-display text-[var(--type-h3)] uppercase leading-tight">
+              <h2 className="mt-3 font-display text-[var(--type-h3)] leading-tight">
                 {section.title}
               </h2>
             </div>

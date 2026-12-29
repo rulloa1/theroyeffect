@@ -1,104 +1,61 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
-import posterSrc from "@/assets/hero-poster.jpg";
-import { useClientReducedMotion } from "@/components/cinematic/useClientReducedMotion";
-import { useMotionPaused } from "@/lib/motion-preference";
+import { ArrowRight } from "lucide-react";
 
-const NeuralCanvas = lazy(() => import("./NeuralCanvas"));
+/** Gold-on-black hero: headline left, the Roy Effect seal right, price strip below. */
+const OFFERS = [
+  { name: "Brand sprints", price: "From $2,500" },
+  { name: "Website / UI-UX design", price: "From $5,000" },
+  { name: "Design + build", price: "From $8,000" },
+  { name: "Retainers", price: "$3,000 / mo" },
+] as const;
 
-/**
- * Hero video source. No studio footage exists yet — set this to a hosted
- * MP4/WebM URL to enable the video layer; the poster shows until it plays.
- */
-const HERO_VIDEO: string | null = null;
-
-/** Video-led hero: video/poster, constellation canvas, grain, content. */
 export function HomeHero() {
-  const [mounted, setMounted] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const reduced = useClientReducedMotion();
-  const paused = useMotionPaused();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
-    if (reduced || paused || nav.connection?.saveData) {
-      v.pause();
-      setPlaying(false);
-      return;
-    }
-    v.play().catch(() => setPlaying(false));
-  }, [paused, reduced]);
-
   return (
     <section className="hh" aria-labelledby="hh-title">
-      <div className="hh-media" aria-hidden="true">
-        <img
-          src={posterSrc}
-          alt=""
-          width={1920}
-          height={1088}
-          fetchPriority="high"
-          className="hh-poster"
-          data-hidden={playing ? "true" : undefined}
-        />
-        {HERO_VIDEO && (
-          <video
-            ref={videoRef}
-            className="hh-video"
-            src={HERO_VIDEO}
-            poster={posterSrc}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            onPlaying={() => setPlaying(true)}
-            onError={() => setPlaying(false)}
-          />
-        )}
-        <div className="hh-shade" />
-      </div>
-
-      {mounted && (
-        <Suspense fallback={null}>
-          <NeuralCanvas />
-        </Suspense>
-      )}
+      <div className="hh-veil" aria-hidden="true" />
       <div className="hh-grain" aria-hidden="true" />
-
-      <div className="hh-inner">
-        <p className="hh-eyebrow">
-          <Sparkles aria-hidden="true" size={14} />
-          <span>The Roy Effect · Web Design &amp; Development</span>
-        </p>
-
-        <h1 id="hh-title" className="hh-title">
-          Your vision. <em>Built to make an impact.</em>
-        </h1>
-
-        <p className="hh-sub">
-          I design and build custom websites, AI agents and automations that make your brand look
-          the part and keep every lead moving.
-        </p>
-
-        <div className="hh-ctas">
-          <Link to="/brief" className="hh-btn hh-btn--primary">
-            Start Your Project
-            <ArrowRight aria-hidden="true" size={18} className="hh-arrow" />
-          </Link>
-          <Link to="/work" className="hh-btn hh-btn--ghost">
-            Explore My Work
-          </Link>
+      <div className="hh-grid">
+        <div className="hh-inner">
+          <p className="hh-eyebrow">The Roy Effect · Web design &amp; development</p>
+          <h1 id="hh-title" className="hh-title">
+            Dirt,
+            <br />
+            refined
+            <br />
+            <em>into gold.</em>
+          </h1>
+          <p className="hh-sub">
+            Brand clarity for businesses ready to be seen. Strategy, design and a modern React
+            build, under one roof.
+          </p>
+          <div className="hh-ctas">
+            <Link to="/audit" className="hh-btn hh-btn--primary">
+              Free website audit
+              <ArrowRight aria-hidden="true" size={16} className="hh-arrow" />
+            </Link>
+            <Link to="/work" className="hh-btn hh-btn--ghost">
+              See the work
+            </Link>
+          </div>
+        </div>
+        <div className="hh-seal" aria-hidden="true">
+          <img
+            src="/brand/roy-seal-gold.webp"
+            alt=""
+            width={268}
+            height={268}
+            fetchPriority="high"
+          />
         </div>
       </div>
+      <ul className="hh-offers" aria-label="Starting prices">
+        {OFFERS.map((o) => (
+          <li key={o.name}>
+            <span className="hh-offer-name">{o.name}</span>
+            <span className="hh-offer-price">{o.price}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

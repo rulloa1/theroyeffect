@@ -78,7 +78,7 @@ function ServicesPage() {
         <KineticHeading
           text="Websites, AI & automation built as one system"
           triggerOnMount
-          className="mt-3 max-w-4xl font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl"
+          className="mt-3 max-w-4xl font-display text-4xl leading-[0.95] text-[var(--ink)] md:text-6xl"
         />
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           Most businesses run on disconnected tools — a website here, an inbox there, follow-up in
@@ -129,7 +129,7 @@ function ServicesPage() {
                   </span>
                 </div>
 
-                <h2 className="mt-3 font-display text-2xl uppercase tracking-wide text-[var(--ink)]">
+                <h2 className="mt-3 font-display text-2xl tracking-wide text-[var(--ink)]">
                   {s.name}
                 </h2>
                 <p className="mt-3 font-sans text-sm leading-relaxed text-[var(--ink-muted)]">
@@ -178,7 +178,7 @@ function ServicesPage() {
           <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
             INTERACTIVE 3D ARCHITECTURE
           </span>
-          <h2 className="mt-3 font-display text-3xl uppercase leading-none text-[var(--ink)] md:text-4xl">
+          <h2 className="mt-3 font-display text-3xl leading-none text-[var(--ink)] md:text-4xl">
             How every piece connects
           </h2>
           <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-[var(--ink-muted)]">
@@ -204,7 +204,7 @@ function ServicesPage() {
           <span className="font-mono text-xs font-bold tracking-widest text-[var(--gold)]">
             PROCESS
           </span>
-          <h2 className="mt-3 font-display text-3xl uppercase leading-none text-[var(--ink)] md:text-4xl">
+          <h2 className="mt-3 font-display text-3xl leading-none text-[var(--ink)] md:text-4xl">
             How I build &amp; ship
           </h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-2">
@@ -213,7 +213,7 @@ function ServicesPage() {
                 <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
                   {item.step}
                 </span>
-                <h3 className="mt-1 font-display text-xl uppercase tracking-wide text-[var(--ink)]">
+                <h3 className="mt-1 font-display text-xl tracking-wide text-[var(--ink)]">
                   {item.title}
                 </h3>
                 <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-[var(--ink-muted)]">

@@ -100,12 +100,12 @@ const container = {
   padding: "36px 32px",
   maxWidth: "560px",
   border: "1px solid rgba(255, 255, 255, 0.08)",
-  borderTop: "2px solid #dfba73",
+  borderTop: "2px solid #E5C158",
 };
 const kicker = {
   fontSize: "11px",
   letterSpacing: "3px",
-  color: "#DFBA73",
+  color: "#E5C158",
   margin: "0 0 8px",
   fontWeight: "bold",
 };
@@ -120,7 +120,7 @@ const label = {
 };
 const item_ = { fontSize: "13px", lineHeight: "20px", color: "#e5e7eb", margin: "0 0 4px" };
 const button = {
-  backgroundColor: "#E51924",
+  backgroundColor: "#C9A23F",
   color: "#ffffff",
   fontSize: "13px",
   letterSpacing: "1px",
@@ -130,5 +130,5 @@ const button = {
   display: "inline-block",
 };
 const hr = { borderColor: "rgba(255, 255, 255, 0.1)", margin: "24px 0" };
-const link = { color: "#E51924", textDecoration: "underline", fontWeight: "bold" };
+const link = { color: "#C9A23F", textDecoration: "underline", fontWeight: "bold" };
 const footer = { fontSize: "11px", color: "#9ca3af" };

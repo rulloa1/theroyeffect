@@ -28,10 +28,10 @@ const STATUS_LABEL: Record<RedesignStatus, string> = {
 };
 
 const STATUS_COLOR: Record<RedesignStatus, string> = {
-  draft: "text-[#DFBA73]",
+  draft: "text-[#E5C158]",
   pitch_sent: "text-emerald-400",
   archived: "text-white/40",
-  failed: "text-[#FF3333]",
+  failed: "text-[#E5C158]",
 };
 
 function labelFor(list: { id: string; label: string }[], id: string) {
@@ -121,7 +121,7 @@ export function AdminRedesignView({
 
   return (
     <div>
-      <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF3333]">
+      <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5C158]">
         Redesign &amp; Pitch Studio
       </span>
       <h2 className="mt-4 font-display text-4xl leading-[0.95] tracking-tight text-white md:text-5xl">
@@ -154,12 +154,12 @@ export function AdminRedesignView({
             onChange={(event) => setUrl(event.target.value)}
             placeholder="whitfieldplumbing.com"
             autoComplete="url"
-            className="flex-1 border border-white/15 bg-white/[0.02] px-5 py-4 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#FF3333] focus:outline-none"
+            className="flex-1 border border-white/15 bg-white/[0.02] px-5 py-4 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#E5C158] focus:outline-none"
           />
           <button
             type="submit"
             disabled={running || !url.trim()}
-            className="flex items-center justify-center gap-2 bg-[#FF3333] px-7 py-4 font-mono text-xs font-bold tracking-widest text-black transition-opacity disabled:opacity-50"
+            className="flex items-center justify-center gap-2 bg-[#E5C158] px-7 py-4 font-mono text-xs font-bold tracking-widest text-black transition-opacity disabled:opacity-50"
           >
             {running ? <Loader2 className="size-3.5 animate-spin" /> : null}
             {running ? "RUNNING…" : "RUN REDESIGN ↗"}
@@ -258,7 +258,7 @@ export function AdminRedesignView({
                 <button
                   type="button"
                   onClick={() => openRun(run)}
-                  className="flex items-center gap-1 font-mono text-[11px] tracking-widest text-[#DFBA73] hover:text-white"
+                  className="flex items-center gap-1 font-mono text-[11px] tracking-widest text-[#E5C158] hover:text-white"
                 >
                   OPEN <ArrowUpRight className="size-3" />
                 </button>
@@ -270,10 +270,10 @@ export function AdminRedesignView({
 
       {open && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/70">
-          <div className="h-full w-full max-w-2xl overflow-y-auto border-l border-white/10 bg-[#07031a] p-6 md:p-10">
+          <div className="h-full w-full max-w-2xl overflow-y-auto border-l border-white/10 bg-[#070605] p-6 md:p-10">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-[#FF3333]">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[#E5C158]">
                   {labelFor(TREATMENTS, open.treatment)} · {labelFor(ANGLES, open.angle)}
                 </p>
                 <h3 className="mt-3 font-display text-3xl leading-tight text-white">
@@ -292,7 +292,7 @@ export function AdminRedesignView({
             </div>
 
             {open.error_message && (
-              <p className="mt-6 border border-[#FF3333]/40 bg-[#FF3333]/10 p-4 font-mono text-xs text-[#FF3333]">
+              <p className="mt-6 border border-[#E5C158]/40 bg-[#E5C158]/10 p-4 font-mono text-xs text-[#E5C158]">
                 {open.error_message}
               </p>
             )}
@@ -390,7 +390,7 @@ export function AdminRedesignView({
                           !draftBody.trim() ||
                           busy === `redesign-save-${open.id}`
                         }
-                        className="bg-[#FF3333] px-4 py-2.5 font-mono text-[11px] font-bold tracking-widest text-black disabled:opacity-40"
+                        className="bg-[#E5C158] px-4 py-2.5 font-mono text-[11px] font-bold tracking-widest text-black disabled:opacity-40"
                       >
                         SAVE DRAFT
                       </button>
@@ -456,7 +456,7 @@ export function AdminRedesignView({
                               ? "Add a recipient address first"
                               : undefined
                         }
-                        className="flex items-center gap-1.5 bg-[#FF3333] px-4 py-2 font-mono text-[11px] font-bold tracking-widest text-black disabled:opacity-40"
+                        className="flex items-center gap-1.5 bg-[#E5C158] px-4 py-2 font-mono text-[11px] font-bold tracking-widest text-black disabled:opacity-40"
                       >
                         {open.sent_at ? (
                           "PITCH SENT"
@@ -481,12 +481,12 @@ export function AdminRedesignView({
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border border-white/10 p-4">
                 <span className="flex items-center gap-2 text-xs text-white/75">
                   <Check className="size-3.5 text-emerald-400" />
-                  In the Lead Pipeline as <span className="text-[#DFBA73]">{open.host}</span>
+                  In the Lead Pipeline as <span className="text-[#E5C158]">{open.host}</span>
                 </span>
                 <button
                   type="button"
                   onClick={onOpenLeadPipeline}
-                  className="font-mono text-[11px] tracking-widest text-[#DFBA73] hover:text-white"
+                  className="font-mono text-[11px] tracking-widest text-[#E5C158] hover:text-white"
                 >
                   OPEN PIPELINE →
                 </button>
@@ -514,7 +514,7 @@ export function AdminRedesignView({
                   onDelete(open.id);
                   closeDrawer();
                 }}
-                className="ml-auto border border-[#FF3333]/40 px-4 py-2.5 font-mono text-[11px] tracking-widest text-[#FF3333] hover:bg-[#FF3333]/10"
+                className="ml-auto border border-[#E5C158]/40 px-4 py-2.5 font-mono text-[11px] tracking-widest text-[#E5C158] hover:bg-[#E5C158]/10"
               >
                 DELETE
               </button>

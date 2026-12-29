@@ -69,16 +69,14 @@ export function LeadDetailDrawer({ lead, onClose }: Props) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 260, damping: 30 }}
-            className="fixed right-0 top-0 z-[95] flex h-full w-full max-w-xl flex-col border-l border-white/10 bg-[#030014]"
+            className="fixed right-0 top-0 z-[95] flex h-full w-full max-w-xl flex-col border-l border-white/10 bg-[#0B0A08]"
           >
             <header className="flex items-start justify-between gap-4 border-b border-white/10 p-5">
               <div className="min-w-0">
-                <span className="font-mono text-[10px] tracking-widest text-[#FF3333]">
+                <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
                   LEAD DETAIL
                 </span>
-                <h2 className="truncate font-display text-2xl uppercase text-white">
-                  {lead.full_name}
-                </h2>
+                <h2 className="truncate font-display text-2xl text-white">{lead.full_name}</h2>
                 <p className="mt-1 font-mono text-[11px] text-white/50">
                   {[lead.email, lead.phone, lead.company_name].filter(Boolean).join(" · ") || "—"}
                 </p>
@@ -87,7 +85,7 @@ export function LeadDetailDrawer({ lead, onClose }: Props) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close lead detail"
-                className="border border-white/15 p-2 text-white/60 transition-colors hover:border-[#FF3333] hover:text-[#FF3333]"
+                className="border border-white/15 p-2 text-white/60 transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
               >
                 <X className="size-4" />
               </button>
@@ -156,14 +154,14 @@ export function LeadDetailDrawer({ lead, onClose }: Props) {
                           </span>
                           <span
                             className={`font-mono text-[9px] tracking-widest ${
-                              log.ok ? "text-emerald-300" : "text-[#FF3333]"
+                              log.ok ? "text-emerald-300" : "text-[#E5C158]"
                             }`}
                           >
                             {log.ok ? "OK" : "FAILED"} · {stamp(log.created_at)}
                           </span>
                         </div>
                         {log.error_message && (
-                          <p className="mt-1 font-mono text-[11px] text-[#FF3333]">
+                          <p className="mt-1 font-mono text-[11px] text-[#E5C158]">
                             {log.error_message}
                           </p>
                         )}

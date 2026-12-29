@@ -56,7 +56,7 @@ export function AdminAutopilotView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border border-white/10 bg-white/[0.02] p-4">
         <div className="flex items-start gap-3">
-          <Bot className="mt-0.5 size-5 text-[#FF3333]" />
+          <Bot className="mt-0.5 size-5 text-[#E5C158]" />
           <div>
             <p className="font-mono text-[10px] tracking-widest text-white/40">
               FOLLOW-UP AUTOPILOT
@@ -67,7 +67,7 @@ export function AdminAutopilotView({
               written
             </p>
             {state?.job?.paused_reason ? (
-              <p className="mt-1 font-mono text-[10px] text-[#FF3333]">{state.job.paused_reason}</p>
+              <p className="mt-1 font-mono text-[10px] text-[#E5C158]">{state.job.paused_reason}</p>
             ) : null}
             {state?.job?.last_error ? (
               <p className="mt-1 font-mono text-[10px] text-yellow-400/80">
@@ -103,7 +103,7 @@ export function AdminAutopilotView({
             onClick={() => setTab(key)}
             className={`px-3 py-1.5 font-mono text-[10px] tracking-widest transition-colors ${
               tab === key
-                ? "bg-[#FF3333] font-bold text-black"
+                ? "bg-[#E5C158] font-bold text-black"
                 : "border border-white/10 text-white/60 hover:border-white/30 hover:text-white"
             }`}
           >
@@ -129,7 +129,7 @@ export function AdminAutopilotView({
               <article key={draft.id} className="border border-white/10 bg-white/[0.02] p-4">
                 <header className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[10px] tracking-widest text-[#FF3333]">
+                    <p className="font-mono text-[10px] tracking-widest text-[#E5C158]">
                       {playbookLabel(draft.playbook).toUpperCase()}
                     </p>
                     <p className="mt-1 text-sm text-white">
@@ -151,14 +151,14 @@ export function AdminAutopilotView({
                     <input
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      className="w-full border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#FF3333]"
+                      className="w-full border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#E5C158]"
                       aria-label="Subject"
                     />
                     <textarea
                       value={body}
                       onChange={(e) => setBody(e.target.value)}
                       rows={8}
-                      className="w-full border border-white/15 bg-black/40 px-3 py-2 text-sm leading-relaxed text-white/90 outline-none focus:border-[#FF3333]"
+                      className="w-full border border-white/15 bg-black/40 px-3 py-2 text-sm leading-relaxed text-white/90 outline-none focus:border-[#E5C158]"
                       aria-label="Body"
                     />
                   </div>
@@ -177,7 +177,7 @@ export function AdminAutopilotView({
                 )}
 
                 {draft.error_message ? (
-                  <p className="mt-3 font-mono text-[10px] text-[#FF3333]">{draft.error_message}</p>
+                  <p className="mt-3 font-mono text-[10px] text-[#E5C158]">{draft.error_message}</p>
                 ) : null}
 
                 <footer className="mt-4 flex flex-wrap gap-2">
@@ -206,7 +206,7 @@ export function AdminAutopilotView({
                         <button
                           onClick={() => void onApprove(draft.id)}
                           disabled={busy === draft.id}
-                          className="flex items-center gap-2 bg-[#FF3333] px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest text-black disabled:opacity-40"
+                          className="flex items-center gap-2 bg-[#E5C158] px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest text-black disabled:opacity-40"
                         >
                           <Send className="size-3" /> APPROVE & SEND
                         </button>

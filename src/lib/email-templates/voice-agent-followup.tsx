@@ -65,12 +65,12 @@ const container = {
 const kicker = {
   fontSize: "11px",
   letterSpacing: "3px",
-  color: "#DFBA73",
+  color: "#E5C158",
   margin: "0 0 8px",
   fontWeight: "bold",
 };
 const headingStyle = { fontSize: "26px", margin: "0 0 16px", color: "#ffffff", fontWeight: "bold" };
 const text = { fontSize: "14px", lineHeight: "22px", color: "#e5e7eb" };
 const hr = { borderColor: "rgba(255, 255, 255, 0.1)", margin: "24px 0" };
-const link = { color: "#E51924", textDecoration: "underline", fontWeight: "bold" };
+const link = { color: "#C9A23F", textDecoration: "underline", fontWeight: "bold" };
 const footer = { fontSize: "11px", color: "#9ca3af" };

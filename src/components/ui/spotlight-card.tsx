@@ -31,8 +31,8 @@ export function SpotlightCard({
       className={cn(
         "group relative border transition-[border-color,box-shadow] duration-300",
         featured
-          ? "border-[#FF3333] hover:border-[#FF3333] hover:shadow-[0_0_32px_rgba(255,51,51,0.16)]"
-          : "border-white/10 hover:border-[#DFBA73]/50",
+          ? "border-[#E5C158] hover:border-[#E5C158] hover:shadow-[0_0_32px_rgba(229, 193, 88,0.16)]"
+          : "border-white/10 hover:border-[#E5C158]/50",
         className,
       )}
     >

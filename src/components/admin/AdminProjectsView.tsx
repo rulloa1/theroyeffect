@@ -129,7 +129,7 @@ export function AdminProjectsView({
 
       {filteredOrders.length === 0 ? (
         <div className={emptyState}>
-          <p className="font-display text-[22px] uppercase text-white/70">Nothing here</p>
+          <p className="font-display text-[22px] text-white/70">Nothing here</p>
           <p className="mt-2 font-mono text-[11px] text-white/40">
             No commissions match this view.
           </p>
@@ -146,16 +146,14 @@ export function AdminProjectsView({
               key={order.id}
               className={`p-[22px] ${
                 isDepositPending
-                  ? "border border-[#FF3333]/45 bg-[#FF3333]/[0.05]"
+                  ? "border border-[#E5C158]/45 bg-[#E5C158]/[0.05]"
                   : `${panel} transition-colors hover:border-white/20`
               }`}
             >
               <div className="flex flex-wrap items-start gap-4">
                 <div className="min-w-0 flex-[1_1_260px]">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="text-[22px] uppercase text-white">
-                      {order.customer_name || "Client"}
-                    </h3>
+                    <h3 className="text-[22px] text-white">{order.customer_name || "Client"}</h3>
                     {isDepositPending ? (
                       <span className={flagUrgent}>NEEDS YOU</span>
                     ) : order.stripe_subscription_id ? (
@@ -214,7 +212,7 @@ export function AdminProjectsView({
 
                   <div className="mt-3.5 h-[3px] w-full bg-white/10">
                     <div
-                      className={`h-full ${complete ? "bg-emerald-400" : "bg-[#FF3333]"}`}
+                      className={`h-full ${complete ? "bg-emerald-400" : "bg-[#E5C158]"}`}
                       style={{ width: `${progress}%` }}
                     />
                   </div>

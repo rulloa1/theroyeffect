@@ -18,7 +18,7 @@ export function DrawUnderline({ className = "" }: { className?: string }) {
       <motion.path
         d="M3 14 C 60 5, 125 3, 185 9 S 268 17, 297 6"
         fill="none"
-        stroke="#FF3333"
+        stroke="#E5C158"
         strokeWidth={3}
         strokeLinecap="round"
         vectorEffect="non-scaling-stroke"

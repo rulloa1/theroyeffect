@@ -93,16 +93,16 @@ function AccountPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#030014] px-5 py-16 md:px-10">
+    <main className="min-h-screen bg-[#0B0A08] px-5 py-16 md:px-10">
       <Toaster />
       <div className="mx-auto max-w-5xl">
         <Logo variant="compact" size="md" href="/" className="mb-6" />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-[10px] tracking-widest text-[#FF3333]">
+            <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
               CLIENT ACCOUNT
             </span>
-            <h1 className="mt-3 font-display text-3xl uppercase leading-[0.9] text-white sm:text-5xl md:text-6xl">
+            <h1 className="mt-3 font-display text-3xl leading-[0.9] text-white sm:text-5xl md:text-6xl">
               {data?.fullName ? data.fullName.split(" ")[0] : "YOUR"} DASHBOARD
             </h1>
             <p className="mt-2 font-mono text-xs text-white/40">{data?.email ?? user?.email}</p>
@@ -110,7 +110,7 @@ function AccountPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/"
-              className="border border-white/15 px-4 py-2.5 font-mono text-[11px] tracking-widest text-white transition-colors hover:border-[#FF3333] hover:text-[#FF3333]"
+              className="border border-white/15 px-4 py-2.5 font-mono text-[11px] tracking-widest text-white transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
             >
               BACK TO SITE
             </Link>
@@ -118,7 +118,7 @@ function AccountPage() {
               type="button"
               onClick={openPortal}
               disabled={portalBusy}
-              className="bg-[#FF3333] px-4 py-2.5 font-mono text-[11px] tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="bg-[#E5C158] px-4 py-2.5 font-mono text-[11px] tracking-widest text-black transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {portalBusy ? "OPENING…" : "MANAGE BILLING"}
             </button>
@@ -138,7 +138,7 @@ function AccountPage() {
 
         <Link
           to="/portal"
-          className="mt-6 mr-3 inline-block border border-white/20 px-4 py-2 font-mono text-[11px] tracking-widest text-white transition-colors hover:border-[#FF3333] hover:text-[#FF3333]"
+          className="mt-6 mr-3 inline-block border border-white/20 px-4 py-2 font-mono text-[11px] tracking-widest text-white transition-colors hover:border-[#E5C158] hover:text-[#E5C158]"
         >
           CLIENT PORTAL →
         </Link>
@@ -146,7 +146,7 @@ function AccountPage() {
         {data?.isAdmin && (
           <Link
             to="/admin"
-            className="mt-6 inline-block border border-[#FF3333]/50 px-4 py-2 font-mono text-[11px] tracking-widest text-[#FF3333]"
+            className="mt-6 inline-block border border-[#E5C158]/50 px-4 py-2 font-mono text-[11px] tracking-widest text-[#E5C158]"
           >
             OPEN STUDIO ADMIN →
           </Link>
@@ -157,8 +157,8 @@ function AccountPage() {
         )}
 
         {isError && (
-          <div className="mt-12 border border-[#FF3333]/40 bg-[#FF3333]/5 p-6">
-            <p className="font-mono text-xs tracking-widest text-[#FF3333]">
+          <div className="mt-12 border border-[#E5C158]/40 bg-[#E5C158]/5 p-6">
+            <p className="font-mono text-xs tracking-widest text-[#E5C158]">
               COULDN'T LOAD YOUR ACCOUNT
             </p>
             <p className="mt-2 text-sm text-white/60">
@@ -205,7 +205,7 @@ function AccountPage() {
                 return (
                   <section className="border border-white/10 bg-white/[0.02] p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs tracking-widest text-[#FF3333]">
+                      <span className="font-mono text-xs tracking-widest text-[#E5C158]">
                         PROJECT WORKFLOW STATUS
                       </span>
                       <span className="font-mono text-[11px] text-white/40">
@@ -230,18 +230,16 @@ function AccountPage() {
                             key={step.label}
                             className={`flex flex-col border p-3 ${
                               isDone
-                                ? "border-[#FF3333] bg-[#FF3333]/10 text-white"
+                                ? "border-[#E5C158] bg-[#E5C158]/10 text-black"
                                 : isCurrent
                                   ? "border-white/40 bg-white/[0.04] text-white"
                                   : "border-white/10 text-white/30"
                             }`}
                           >
-                            <span className="font-mono text-[10px] tracking-widest text-[#FF3333]">
+                            <span className="font-mono text-[10px] tracking-widest text-[#E5C158]">
                               {isDone ? "✓ COMPLETE" : isCurrent ? "▶ ACTIVE" : "QUEUED"}
                             </span>
-                            <span className="mt-1 font-display text-xs uppercase">
-                              {step.label}
-                            </span>
+                            <span className="mt-1 font-display text-xs ">{step.label}</span>
                           </div>
                         );
                       })}
@@ -251,7 +249,7 @@ function AccountPage() {
                       <div className="mt-6 border-t border-white/10 pt-4 space-y-3">
                         {latestBrief.project_notes && (
                           <div>
-                            <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF3333]">
+                            <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5C158]">
                               STUDIO DIRECTION NOTE
                             </span>
                             <p className="mt-1 font-mono text-xs text-white/80 whitespace-pre-wrap leading-relaxed">
@@ -261,7 +259,7 @@ function AccountPage() {
                         )}
                         {latestBrief.project_links && (
                           <div>
-                            <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF3333]">
+                            <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5C158]">
                               PROTOTYPE &amp; STAGING LINKS
                             </span>
                             <div className="mt-1 flex flex-wrap gap-2">
@@ -277,7 +275,7 @@ function AccountPage() {
                                       href={trimmed}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="inline-flex items-center gap-1.5 border border-[#FF3333]/40 bg-[#FF3333]/10 px-3 py-1.5 font-mono text-xs text-[#FF3333] transition-colors hover:bg-[#FF3333] hover:text-black"
+                                      className="inline-flex items-center gap-1.5 border border-[#E5C158]/40 bg-[#E5C158]/10 px-3 py-1.5 font-mono text-xs text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
                                     >
                                       {trimmed} ↗
                                     </a>
@@ -304,7 +302,7 @@ function AccountPage() {
                   </p>
                   <Link
                     to="/brief"
-                    className="mt-4 inline-flex items-center gap-2 bg-[#FF3333] px-5 py-2.5 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90"
+                    className="mt-4 inline-flex items-center gap-2 bg-[#E5C158] px-5 py-2.5 font-mono text-xs tracking-widest text-black transition-opacity hover:opacity-90"
                   >
                     START YOUR PROJECT BRIEF →
                   </Link>
@@ -313,9 +311,7 @@ function AccountPage() {
                 data.briefs.map((brief) => (
                   <Row key={brief.id}>
                     <div>
-                      <p className="font-display text-lg uppercase text-white">
-                        {brief.project_type}
-                      </p>
+                      <p className="font-display text-lg text-white">{brief.project_type}</p>
                       {brief.goals && (
                         <p className="mt-1 max-w-md font-mono text-xs text-white/50 line-clamp-1">
                           {brief.goals}
@@ -331,7 +327,7 @@ function AccountPage() {
                           href={brief.pdf_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="border border-[#FF3333]/40 bg-[#FF3333]/10 px-4 py-2 font-mono text-[11px] tracking-widest text-[#FF3333] transition-colors hover:bg-[#FF3333] hover:text-black"
+                          className="border border-[#E5C158]/40 bg-[#E5C158]/10 px-4 py-2 font-mono text-[11px] tracking-widest text-[#E5C158] transition-colors hover:bg-[#E5C158] hover:text-black"
                         >
                           DOWNLOAD BRIEF PDF ↓
                         </a>
@@ -351,9 +347,7 @@ function AccountPage() {
                 data.subscriptions.map((sub) => (
                   <Row key={sub.id}>
                     <div>
-                      <p className="font-display text-lg uppercase text-white">
-                        {sub.product_name}
-                      </p>
+                      <p className="font-display text-lg text-white">{sub.product_name}</p>
                       <p className="mt-1 font-mono text-[11px] text-white/40">
                         {sub.cancel_at_period_end
                           ? `Ends ${date(sub.current_period_end)}`
@@ -386,9 +380,7 @@ function AccountPage() {
                 data.orders.map((order) => (
                   <Row key={order.id}>
                     <div>
-                      <p className="font-display text-lg uppercase text-white">
-                        {order.product_name}
-                      </p>
+                      <p className="font-display text-lg text-white">{order.product_name}</p>
                       <p className="mt-1 font-mono text-[11px] text-white/40">
                         {date(order.created_at)} · {money(order.amount_total, order.currency)}
                         {order.amount_refunded > 0
@@ -400,7 +392,7 @@ function AccountPage() {
                           href={order.balance_invoice_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-2 inline-block font-mono text-[11px] tracking-widest text-[#FF3333] underline"
+                          className="mt-2 inline-block font-mono text-[11px] tracking-widest text-[#E5C158] underline"
                         >
                           PAY REMAINING {money(order.balance_due_cents, order.currency)} →
                         </a>
@@ -445,7 +437,7 @@ function AccountPage() {
                           href={inv.hosted_invoice_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="font-mono text-[11px] tracking-widest text-[#FF3333] underline"
+                          className="font-mono text-[11px] tracking-widest text-[#E5C158] underline"
                         >
                           VIEW
                         </a>
@@ -465,7 +457,7 @@ function AccountPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="font-mono text-xs tracking-widest text-[#FF3333]">{title}</h2>
+      <h2 className="font-mono text-xs tracking-widest text-[#E5C158]">{title}</h2>
       <div className="mt-4 space-y-3">{children}</div>
     </section>
   );
@@ -486,7 +478,7 @@ function Empty({ children }: { children: React.ReactNode }) {
 function Badge({ children, tone }: { children: React.ReactNode; tone: "good" | "warn" | "muted" }) {
   const cls =
     tone === "good"
-      ? "border-[#FF3333]/60 text-[#FF3333]"
+      ? "border-[#E5C158]/60 text-[#E5C158]"
       : tone === "warn"
         ? "border-amber-400/60 text-amber-300"
         : "border-white/20 text-white/50";

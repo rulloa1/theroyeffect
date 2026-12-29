@@ -32,12 +32,13 @@
   --color-drawer: var(--drawer);
   --color-energy: var(--energy);
   --font-display:
-    "Space Grotesk Variable", "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
-  --font-sans: "Archivo Variable", "Archivo", "Archivo Fallback", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", "SFMono-Regular", Consolas, monospace;
+    "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope Variable", "Manrope", "Archivo Fallback", system-ui, sans-serif;
+  --font-mono: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", "IBM Plex Mono Fallback", "SFMono-Regular", Consolas, monospace;
   --font-portfolio:
-    "Space Grotesk Variable", "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
-  --font-portfolio-body: "Archivo Variable", "Archivo", "Archivo Fallback", system-ui, sans-serif;
+    "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-portfolio-body: "Manrope Variable", "Manrope", "Archivo Fallback", system-ui, sans-serif;
   --default-transition-duration: 160ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -47,6 +48,42 @@
    Self-hosting removes the Google Fonts round trip; the fallback faces keep
    the swap from re-wrapping headlines (CLS).
    --------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Cormorant Garamond Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @font-face {
   font-family: "Space Grotesk Variable";
   font-style: normal;
@@ -154,24 +191,28 @@
 }
 
 :root {
-  --ground: #0a0a0a;
-  --ground-sunk: #060606;
-  --ground-raised: #121212;
-  --ink: #f2eee6;
+  --ground: #0b0a08;
+  --ground-sunk: #070605;
+  --ground-raised: #15120d;
+  --ink: #f3ede0;
   --ink-muted: rgb(242 238 230 / 0.74);
   --ink-faint: rgb(242 238 230 / 0.65);
   --line: rgb(242 238 230 / 0.14);
-  --gold: #dfba73;
-  --furnace: #ff3333;
+  --gold: #e5c158;
+  --gold-deep: #9e7618;
+  --gold-light: #fff0be;
+  --gradient-gold: linear-gradient(135deg, #9e7618 0%, #e5c158 35%, #fff0be 70%, #aa7a1e 100%);
+  --gradient-veil: radial-gradient(ellipse at 50% -10%, rgb(229 193 88 / 0.16) 0%, transparent 60%);
+  --furnace: #e5c158;
   --type-display: clamp(2.75rem, 7vw, 5.25rem);
   --type-h2: clamp(2.25rem, 5vw, 4rem);
   --type-h3: clamp(1.5rem, 2.2vw, 2.25rem);
   --type-lead: clamp(1.05rem, 1.3vw, 1.25rem);
   --section-y: clamp(3.5rem, 5.5vw, 6.5rem);
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --veil-raised: rgb(18 18 18 / 0.78);
-  --veil-ground: rgb(10 10 10 / 0.62);
-  --veil-hero: rgb(18 18 18 / 0.45);
+  --veil-raised: rgb(21 18 13 / 0.78);
+  --veil-ground: rgb(11 10 8 / 0.62);
+  --veil-hero: rgb(21 18 13 / 0.45);
   --ease-refine: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-press: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -180,28 +221,28 @@
   --dur-state: 800ms;
   --stagger: 70ms;
   --radius: 0.25rem;
-  --background: #0a0a0a;
+  --background: #0b0a08;
   --foreground: var(--ink);
-  --card: #121212;
+  --card: #15120d;
   --card-foreground: var(--ink);
-  --popover: #171717;
+  --popover: #1a1611;
   --popover-foreground: var(--ink);
-  --primary: #ff3333;
-  --primary-foreground: #0a0a0a;
-  --secondary: #1f1f1f;
+  --primary: #e5c158;
+  --primary-foreground: #0b0a08;
+  --secondary: #221d15;
   --secondary-foreground: var(--ink);
-  --muted: #171717;
+  --muted: #1a1611;
   --muted-foreground: rgb(242 238 230 / 0.65);
-  --accent: #ff3333;
-  --accent-foreground: #0a0a0a;
+  --accent: #e5c158;
+  --accent-foreground: #0b0a08;
   --destructive: #ff4d4d;
   --destructive-foreground: #ffffff;
-  --border: rgb(242 238 230 / 0.12);
+  --border: rgb(229 193 88 / 0.16);
   --input: rgb(242 238 230 / 0.16);
-  --ring: #dfba73;
-  --acid: #ff3333;
-  --drawer: #171717;
-  --energy: #dfba73;
+  --ring: #e5c158;
+  --acid: #e5c158;
+  --drawer: #1a1611;
+  --energy: #e5c158;
 }
 
 @layer base {
@@ -235,6 +276,12 @@
     letter-spacing: -0.02em;
   }
 
+  pre,
+  code,
+  kbd {
+    font-family: var(--font-code);
+  }
+
   ::selection {
     background: var(--furnace);
     color: #000000;
@@ -248,7 +295,7 @@
    against the near-black ground, plus the grid backdrop below.
    --------------------------------------------------------------------------- */
 .signal-root :focus-visible {
-  outline: 2px solid #dfba73;
+  outline: 2px solid #e5c158;
   outline-offset: 3px;
 }
 
@@ -258,8 +305,8 @@
   inset: auto 0 0 0;
   height: min(60vh, 420px);
   background-image:
-    linear-gradient(rgba(255, 51, 51, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 51, 51, 0.14) 1px, transparent 1px);
+    linear-gradient(rgba(229, 193, 88, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229, 193, 88, 0.14) 1px, transparent 1px);
   background-size: 72px 72px;
   transform: perspective(640px) rotateX(64deg) scale(1.8);
   transform-origin: 50% 100%;
@@ -366,7 +413,7 @@
   background-color: var(--ground);
   background-image:
     linear-gradient(rgba(223, 186, 115, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 51, 51, 0.03) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(229, 193, 88, 0.03) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 

@@ -55,7 +55,7 @@ function PricingPage() {
         <KineticHeading
           text="What it costs to work together"
           triggerOnMount
-          className="mt-3 font-display text-4xl uppercase leading-[0.95] text-[var(--ink)] md:text-6xl"
+          className="mt-3 font-display text-4xl leading-[0.95] text-[var(--ink)] md:text-6xl"
         />
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           Fixed starting points for brand, web design, full design-and-build and ongoing retainers.

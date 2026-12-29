@@ -28,12 +28,12 @@ function ProjectShot({ project }: { project: RealProject }) {
         ) : (
           <div
             aria-hidden="true"
-            className="absolute inset-0 flex flex-col justify-end gap-2 bg-[radial-gradient(120%_90%_at_0%_0%,rgba(255,51,51,0.18),transparent_60%),linear-gradient(145deg,#141414,#060606)] p-6"
+            className="absolute inset-0 flex flex-col justify-end gap-2 bg-[radial-gradient(120%_90%_at_0%_0%,rgba(229, 193, 88,0.18),transparent_60%),linear-gradient(145deg,#141414,#060606)] p-6"
           >
-            <span className="font-display text-3xl uppercase leading-[0.95] text-white md:text-4xl">
+            <span className="font-display text-3xl leading-[0.95] text-white md:text-4xl">
               {project.name}
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#DFBA73]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5C158]">
               {project.label}
             </span>
           </div>
@@ -54,15 +54,14 @@ export function SelectedWork() {
               03 <b>/ Selected work</b>
             </p>
             <h2 id="work-title" className="home-display home-section-title mt-5">
-              Real builds.{" "}
-              <br />
+              Real builds. <br />
               Real businesses.
             </h2>
           </div>
           <div>
             <p className="home-section-lede">
-              Sites, platforms and AI systems I&apos;ve designed and shipped, from the first
-              sketch to the live product.
+              Sites, platforms and AI systems I&apos;ve designed and shipped, from the first sketch
+              to the live product.
             </p>
             <Link
               to="/work"
@@ -81,22 +80,22 @@ export function SelectedWork() {
                 <Link
                   to="/work"
                   hash={project.slug}
-                  className="group flex h-full flex-col border border-white/10 bg-white/[0.02] p-3 transition-colors duration-300 hover:border-[#DFBA73]/60"
+                  className="group flex h-full flex-col border border-white/10 bg-white/[0.02] p-3 transition-colors duration-300 hover:border-[#E5C158]/60"
                 >
                   <div data-tilt-layer="">
                     <ProjectShot project={project} />
                   </div>
                   <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#DFBA73]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5C158]">
                       {project.index} · {project.label}
                     </p>
-                    <h3 className="mt-2 font-display text-2xl uppercase leading-tight text-white">
+                    <h3 className="mt-2 font-display text-2xl leading-tight text-white">
                       {project.name}
                     </h3>
                     <p className="mt-2 font-sans text-[15px] leading-relaxed text-white/75">
                       {project.story}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-5 font-mono text-xs uppercase tracking-[0.2em] text-white transition-colors group-hover:text-[#DFBA73]">
+                    <span className="mt-auto inline-flex items-center gap-2 pt-5 font-mono text-xs uppercase tracking-[0.2em] text-white transition-colors group-hover:text-[#E5C158]">
                       See the project <ArrowUpRight className="size-4" aria-hidden="true" />
                     </span>
                   </div>

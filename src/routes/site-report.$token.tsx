@@ -41,7 +41,7 @@ function ReportMessage({ title }: { title: string }) {
       className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center gap-6 px-6 text-center"
     >
       <Logo className="h-8 w-auto" />
-      <h1 className="text-2xl font-bold uppercase tracking-tight">{title}</h1>
+      <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
       <Link
         to="/audit"
         className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold uppercase text-primary-foreground"
@@ -77,7 +77,7 @@ function SiteReportPage() {
         <p className="mt-10 text-xs font-bold uppercase tracking-[0.3em] text-primary">
           Free website report
         </p>
-        <h1 className="mt-3 text-4xl font-black uppercase leading-[0.95] tracking-tight md:text-6xl">
+        <h1 className="mt-3 text-4xl font-black leading-[0.95] tracking-tight md:text-6xl">
           {report.businessName}
         </h1>
         <p className="mt-4 max-w-xl text-base text-muted-foreground">
@@ -105,7 +105,7 @@ function SiteReportPage() {
         </div>
 
         <section className="mt-12 space-y-4">
-          <h2 className="text-xl font-bold uppercase tracking-tight">What I found</h2>
+          <h2 className="text-xl font-bold tracking-tight">What I found</h2>
           {report.signals.length === 0 ? (
             <p className="flex items-start gap-3 rounded-xl border border-border p-5 text-muted-foreground">
               <Check className="mt-0.5 h-5 w-5 text-primary" />
@@ -135,7 +135,7 @@ function SiteReportPage() {
         </section>
 
         <section className="mt-14 rounded-2xl border border-primary/40 bg-primary/5 p-8">
-          <h2 className="text-2xl font-black uppercase tracking-tight">Want these fixed?</h2>
+          <h2 className="text-2xl font-black tracking-tight">Want these fixed?</h2>
           <p className="mt-3 max-w-xl text-muted-foreground">
             I design and build sites for Houston businesses — usually live within two to three
             weeks. Start with a free 5-minute video teardown where I walk through these findings and
