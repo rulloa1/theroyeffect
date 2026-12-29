@@ -88,7 +88,7 @@ const container = {
 const kicker = {
   fontSize: "11px",
   letterSpacing: "3px",
-  color: "#E5C158",
+  color: "#ff5647",
   margin: "0 0 8px",
   fontWeight: "bold",
 };

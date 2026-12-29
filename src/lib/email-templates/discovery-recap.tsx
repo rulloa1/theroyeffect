@@ -126,12 +126,12 @@ const container = {
   padding: "36px 32px",
   maxWidth: "560px",
   border: "1px solid rgba(255, 255, 255, 0.08)",
-  borderTop: "2px solid #E5C158",
+  borderTop: "2px solid #ff5647",
 };
 const kicker = {
   fontSize: "11px",
   letterSpacing: "3px",
-  color: "#E5C158",
+  color: "#ff5647",
   margin: "0 0 8px",
   fontWeight: "bold",
 };
@@ -147,8 +147,8 @@ const label = {
 };
 const item_ = { fontSize: "13px", lineHeight: "20px", color: "#e5e7eb", margin: "0 0 4px" };
 const button = {
-  backgroundColor: "#C9A23F",
-  color: "#ffffff",
+  backgroundColor: "#ff5647",
+  color: "#1b1c1f",
   fontSize: "13px",
   letterSpacing: "1px",
   padding: "14px 28px",
