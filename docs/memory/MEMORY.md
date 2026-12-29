@@ -18,7 +18,7 @@ fact needs rich structure (a table, a Why, several links).
 
 ## Project
 
-- [Brand Rules](project_brand_rules.md) — 2026-12-29 Brand rules: copy says I not we, no prices on the site, homepage colors are charcoal/red/warm white, other pages black and gold.
+- [Brand Rules](project_brand_rules.md) — 2026-12-29 Brand rules: copy says I not we, no prices on the site, and every page uses charcoal, red and warm white (black and gold is retired).
 - [Lovable Exit](project_lovable_exit.md) — 2026-12-29 The move off Lovable is done in code but not live; the domain, scheduled jobs and final disconnect were still pending on 2026-12-29.
 - [Brain Runs Commonjs](project_brain_runs_commonjs.md) — 2026-09-15 The brain engine is vendored at rubric-second-brain/ and runs CommonJS via its own package.json, because th...
 - [Scheduled Jobs](project_scheduled_jobs.md) — 2026-12-29 Five pg_cron jobs exist in the new Supabase database, all switched off as of 2026-12-29 until go-live.
