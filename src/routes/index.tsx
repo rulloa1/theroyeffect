@@ -1,21 +1,19 @@
+import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 // Split by concern to stay under the 500-line file limit; link order preserves the cascade.
-import homeBaseCss from "@/components/home/home-base.css?url";
-import homeExperienceCss from "@/components/home/home-experience.css?url";
-import homeExperienceMotionCss from "@/components/home/home-experience-motion.css?url";
-import homeSectionsCss from "@/components/home/home-sections.css?url";
+import cxBaseCss from "@/components/cx/cx-base.css?url";
+import cxScenesCss from "@/components/cx/cx-scenes.css?url";
+import cxVisualsCss from "@/components/cx/cx-visuals.css?url";
+import antonLatin from "@fontsource/anton/files/anton-latin-400-normal.woff2?url";
 import { SITE_URL } from "@/lib/site";
 import { MEDIA } from "@/assets/media";
-import { HomeNav } from "@/components/home/HomeNav";
-import { CustomCursor } from "@/components/home/CustomCursor";
-import { HomeHero } from "@/components/home/HomeHero";
-import { EmblemScroll } from "@/components/home/sections/EmblemScroll";
-import { Services } from "@/components/home/sections/Services";
-import { EffectProcess } from "@/components/home/sections/EffectProcess";
-import { SelectedWork } from "@/components/home/sections/SelectedWork";
-import { WhyEcosystem } from "@/components/home/sections/WhyEcosystem";
-import { Founder } from "@/components/home/sections/Founder";
-import { FinalCTA } from "@/components/home/sections/FinalCTA";
+import { CxNav } from "@/components/cx/CxNav";
+import { ArrivalScene } from "@/components/cx/ArrivalScene";
+import { CapabilitiesScene } from "@/components/cx/CapabilitiesScene";
+import { WorkScene } from "@/components/cx/WorkScene";
+import { PhilosophyScene } from "@/components/cx/PhilosophyScene";
+import { ProcessScene } from "@/components/cx/ProcessScene";
+import { ImpactScene } from "@/components/cx/ImpactScene";
 
 const OG_IMAGE = `${SITE_URL}${MEDIA.ogPreview}`;
 const TITLE = "The Roy Effect — Websites, AI & Automation | Stand Out Online";
@@ -36,18 +34,24 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE },
-      { name: "theme-color", content: "#050505" },
+      { name: "theme-color", content: "#0d0d0f" },
     ],
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
-      { rel: "stylesheet", href: homeBaseCss },
-      { rel: "stylesheet", href: homeExperienceCss },
-      { rel: "stylesheet", href: homeExperienceMotionCss },
-      { rel: "stylesheet", href: homeSectionsCss },
+      { rel: "stylesheet", href: cxBaseCss },
+      { rel: "stylesheet", href: cxScenesCss },
+      { rel: "stylesheet", href: cxVisualsCss },
+      {
+        rel: "preload",
+        as: "font",
+        href: antonLatin,
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       {
         rel: "preload",
         as: "image",
-        href: "/brand/roy-seal-gold.webp",
+        href: "/brand/roy-effect-emblem-512.webp",
         type: "image/webp",
       },
     ],
@@ -62,7 +66,7 @@ export const Route = createFileRoute("/")({
           slogan: "Stand Out Online",
           description: DESCRIPTION,
           url: SITE_URL,
-          logo: `${SITE_URL}/brand/roy-seal-gold.webp`,
+          logo: `${SITE_URL}/brand/roy-effect-emblem-512.webp`,
           email: "rory@theroyeffect.com",
           telephone: "+1-281-323-0450",
           founder: { "@type": "Person", name: "Rory Ulloa" },
@@ -90,20 +94,21 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const mainRef = useRef<HTMLElement>(null);
+  // Content is fully visible without JavaScript; motion-only hidden states switch on here.
+  useEffect(() => {
+    mainRef.current?.setAttribute("data-js", "");
+  }, []);
+
   return (
-    <main id="main" tabIndex={-1} className="home">
-      {/* First focusable element: keyboard users can bypass the pinned sequence. */}
-      <HomeNav />
-      <CustomCursor />
-      <HomeHero />
-      <div id="experience-end" aria-hidden="true" />
-      <EmblemScroll />
-      <Services />
-      <EffectProcess />
-      <SelectedWork />
-      <WhyEcosystem />
-      <Founder />
-      <FinalCTA />
+    <main ref={mainRef} id="main" tabIndex={-1} className="cx">
+      <CxNav />
+      <ArrivalScene />
+      <CapabilitiesScene />
+      <WorkScene />
+      <PhilosophyScene />
+      <ProcessScene />
+      <ImpactScene />
     </main>
   );
 }

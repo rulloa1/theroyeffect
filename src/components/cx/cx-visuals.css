@@ -1,0 +1,581 @@
+/* Capability visuals (scene 2). Every element's resting state is its final,
+   readable state, so they still look composed with motion turned off. Loops
+   run only while their panel is `.is-active`. */
+
+.vx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--cx-line);
+  background:
+    radial-gradient(ellipse at 70% 10%, rgb(224 18 26 / 0.14), transparent 60%),
+    linear-gradient(160deg, #19191e, #0e0e11);
+  box-shadow:
+    0 50px 100px -40px rgb(0 0 0 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
+  container-type: inline-size;
+}
+.vx * {
+  animation-play-state: paused !important;
+}
+.is-active .vx * {
+  animation-play-state: running !important;
+}
+
+/* ---- Web development ------------------------------------------------------------ */
+.vx-web-browser {
+  position: absolute;
+  left: 6%;
+  top: 8%;
+  width: 72%;
+  height: 72%;
+  border-radius: 12px;
+  border: 1px solid var(--cx-line);
+  background: #111114;
+  overflow: hidden;
+}
+.vx-web-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 11%;
+  min-height: 22px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--cx-line);
+}
+.vx-web-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(244 239 230 / 0.25);
+}
+.vx-web-bar i:first-child {
+  background: var(--cx-red);
+}
+.vx-web-url {
+  flex: 1;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--cx-char-3);
+  font-family: var(--cx-mono);
+  font-size: max(8px, 2cqw);
+  color: var(--cx-faint);
+}
+.vx-web-page {
+  position: relative;
+  height: 89%;
+}
+.vx-web-block {
+  position: absolute;
+  border-radius: 6px;
+  background: var(--cx-char-3);
+  border: 1px solid var(--cx-line);
+  animation: vx-assemble 5s var(--cx-ease) infinite;
+}
+.vx-web-hero {
+  left: 7%;
+  top: 9%;
+  width: 86%;
+  height: 34%;
+  background: linear-gradient(120deg, var(--cx-red-deep), var(--cx-red) 70%, #ff6b70);
+  --dx: 0;
+  --dy: -40px;
+}
+.vx-web-a,
+.vx-web-b,
+.vx-web-c {
+  top: 50%;
+  width: 26%;
+  height: 26%;
+}
+.vx-web-a {
+  left: 7%;
+  --dx: -50px;
+  --dy: 20px;
+  animation-delay: 0.2s;
+}
+.vx-web-b {
+  left: 37%;
+  --dx: 0;
+  --dy: 50px;
+  animation-delay: 0.35s;
+}
+.vx-web-c {
+  left: 67%;
+  --dx: 50px;
+  --dy: 20px;
+  animation-delay: 0.5s;
+}
+.vx-web-cta {
+  left: 7%;
+  top: 82%;
+  width: 24%;
+  height: 9%;
+  border-radius: 999px;
+  background: var(--cx-red);
+  --dx: 0;
+  --dy: 30px;
+  animation-delay: 0.65s;
+}
+.vx-web-code {
+  position: absolute;
+  right: 5%;
+  bottom: 7%;
+  width: 56%;
+  margin: 0;
+  padding: 3.2cqw 3.6cqw;
+  display: grid;
+  gap: 1.3cqw;
+  border-radius: 10px;
+  border: 1px solid var(--cx-line);
+  background: rgb(8 8 10 / 0.94);
+  box-shadow: 0 24px 50px -20px #000;
+  font-family: var(--cx-mono);
+  font-size: max(8px, 2.2cqw);
+  color: var(--cx-dim);
+}
+.vx-web-code span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  animation: vx-type 5s steps(28) infinite;
+}
+.vx-web-code span:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.vx-web-code span:nth-child(3) {
+  animation-delay: 1.2s;
+  color: #ff8a8f;
+}
+.vx-web-code span:nth-child(4) {
+  animation-delay: 1.8s;
+}
+
+@keyframes vx-assemble {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.92);
+  }
+  16%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes vx-type {
+  0% {
+    width: 0;
+  }
+  30%,
+  100% {
+    width: 100%;
+  }
+}
+
+/* ---- Immersive 3D ---------------------------------------------------------------- */
+.vx-3d-floor {
+  position: absolute;
+  left: -50%;
+  bottom: -4%;
+  width: 200%;
+  height: 62%;
+  background-image:
+    linear-gradient(rgb(224 18 26 / 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(224 18 26 / 0.4) 1px, transparent 1px);
+  background-size: 42px 42px;
+  transform: perspective(320px) rotateX(68deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+  animation: vx-floor 1.6s linear infinite;
+}
+.vx-3d-scene {
+  --s: 120px;
+  position: absolute;
+  inset: 0 0 18% 0;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
+}
+@container (max-width: 380px) {
+  .vx-3d-scene {
+    --s: 84px;
+  }
+}
+.vx-3d-cube {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+  transform: rotateX(-22deg) rotateY(35deg);
+  animation: vx-spin3d 14s linear infinite;
+}
+.vx-3d-face {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--cx-red);
+  background: rgb(224 18 26 / 0.07);
+  box-shadow: inset 0 0 30px rgb(224 18 26 / 0.3);
+}
+.vx-3d-face.f1 {
+  transform: translateZ(calc(var(--s) / 2));
+}
+.vx-3d-face.f2 {
+  transform: rotateY(180deg) translateZ(calc(var(--s) / 2));
+}
+.vx-3d-face.f3 {
+  transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+}
+.vx-3d-face.f4 {
+  transform: rotateY(-90deg) translateZ(calc(var(--s) / 2));
+}
+.vx-3d-face.f5 {
+  transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+  border-color: var(--cx-white);
+}
+.vx-3d-face.f6 {
+  transform: rotateX(-90deg) translateZ(calc(var(--s) / 2));
+}
+.vx-3d-orbit {
+  position: absolute;
+  width: calc(var(--s) * 2.6);
+  height: calc(var(--s) * 2.6);
+  border-radius: 50%;
+  border: 1px dashed rgb(244 239 230 / 0.3);
+  transform: rotateX(74deg);
+  animation: vx-orbit 10s linear infinite;
+}
+.vx-3d-orbit.o2 {
+  width: calc(var(--s) * 3.4);
+  height: calc(var(--s) * 3.4);
+  border-color: rgb(224 18 26 / 0.45);
+  transform: rotateX(74deg) rotateY(18deg);
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+@keyframes vx-floor {
+  to {
+    background-position: 0 42px;
+  }
+}
+@keyframes vx-spin3d {
+  from {
+    transform: rotateX(-22deg) rotateY(35deg);
+  }
+  to {
+    transform: rotateX(-22deg) rotateY(395deg);
+  }
+}
+@keyframes vx-orbit {
+  to {
+    rotate: 0 0 1 360deg;
+  }
+}
+
+/* ---- Creative production --------------------------------------------------------- */
+.vx-film-strip {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: flex;
+  gap: 2.4cqw;
+  width: max-content;
+  translate: 0 -50%;
+  animation: vx-film 14s linear infinite;
+}
+.vx-film-frame {
+  width: 46cqw;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  border: 1px solid var(--cx-line);
+  background: #222;
+}
+.vx-film-frame.s0 {
+  background: radial-gradient(circle at 30% 40%, #ff6b70, var(--cx-red) 30%, #1a0204 75%);
+}
+.vx-film-frame.s1 {
+  background: linear-gradient(170deg, #f4efe6 0%, #8c8478 45%, #19191d 100%);
+}
+.vx-film-frame.s2 {
+  background:
+    linear-gradient(90deg, transparent 48%, rgb(224 18 26 / 0.8) 49% 51%, transparent 52%),
+    linear-gradient(200deg, #2b2b31, #0b0b0d);
+}
+.vx-film-frame.s3 {
+  background: radial-gradient(ellipse at 50% 120%, #ffb199, #e0121a 35%, #120203 80%);
+}
+.vx-film-frame.s4 {
+  background: repeating-linear-gradient(115deg, #17171b 0 18px, #222228 18px 36px);
+}
+.vx-film-viewfinder {
+  position: absolute;
+  inset: 12% 10%;
+  pointer-events: none;
+}
+.vx-film-corner {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  border: 2px solid var(--cx-white);
+}
+.vx-film-corner.tl {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+.vx-film-corner.tr {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+}
+.vx-film-corner.bl {
+  bottom: 0;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+.vx-film-corner.br {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+}
+.vx-film-rec,
+.vx-film-meta {
+  position: absolute;
+  top: 5%;
+  font-family: var(--cx-mono);
+  font-size: max(9px, 2.3cqw);
+  letter-spacing: 0.16em;
+  color: var(--cx-white);
+  text-shadow: 0 1px 6px #000;
+}
+.vx-film-rec {
+  left: 12%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.vx-film-rec i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cx-red-hot);
+  box-shadow: 0 0 10px var(--cx-red-hot);
+  animation: vx-blink 1.2s steps(2) infinite;
+}
+.vx-film-meta {
+  right: 12%;
+}
+.vx-film-cross {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 22px;
+  height: 22px;
+  background:
+    linear-gradient(var(--cx-white), var(--cx-white)) center / 100% 1px no-repeat,
+    linear-gradient(var(--cx-white), var(--cx-white)) center / 1px 100% no-repeat;
+  opacity: 0.7;
+}
+@keyframes vx-film {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes vx-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* ---- AI-powered solutions ------------------------------------------------------- */
+.vx-ai-svg {
+  position: absolute;
+  inset: 8% 6% 16%;
+  width: 88%;
+  height: 76%;
+}
+.vx-ai-edge {
+  stroke: rgb(244 239 230 / 0.14);
+  stroke-width: 1;
+}
+.vx-ai-pulse {
+  stroke: var(--cx-red-hot);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  stroke-dashoffset: 100;
+  opacity: 0.85;
+  animation: vx-pulse 2.4s linear infinite;
+}
+.vx-ai-node {
+  fill: #1f1f25;
+  stroke: rgb(244 239 230 / 0.5);
+  stroke-width: 1.2;
+}
+.vx-ai-out {
+  fill: var(--cx-red);
+  stroke: #ff8a8f;
+  filter: drop-shadow(0 0 12px rgb(224 18 26 / 0.9));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vx-throb 2.4s ease-in-out infinite;
+}
+.vx-ai-label {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 6%;
+  font-family: var(--cx-mono);
+  font-size: max(9px, 2.2cqw);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cx-faint);
+}
+@keyframes vx-pulse {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vx-throb {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* ---- Business automation -------------------------------------------------------- */
+.vx-auto-track {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 18%;
+  height: 32%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vx-auto-wire {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgb(244 239 230 / 0.35) 0 6px, transparent 6px 12px);
+}
+.vx-auto-packet {
+  position: absolute;
+  top: 50%;
+  left: 6%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--cx-red-hot);
+  box-shadow: 0 0 14px var(--cx-red-hot);
+  opacity: 0;
+  animation: vx-packet 3.6s linear infinite;
+}
+.vx-auto-packet.p2 {
+  animation-delay: 1.2s;
+}
+.vx-auto-packet.p3 {
+  animation-delay: 2.4s;
+}
+.vx-auto-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  min-width: 18%;
+  padding: 2.2cqw 1.4cqw;
+  border-radius: 10px;
+  border: 1px solid var(--cx-line);
+  background: #141417;
+  font-family: var(--cx-mono);
+  font-size: max(8px, 2.2cqw);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cx-white);
+  animation: vx-hit 2s ease-in-out infinite;
+}
+.vx-auto-node b {
+  color: var(--cx-red);
+  font-size: 1.15em;
+}
+.vx-auto-log {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 9%;
+  display: grid;
+  gap: 1.6cqw;
+  padding: 3cqw 3.4cqw;
+  border-radius: 10px;
+  border: 1px solid var(--cx-line);
+  background: rgb(8 8 10 / 0.8);
+  font-family: var(--cx-mono);
+  font-size: max(9px, 2.4cqw);
+  color: var(--cx-dim);
+}
+.vx-auto-log span {
+  animation: vx-log 6s var(--cx-ease) infinite;
+}
+.vx-auto-log span:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.vx-auto-log span:nth-child(3) {
+  animation-delay: 1.6s;
+}
+@keyframes vx-packet {
+  0% {
+    left: 6%;
+    opacity: 0;
+  }
+  8%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 92%;
+    opacity: 0;
+  }
+}
+@keyframes vx-hit {
+  0%,
+  100% {
+    border-color: var(--cx-line);
+  }
+  50% {
+    border-color: rgb(224 18 26 / 0.8);
+    box-shadow: 0 0 22px -4px rgb(224 18 26 / 0.7);
+  }
+}
+@keyframes vx-log {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  12%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
