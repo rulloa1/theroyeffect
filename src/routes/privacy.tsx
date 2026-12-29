@@ -56,13 +56,13 @@ function PrivacyPage() {
 
           <P>
             Last updated: {L.lastUpdated}. This policy explains how {L.legalName}, doing business as{" "}
-            {L.dba} (&quot;we&quot;, &quot;us&quot;), collects and uses information at {L.site}.
+            {L.dba} (&quot;I&quot;, &quot;me&quot;), collects and uses information at {L.site}.
           </P>
 
-          <H>Information we collect</H>
+          <H>Information I collect</H>
           <UL>
             <li>
-              Information you give us: your name, email address, phone number, business name, and
+              Information you give me: your name, email address, phone number, business name, and
               anything you write in a form, booking, or message.
             </li>
             <li>
@@ -71,10 +71,10 @@ function PrivacyPage() {
             </li>
           </UL>
 
-          <H>How we use it</H>
+          <H>How I use it</H>
           <UL>
             <li>To reply to your enquiry and schedule calls.</li>
-            <li>To design, build, and deliver work you have asked us to do.</li>
+            <li>To design, build, and deliver work you have asked me to do.</li>
             <li>To send invoices, project updates, and appointment reminders.</li>
             <li>To send marketing messages, only where you have asked to receive them.</li>
           </UL>
@@ -86,44 +86,43 @@ function PrivacyPage() {
             and consent; this information will not be shared with any third parties.
           </P>
           <P>
-            We text you only where you have given consent. Message frequency varies. Message and
-            data rates may apply. Reply STOP to any message to opt out, or HELP for help. Opting out
-            of text messages does not affect email or phone contact.
+            I text you only where you have given consent. Message frequency varies. Message and data
+            rates may apply. Reply STOP to any message to opt out, or HELP for help. Opting out of
+            text messages does not affect email or phone contact.
           </P>
 
-          <H>Who we share information with</H>
+          <H>Who I share information with</H>
           <P>
-            We do not sell your information. We share it only with service providers who help us
-            operate — our CRM and scheduling platform, our payment processor, and our email and
-            hosting providers — and only so they can perform that service for us. We also disclose
+            I do not sell your information. I share it only with service providers who help me
+            operate — my CRM and scheduling platform, my payment processor, and my email and hosting
+            providers — and only so they can perform that service for me. I also disclose
             information where the law requires it.
           </P>
 
           <H>Cookies and analytics</H>
           <P>
-            Our site uses cookies and analytics to understand how pages are used. You can block
+            My site uses cookies and analytics to understand how pages are used. You can block
             cookies in your browser; parts of the site may then work less well.
           </P>
 
           <H>Keeping and deleting information</H>
           <P>
-            We keep information for as long as we are working together and for as long afterwards as
-            we need it for tax, legal, and record-keeping purposes. You may ask us to delete your
-            information at any time by emailing {L.email}, and we will do so unless we are required
-            to keep it.
+            I keep information for as long as we are working together and for as long afterwards as
+            I need it for tax, legal, and record-keeping purposes. You may ask me to delete your
+            information at any time by emailing {L.email}, and I will do so unless I am required to
+            keep it.
           </P>
 
           <H>Your choices</H>
           <P>
-            You can ask us what we hold about you, ask for it to be corrected or deleted,
-            unsubscribe from email at the bottom of any email, and stop text messages by replying
-            STOP.
+            You can ask me what I hold about you, ask for it to be corrected or deleted, unsubscribe
+            from email at the bottom of any email, and stop text messages by replying STOP.
           </P>
 
           <H>Children</H>
           <P>
-            Our services are for businesses. We do not knowingly collect information from anyone
-            under 13.
+            My services are for businesses. I do not knowingly collect information from anyone under
+            13.
           </P>
 
           <H>Changes</H>

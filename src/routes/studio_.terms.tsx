@@ -69,7 +69,7 @@ function StudioTermsPage() {
           <P>
             These Terms of Service ("Terms") cover your use of{" "}
             <strong>The Roy Effect Studio</strong>, also known as <strong>Queue Commander</strong>{" "}
-            (the "App"), operated by <strong>The Roy Effect</strong> ("we", "us"). By using the App
+            (the "App"), operated by <strong>The Roy Effect</strong> ("I", "me"). By using the App
             you agree to these Terms.
           </P>
 
@@ -113,14 +113,14 @@ function StudioTermsPage() {
 
           <H2>4. Third-party services</H2>
           <P>
-            The App relies on YouTube API Services, Meta APIs and other third-party platforms. We do
+            The App relies on YouTube API Services, Meta APIs and other third-party platforms. I do
             not control those services and are not responsible for their availability, changes or
             decisions (for example removing a video or limiting an account).
           </P>
 
           <H2>5. Privacy</H2>
           <P>
-            How the App handles your data is described in our{" "}
+            How the App handles your data is described in my{" "}
             <Link to="/studio/privacy" className={GOLD_LINK}>
               Privacy Policy
             </Link>
@@ -129,8 +129,8 @@ function StudioTermsPage() {
 
           <H2>6. Disclaimer</H2>
           <P>
-            The App is provided "as is" and "as available", without warranties of any kind. We do
-            not guarantee that uploads or scheduled posts will always succeed or happen at an exact
+            The App is provided "as is" and "as available", without warranties of any kind. I do not
+            guarantee that uploads or scheduled posts will always succeed or happen at an exact
             time. Please check important posts on the platform itself.
           </P>
 
@@ -147,12 +147,12 @@ function StudioTermsPage() {
             <Link to="/studio/privacy" className={GOLD_LINK}>
               Privacy Policy
             </Link>
-            . We may suspend or end access to the App if these Terms are broken.
+            . I may suspend or end access to the App if these Terms are broken.
           </P>
 
           <H2>9. Changes</H2>
           <P>
-            We may update these Terms from time to time. Changes will be posted on this page with a
+            I may update these Terms from time to time. Changes will be posted on this page with a
             new effective date. If you keep using the App after a change, you accept the updated
             Terms.
           </P>

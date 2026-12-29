@@ -77,7 +77,7 @@ function StudioPrivacyPage() {
           <CrossLinks />
 
           <P>
-            This Privacy Policy explains how <strong>The Roy Effect</strong> ("we", "us") handles
+            This Privacy Policy explains how <strong>The Roy Effect</strong> ("I", "me") handles
             information in <strong>The Roy Effect Studio</strong>, also known as{" "}
             <strong>Queue Commander</strong> (the "App"). The App is a tool Rory Ulloa uses to
             schedule and publish his own videos to his own YouTube channel and Facebook Page, and
@@ -88,8 +88,8 @@ function StudioPrivacyPage() {
             <p className="font-mono text-sm leading-relaxed text-white/80">
               <strong className="text-white">Summary:</strong> The App only accesses the connected
               accounts that the account owner authorizes. It uses that access to upload and publish
-              the owner's own videos and to show basic channel and video stats. We do not sell,
-              rent, or share your data, and we do not use it for advertising.
+              the owner's own videos and to show basic channel and video stats. I do not sell, rent,
+              or share your data, and I do not use it for advertising.
             </p>
           </div>
 
@@ -130,7 +130,7 @@ function StudioPrivacyPage() {
             other people's accounts.
           </P>
 
-          <H2>2. How we use information</H2>
+          <H2>2. How I use information</H2>
           <P>Information is used only to:</P>
           <ul className="mt-4 list-disc space-y-2 pl-5 font-mono text-sm leading-relaxed text-white/70">
             <li>
@@ -141,9 +141,9 @@ function StudioPrivacyPage() {
             <li>keep the App running securely and fix problems.</li>
           </ul>
           <P>
-            We do not sell, rent, trade or share your information with third parties. We do not use
-            it for advertising, profiling or any purpose unrelated to the features above. Data goes
-            to Google (YouTube) or Meta (Facebook/Instagram) only when the App calls their APIs to
+            I do not sell, rent, trade or share your information with third parties. I do not use it
+            for advertising, profiling or any purpose unrelated to the features above. Data goes to
+            Google (YouTube) or Meta (Facebook/Instagram) only when the App calls their APIs to
             carry out an action you asked for.
           </P>
 
@@ -173,20 +173,20 @@ function StudioPrivacyPage() {
           </P>
           <ul className="mt-4 list-disc space-y-2 pl-5 font-mono text-sm leading-relaxed text-white/70">
             <li>
-              We use Google user data only to provide or improve the user-facing features described
+              I use Google user data only to provide or improve the user-facing features described
               in this policy, which are visible and prominent in the App's interface.
             </li>
             <li>
-              We transfer Google user data to others only when needed to provide or improve those
+              I transfer Google user data to others only when needed to provide or improve those
               features, to comply with applicable law, or as part of a merger, acquisition or sale
               of assets with notice to users.
             </li>
             <li>
-              We do not use or transfer Google user data to serve ads, including retargeting,
+              I do not use or transfer Google user data to serve ads, including retargeting,
               personalized or interest-based ads.
             </li>
             <li>
-              We do not sell Google user data, and we do not use or transfer it to determine
+              I do not sell Google user data, and I do not use or transfer it to determine
               creditworthiness or for lending purposes.
             </li>
             <li>
@@ -196,7 +196,7 @@ function StudioPrivacyPage() {
               internal operations.
             </li>
             <li>
-              We do not use Google user data to develop, improve or train generalized or
+              I do not use Google user data to develop, improve or train generalized or
               non-personalized AI or machine-learning models.
             </li>
           </ul>
@@ -221,7 +221,7 @@ function StudioPrivacyPage() {
 
           <H2>6. Data retention and deletion</H2>
           <P>
-            We keep tokens and queue data only while an account is connected and the data is needed
+            I keep tokens and queue data only while an account is connected and the data is needed
             to provide the App's features. When an account is disconnected or access is revoked, its
             tokens are deleted and stop working. Cached channel information and stats are deleted
             when they are no longer needed.
@@ -235,7 +235,7 @@ function StudioPrivacyPage() {
             >
               rory@theroyeffect.com
             </a>{" "}
-            with the subject "Data deletion request". We will delete the data and confirm by email
+            with the subject "Data deletion request". I will delete the data and confirm by email
             within 30 days. This also serves as the data deletion instructions for the App's Meta
             (Facebook) integration.
           </P>
@@ -266,7 +266,7 @@ function StudioPrivacyPage() {
             </li>
           </ul>
           <P>
-            After you revoke access, the App can no longer act for you. You can also email us to
+            After you revoke access, the App can no longer act for you. You can also email me to
             delete any remaining data, as described above.
           </P>
 
@@ -278,7 +278,7 @@ function StudioPrivacyPage() {
 
           <H2>9. Changes to this policy</H2>
           <P>
-            We may update this policy from time to time. Changes will be posted on this page with a
+            I may update this policy from time to time. Changes will be posted on this page with a
             new effective date.
           </P>
 

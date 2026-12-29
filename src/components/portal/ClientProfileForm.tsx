@@ -118,7 +118,7 @@ export function ClientProfileForm({ email }: { email: string }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-display text-xl text-white">
-            {onboarded ? "Your details" : "Welcome — tell us about you"}
+            {onboarded ? "Your details" : "Welcome — tell me about you"}
           </h2>
           <p className="mt-1 font-mono text-[11px] text-white/40">
             {email ? `Account email: ${email}` : "Keep your contact details current."}

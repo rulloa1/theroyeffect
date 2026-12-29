@@ -559,7 +559,7 @@ function BriefPage() {
               <div>
                 <div className="flex items-center justify-between gap-4">
                   <label className={labelClass} htmlFor="brief-goals">
-                    WHAT ARE WE TRYING TO ACHIEVE?
+                    WHAT DO YOU WANT TO ACHIEVE?
                   </label>
                   <span className="shrink-0 font-mono text-[10px] text-[var(--ink-faint)]">
                     {form.goals.length}/2000

@@ -71,8 +71,8 @@ function AccountPage() {
       .catch((error) => {
         toast.error(
           error instanceof Error
-            ? `We couldn't link that payment to your account: ${error.message}`
-            : "We couldn't link that payment to your account. Email rory@theroyeffect.com and we'll sort it out.",
+            ? `I couldn't link that payment to your account: ${error.message}`
+            : "I couldn't link that payment to your account. Email rory@theroyeffect.com and I'll sort it out.",
         );
       });
   }, [sessionId, user, claim, environment, queryClient]);

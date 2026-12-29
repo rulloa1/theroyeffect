@@ -69,7 +69,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           This page didn't load.
         </h1>
         <p className="mt-4 max-w-[60ch] font-portfolio-body text-base leading-relaxed text-[var(--ink-muted)]">
-          Something went wrong on our end. You can try again, or head back to the work.
+          Something went wrong on my end. You can try again, or head back to the work.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <button

@@ -448,7 +448,7 @@ function PortalPage() {
       } else if (res.error) {
         toast.error(res.error);
       } else {
-        toast.message("Payment is processing. We'll update your invoice once it settles.");
+        toast.message("Payment is processing. I'll update your invoice once it settles.");
       }
       setTab("invoices");
     })();
