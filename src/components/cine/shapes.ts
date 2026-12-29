@@ -8,9 +8,9 @@ export type FormName =
   | "monogram"
   | "page"
   | "tunnel"
-  | "iris"
-  | "voice"
-  | "loop"
+  | "camera"
+  | "chat"
+  | "workflow"
   | "skyline"
   | "braid"
   | "survey"
@@ -18,13 +18,21 @@ export type FormName =
   | "frame"
   | "tower";
 
-/** xyz + phase (where a block sits in the form's light pulse). */
+/** xyz + phase: where a block sits in the light pulse. Below zero, it stays unlit. */
 export interface Form {
   place: Float32Array;
   /** Width, height, depth + rotation about z. */
   size: Float32Array;
   color: Float32Array;
+  /**
+   * How a block moves by itself: a centre x and y, how fast it turns about that
+   * centre, and a beat. A positive beat stretches it, a negative one makes it hop.
+   */
+  move: Float32Array;
 }
+
+type Move = readonly [number, number, number, number];
+const STILL: Move = [0, 0, 0, 0];
 
 type RGB = readonly [number, number, number];
 const WARM: RGB = [0.93, 0.88, 0.8];
@@ -49,16 +57,18 @@ class Builder {
       place: new Float32Array(n * 4),
       size: new Float32Array(n * 4),
       color: new Float32Array(n * 3),
+      move: new Float32Array(n * 4),
     };
   }
   get left() {
     return this.n - this.i;
   }
-  add(p: RGB, s: RGB, c: RGB, phase = 0, rotation = 0) {
+  add(p: RGB, s: RGB, c: RGB, phase = 0, rotation = 0, move: Move = STILL) {
     if (this.i >= this.n) return;
     this.form.place.set([p[0], p[1], p[2], phase], this.i * 4);
     this.form.size.set([s[0], s[1], s[2], rotation], this.i * 4);
     this.form.color.set(c, this.i * 3);
+    this.form.move.set(move, this.i * 4);
     this.i += 1;
   }
   /** Blocks a form has no use for shrink to nothing inside it. */
@@ -66,8 +76,10 @@ class Builder {
     const used = Math.max(1, this.i);
     for (let k = this.i; k < this.n; k += 1) {
       const from = (k * 7919) % used;
-      for (let a = 0; a < 4; a += 1)
+      for (let a = 0; a < 4; a += 1) {
         this.form.place[k * 4 + a] = this.form.place[from * 4 + a] ?? 0;
+        this.form.move[k * 4 + a] = this.form.move[from * 4 + a] ?? 0;
+      }
       for (let a = 0; a < 3; a += 1)
         this.form.color[k * 3 + a] = this.form.color[from * 3 + a] ?? 0;
     }
@@ -177,80 +189,307 @@ function tunnel(n: number): Form {
   return b.done();
 }
 
-/** A lens iris: nine blades closing on the light. */
-function iris(n: number): Form {
-  const b = new Builder(n);
-  const blades = 9;
-  const rows = 22;
-  const segs = Math.floor(n / blades / rows);
-  const outer = 3.5;
-  for (let i = 0; i < blades; i += 1) {
-    const a = (i / blades) * Math.PI * 2;
-    for (let r = 0; r < rows; r += 1) {
-      const dist = 1.05 + r * ((outer - 1.05) / rows);
-      const reach = Math.sqrt(Math.max(0, outer * outer - dist * dist));
-      const start = -dist * Math.tan(Math.PI / blades) * 0.9;
-      const len = Math.max(0.1, Math.min(reach, start + 3.2) - start);
-      for (let k = 0; k < segs; k += 1) {
-        const lx = start + ((k + 0.5) / segs) * len;
+/** A flat piece, tiled. `inside` cuts its outline, measured from its centre. */
+interface Slab {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  z: number;
+  d: number;
+  c: RGB;
+  inside?: (x: number, y: number) => boolean;
+}
+
+/** A round piece, tiled in rings so its edge stays smooth. */
+interface Disc {
+  x: number;
+  y: number;
+  r0: number;
+  r1: number;
+  z: number;
+  d: number;
+  c: RGB;
+  inside?: (r: number, angle: number) => boolean;
+  spin?: number;
+}
+
+/** A straight run of blocks. The light travels from its start to its end. */
+interface Rod {
+  from: readonly [number, number];
+  to: readonly [number, number];
+  z: number;
+  d: number;
+  t: number;
+  c: RGB;
+  phase?: number;
+  lit?: boolean;
+}
+
+interface Kit {
+  slabs?: Slab[];
+  discs?: Disc[];
+  rods?: Rod[];
+}
+
+function lay(b: Builder, kit: Kit, s: number) {
+  for (const p of kit.slabs ?? []) {
+    const cols = Math.max(1, Math.round(p.w / s));
+    const rows = Math.max(1, Math.round(p.h / s));
+    const tw = p.w / cols;
+    const th = p.h / rows;
+    for (let j = 0; j < rows; j += 1)
+      for (let i = 0; i < cols; i += 1) {
+        const x = (i + 0.5) * tw - p.w / 2;
+        const y = p.h / 2 - (j + 0.5) * th;
+        if (p.inside && !p.inside(x, y)) continue;
+        b.add([p.x + x, p.y + y, p.z], [tw * 0.95, th * 0.95, p.d], p.c, -1);
+      }
+  }
+  for (const p of kit.discs ?? []) {
+    const rings = Math.max(1, Math.round((p.r1 - p.r0) / s));
+    const step = (p.r1 - p.r0) / rings;
+    const move: Move = [p.x, p.y, p.spin ?? 0, 0];
+    for (let k = 0; k < rings; k += 1) {
+      const r = p.r0 + (k + 0.5) * step;
+      const count = Math.max(4, Math.round((r * Math.PI * 2) / s));
+      const wide = (r * Math.PI * 2) / count;
+      for (let i = 0; i < count; i += 1) {
+        const a = (i / count) * Math.PI * 2;
+        if (p.inside && !p.inside(r, a)) continue;
         b.add(
-          [
-            lx * Math.cos(a) - dist * Math.sin(a),
-            lx * Math.sin(a) + dist * Math.cos(a),
-            -r * 0.055 + (k / segs) * 0.5,
-          ],
-          [(len / segs) * 0.97, 0.094, 0.12 + (r % 2) * 0.08],
-          r === 0 ? STEEL : WARM,
-          i / blades + r / rows,
+          [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, p.z],
+          [step * 0.95, wide * 0.97, p.d],
+          p.c,
+          -1,
           a,
+          move,
         );
       }
     }
   }
-  return b.done();
-}
-
-/** A field that ripples outward, the way a voice does. */
-function voice(n: number): Form {
-  const b = new Builder(n);
-  const side = Math.floor(Math.sqrt(n * 1.27));
-  const step = 8.4 / side;
-  for (let j = 0; j < side; j += 1)
-    for (let i = 0; i < side; i += 1) {
-      const x = (i - side / 2 + 0.5) * step;
-      const z = (j - side / 2 + 0.5) * step;
-      const r = Math.hypot(x, z);
-      if (r > 4.2) continue;
-      const c = r < 0.5 ? RED : r > 3.7 ? ASH : WARM;
-      b.add([x, 0, z], [step * 0.62, 0.2 + 1.1 * Math.exp(-r * 0.75), step * 0.62], c, r / 2.1);
-    }
-  return b.done();
-}
-
-/** A conveyor with no end. */
-function loop(n: number): Form {
-  const b = new Builder(n);
-  const lanes = 5;
-  const per = Math.floor(n / lanes);
-  for (let k = 0; k < per; k += 1) {
-    const u = (k / per) * Math.PI * 2;
-    const x = 3.9 * Math.cos(u);
-    const y = 1.75 * Math.sin(2 * u);
-    const z = 1.15 * Math.sin(u);
-    const a = Math.atan2(3.5 * Math.cos(2 * u), -3.9 * Math.sin(u));
-    for (let l = 0; l < lanes; l += 1) {
-      const off = (l - (lanes - 1) / 2) * 0.24;
-      const parcel = k % 26 < 5 && l > 0 && l < lanes - 1;
+  for (const p of kit.rods ?? []) {
+    const dx = p.to[0] - p.from[0];
+    const dy = p.to[1] - p.from[1];
+    const len = Math.hypot(dx, dy);
+    const count = Math.max(2, Math.round(len / s));
+    for (let i = 0; i < count; i += 1) {
+      const t = (i + 0.5) / count;
       b.add(
-        [x - Math.sin(a) * off, y + Math.cos(a) * off, z + (parcel ? 0.22 : 0)],
-        [0.085, 0.2, parcel ? 0.62 : 0.16],
-        parcel ? RED : l === 0 || l === lanes - 1 ? WARM : ASH,
-        (k / per) * 3,
-        a,
+        [p.from[0] + dx * t, p.from[1] + dy * t, p.z],
+        [(len / count) * 0.95, p.t, p.d],
+        p.c,
+        p.lit === false ? -1 : (p.phase ?? 0) + t * len * 0.35,
+        Math.atan2(dy, dx),
       );
     }
   }
-  return b.done();
+}
+
+/** Uses the finest blocks that still fit the count every form shares. */
+function assemble(n: number, kit: Kit, extra?: (b: Builder) => void): Form {
+  for (let s = 0.07; ; s += 0.004) {
+    const trial = new Builder(n + 1);
+    extra?.(trial);
+    lay(trial, kit, s);
+    if (trial.left < 1) continue;
+    const b = new Builder(n);
+    extra?.(b);
+    lay(b, kit, s);
+    return b.done();
+  }
+}
+
+const rounded = (w: number, h: number, r: number) => (x: number, y: number) => {
+  const dx = Math.abs(x) - (w / 2 - r);
+  const dy = Math.abs(y) - (h / 2 - r);
+  return dx <= 0 || dy <= 0 || Math.hypot(dx, dy) <= r;
+};
+
+/** Creative production: a film camera, its reels turning, aimed at the words. */
+function filmCamera(n: number): Form {
+  const reel = (x: number, y: number, r: number): Disc[] => [
+    {
+      x,
+      y,
+      r0: 0.2,
+      r1: r,
+      z: 0,
+      d: 0.5,
+      c: WARM,
+      spin: -0.7,
+      // Five round windows, as on a real reel.
+      inside: (q, a) => {
+        const turn = (Math.PI * 2) / 5;
+        const near = a - Math.round(a / turn) * turn;
+        const hole = r * 0.58;
+        return Math.hypot(q * Math.cos(near) - hole, q * Math.sin(near)) > r * 0.24;
+      },
+    },
+    { x, y, r0: r, r1: r + 0.12, z: 0, d: 0.72, c: STEEL, spin: -0.7 },
+    { x, y, r0: 0, r1: 0.22, z: 0.05, d: 0.8, c: STEEL, spin: -0.7 },
+  ];
+  return assemble(n, {
+    slabs: [
+      { x: 0.75, y: -0.5, w: 4, h: 2.3, z: 0, d: 1.5, c: WARM },
+      { x: 0.75, y: 0.74, w: 4, h: 0.18, z: 0, d: 1.6, c: STEEL },
+      { x: -1.62, y: -0.45, w: 0.74, h: 1.2, z: 0, d: 1.2, c: STEEL },
+      // The lens hood opens toward the headline.
+      {
+        x: -2.62,
+        y: -0.45,
+        w: 1.26,
+        h: 2.2,
+        z: 0,
+        d: 1.7,
+        c: STEEL,
+        inside: (x, y) => Math.abs(y) < 0.72 - x * 0.62,
+      },
+      { x: 3.05, y: 0.2, w: 0.6, h: 0.5, z: 0.2, d: 0.5, c: STEEL },
+      { x: -0.75, y: 0.25, w: 0.32, h: 0.32, z: 0.85, d: 0.24, c: RED },
+      // Play, raised on the side of the body.
+      {
+        x: 0.95,
+        y: -0.5,
+        w: 1.15,
+        h: 1.3,
+        z: 0.88,
+        d: 0.3,
+        c: RED,
+        inside: (x, y) => Math.abs(y) < (0.575 - x) * 0.565,
+      },
+    ],
+    discs: [...reel(-0.2, 1.98, 1.02), ...reel(2.05, 1.98, 1.02)],
+    rods: [
+      { from: [0.6, -1.7], to: [-0.9, -3.4], z: 0.3, d: 0.2, t: 0.2, c: STEEL },
+      { from: [0.8, -1.7], to: [0.8, -3.5], z: -0.4, d: 0.2, t: 0.2, c: STEEL },
+      { from: [1, -1.7], to: [2.5, -3.4], z: 0.3, d: 0.2, t: 0.2, c: STEEL },
+    ],
+  });
+}
+
+/** AI: a caller's voice in one bubble, the agent answering in the other. */
+function chat(n: number, small: boolean): Form {
+  const bars = [0.5, 0.95, 1.5, 0.8, 1.9, 1.25, 2.1, 1.05, 1.6, 0.7, 1.15, 0.45];
+  return assemble(
+    n,
+    {
+      slabs: [
+        { x: -0.7, y: 1.1, w: 6, h: 3, z: 0, d: 0.5, c: WARM, inside: rounded(6, 3, 0.75) },
+        {
+          x: -2.55,
+          y: -0.75,
+          w: 0.9,
+          h: 0.8,
+          z: 0,
+          d: 0.5,
+          c: WARM,
+          inside: (x, y) => x < y + 0.12,
+        },
+        {
+          x: 1.65,
+          y: -1.75,
+          w: 3.7,
+          h: 1.7,
+          z: 0.8,
+          d: 0.5,
+          c: RED,
+          inside: rounded(3.7, 1.7, 0.6),
+        },
+        {
+          x: 2.75,
+          y: -2.85,
+          w: 0.7,
+          h: 0.6,
+          z: 0.8,
+          d: 0.5,
+          c: RED,
+          inside: (x, y) => x > -y - 0.1,
+        },
+        // The four-point spark people already read as AI. Coarse blocks turn it
+        // into a cross, so small screens go without.
+        ...(small
+          ? []
+          : [
+              {
+                x: 3.1,
+                y: 1.75,
+                w: 1.5,
+                h: 1.5,
+                z: 0.5,
+                d: 0.3,
+                c: RED,
+                inside: (x: number, y: number) => Math.abs(x) ** 0.66 + Math.abs(y) ** 0.66 < 0.86,
+              },
+            ]),
+      ],
+    },
+    (b) => {
+      bars.forEach((h, i) =>
+        b.add([-3.05 + i * 0.43, 1.1, 0.42], [0.22, h, 0.4], STEEL, i * 0.21, 0, [0, 1.1, 0, 0.38]),
+      );
+      // Typing.
+      [-0.85, 0, 0.85].forEach((x, i) =>
+        b.add([1.65 + x, -1.75, 1.18], [0.4, 0.4, 0.3], WARM, i * 0.16, 0, [0, 0, 0, -0.26]),
+      );
+    },
+  );
+}
+
+/** Automation: mail comes in, the gear turns, the calendar and report fill in. */
+function workflow(n: number): Form {
+  const teeth = 9;
+  return assemble(
+    n,
+    {
+      slabs: [
+        // Mail
+        { x: -3.05, y: 0, w: 2.4, h: 1.7, z: 0, d: 0.35, c: WARM },
+        // Calendar
+        { x: 2.95, y: 1.65, w: 2.2, h: 1.6, z: 0, d: 0.35, c: WARM },
+        { x: 2.95, y: 2.65, w: 2.2, h: 0.42, z: 0.05, d: 0.45, c: RED },
+        // Report
+        { x: 2.95, y: -1.75, w: 2.2, h: 2, z: 0, d: 0.35, c: WARM },
+      ],
+      discs: [
+        {
+          x: 0,
+          y: 0,
+          r0: 0.42,
+          r1: 1.3,
+          z: 0.1,
+          d: 0.7,
+          c: RED,
+          spin: 0.45,
+          inside: (r, a) => r < 0.98 || Math.cos(a * teeth) > 0,
+        },
+      ],
+      rods: [
+        { from: [-1.8, 0], to: [-1.3, 0], z: 0, d: 0.22, t: 0.24, c: ASH },
+        { from: [0.75, 1.1], to: [1.8, 1.75], z: 0, d: 0.22, t: 0.24, c: ASH, phase: 0.7 },
+        { from: [0.75, -1.1], to: [1.8, -1.75], z: 0, d: 0.22, t: 0.24, c: ASH, phase: 0.7 },
+        // The envelope's flap
+        { from: [-4.2, 0.8], to: [-3.05, -0.12], z: 0.24, d: 0.16, t: 0.13, c: STEEL, lit: false },
+        { from: [-1.9, 0.8], to: [-3.05, -0.12], z: 0.24, d: 0.16, t: 0.13, c: STEEL, lit: false },
+        // Booked
+        { from: [2.4, 1.65], to: [2.8, 1.22], z: 0.28, d: 0.22, t: 0.2, c: STEEL, lit: false },
+        { from: [2.74, 1.2], to: [3.55, 2.1], z: 0.28, d: 0.22, t: 0.2, c: STEEL, lit: false },
+      ],
+    },
+    (b) => {
+      [2.45, 3.45].forEach((x) => b.add([x, 2.92, 0.1], [0.14, 0.42, 0.55], STEEL, -1));
+      [0.55, 0.9, 0.7, 1.35].forEach((h, i) =>
+        b.add(
+          [2.2 + i * 0.5, -2.5 + h / 2, 0.32],
+          [0.32, h, 0.3],
+          i === 3 ? RED : STEEL,
+          -1 - i * 0.3,
+          0,
+          [0, -2.5, 0, 0.12],
+        ),
+      );
+    },
+  );
 }
 
 /** A dark city on the horizon, behind the work. */
@@ -398,9 +637,9 @@ export function buildForms(small: boolean): Record<FormName, Form> {
     monogram: monogram(n, small),
     page: page(n),
     tunnel: tunnel(n),
-    iris: iris(n),
-    voice: voice(n),
-    loop: loop(n),
+    camera: filmCamera(n),
+    chat: chat(n, small),
+    workflow: workflow(n),
     skyline: skyline(n),
     braid: braid(n),
     survey: survey(n),

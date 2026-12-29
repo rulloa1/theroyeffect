@@ -14,10 +14,11 @@ interface Pose {
   scaleTall: number;
   turn: [number, number, number];
   ground: string;
-  /** Strength of the travelling light, and of the voice ripple. */
+  /** Strength of the travelling light. */
   pulse: number;
-  ripple: number;
   sway: number;
+  /** How far it moves up on short phones, where the words need the room. */
+  rise: number;
 }
 
 const CHARCOAL = "#1b1c1f";
@@ -29,8 +30,8 @@ const base: Pose = {
   turn: [0, -0.42, 0],
   ground: CHARCOAL,
   pulse: 0,
-  ripple: 0,
   sway: 0.1,
+  rise: 1.7,
 };
 
 export const POSES: Record<FormName, Pose> = {
@@ -55,32 +56,34 @@ export const POSES: Record<FormName, Pose> = {
     sway: 0.03,
     pulse: 0.7,
   },
-  iris: {
+  camera: {
     ...base,
-    scaleWide: 0.82,
-    wide: [3.5, -0.1, 0],
-    turn: [0.05, -0.3, 0],
+    scaleWide: 0.76,
+    wide: [3.3, 0.2, 0],
+    tall: [0, 1.95, 0],
+    rise: 0,
+    turn: [0.08, 0.38, 0],
     ground: "#b80f0a",
-    scaleTall: 0.5,
+    scaleTall: 0.43,
   },
-  voice: {
+  chat: {
     ...base,
-    scaleWide: 0.74,
-    wide: [3.45, -0.5, 0],
-    tall: [0, 1.5, 0],
-    turn: [0.62, 0.5, 0],
-    ripple: 1,
-    pulse: 0.9,
+    scaleWide: 0.66,
+    wide: [2.8, 0.1, 0],
+    tall: [0, 1.95, 0],
+    rise: 0.4,
+    turn: [0.06, -0.38, 0],
     scaleTall: 0.46,
   },
-  loop: {
+  workflow: {
     ...base,
-    scaleWide: 0.68,
-    wide: [3.4, 0.1, 0],
-    turn: [0.25, -0.35, -0.08],
+    scaleWide: 0.6,
+    wide: [2.8, 0, 0],
+    rise: 0.4,
+    turn: [0.08, -0.3, 0],
     ground: "#26272b",
     pulse: 1,
-    scaleTall: 0.44,
+    scaleTall: 0.42,
   },
   skyline: {
     ...base,
@@ -161,40 +164,52 @@ const VERTEX_HEAD = /* glsl */ `
 attribute vec4 placeA; attribute vec4 placeB;
 attribute vec4 sizeA; attribute vec4 sizeB;
 attribute vec3 tintA; attribute vec3 tintB;
+attribute vec4 moveA; attribute vec4 moveB;
 attribute vec4 seed;
-uniform float uMix; uniform float uTime; uniform vec2 uPulse; uniform vec2 uRipple; uniform vec3 uTouch;
+uniform float uMix; uniform float uTime; uniform vec2 uPulse; uniform vec3 uTouch;
 varying vec3 vTint; varying float vGlow;
 mat3 turnZ(float a){ float c=cos(a), s=sin(a); return mat3(c,s,0.,-s,c,0.,0.,0.,1.); }
 mat3 turnAxis(vec3 k,float a){ float c=cos(a), s=sin(a), t=1.-c;
   return mat3(t*k.x*k.x+c,t*k.x*k.y+s*k.z,t*k.x*k.z-s*k.y, t*k.x*k.y-s*k.z,t*k.y*k.y+c,t*k.y*k.z+s*k.x, t*k.x*k.z+s*k.y,t*k.y*k.z-s*k.x,t*k.z*k.z+c); }
 mat3 blockTurn; float blockMix; float flight;
+// A block's own motion: turning about a centre, stretching to a beat, or hopping.
+void live(inout vec4 p, inout vec4 s, vec4 m){
+  float a = m.z*uTime;
+  vec2 q = p.xy - m.xy;
+  if (m.z != 0.) p.xy = m.xy + vec2(q.x*cos(a) - q.y*sin(a), q.x*sin(a) + q.y*cos(a));
+  s.w += a;
+  float k = 1. + max(m.w, 0.)*sin(uTime*4.6 + p.w*9.);
+  if (m.w > 0.) p.y = m.y + (p.y - m.y)*k;
+  s.y *= k;
+  float hop = max(0., sin(uTime*4.2 - p.w*6.2832));
+  p.y += max(-m.w, 0.)*hop*hop;
+}
+vec4 pA; vec4 pB; vec4 sA; vec4 sB;
 void readBlock(){
+  pA = placeA; pB = placeB; sA = sizeA; sB = sizeB;
+  live(pA, sA, moveA); live(pB, sB, moveB);
   float wait = seed.x*.42;
   float m = clamp((uMix*1.42 - wait), 0., 1.);
   blockMix = m*m*(3.-2.*m);
   flight = sin(3.14159*m);
   vec3 axis = normalize(seed.yzw - .5 + vec3(.001));
-  blockTurn = turnAxis(axis, flight*(1.2+seed.w*2.6)) * turnZ(mix(sizeA.w, sizeB.w, blockMix));
+  blockTurn = turnAxis(axis, flight*(1.2+seed.w*2.6)) * turnZ(mix(sA.w, sB.w, blockMix));
 }
 `;
 
 const VERTEX_PLACE = /* glsl */ `
-vec4 pl = mix(placeA, placeB, blockMix);
-vec3 sz = mix(sizeA.xyz, sizeB.xyz, blockMix);
-float ripple = mix(uRipple.x, uRipple.y, blockMix);
-float swell = ripple * (.5+.5*sin(pl.w*6.2832 - uTime*2.4)) * exp(-pl.w*.55);
-sz.y += swell*1.5;
+vec4 pl = mix(pA, pB, blockMix);
+vec3 sz = mix(sA.xyz, sB.xyz, blockMix);
 vec3 transformed = blockTurn * (position * sz);
 vec3 away = normalize(seed.yzw - .5 + vec3(.001));
 pl.xyz += away * flight * (.7 + seed.x*1.5);
-pl.y += swell*.75;
 vec3 fromTouch = pl.xyz - uTouch;
 float near = 1. - smoothstep(0., 1.5, length(fromTouch.xy));
 pl.z += near * (.35 + seed.y*.75) * (1.-flight);
 transformed += pl.xyz;
 float travel = fract(pl.w*.5 - uTime*.16);
 float strength = mix(uPulse.x, uPulse.y, blockMix);
-vGlow = strength * smoothstep(.86, 1., travel) + near*.12;
+vGlow = strength * smoothstep(.86, 1., travel) * step(0., pl.w) + near*.12;
 vTint = mix(tintA, tintB, blockMix);
 `;
 
@@ -267,8 +282,18 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
     return a;
   };
   const slots = {
-    A: { place: attribute("placeA", 4), size: attribute("sizeA", 4), tint: attribute("tintA", 3) },
-    B: { place: attribute("placeB", 4), size: attribute("sizeB", 4), tint: attribute("tintB", 3) },
+    A: {
+      place: attribute("placeA", 4),
+      size: attribute("sizeA", 4),
+      tint: attribute("tintA", 3),
+      move: attribute("moveA", 4),
+    },
+    B: {
+      place: attribute("placeB", 4),
+      size: attribute("sizeB", 4),
+      tint: attribute("tintB", 3),
+      move: attribute("moveB", 4),
+    },
   };
   const seeds = new Float32Array(count * 4);
   let s = 97;
@@ -287,7 +312,9 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
     (target.place.array as Float32Array).set(form.place);
     (target.size.array as Float32Array).set(form.size);
     (target.tint.array as Float32Array).set(form.color);
+    (target.move.array as Float32Array).set(form.move);
     target.place.needsUpdate = true;
+    target.move.needsUpdate = true;
     target.size.needsUpdate = true;
     target.tint.needsUpdate = true;
   };
@@ -296,7 +323,6 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
     uMix: { value: 0 },
     uTime: { value: 0 },
     uPulse: { value: new THREE.Vector2() },
-    uRipple: { value: new THREE.Vector2() },
     uTouch: { value: new THREE.Vector3(99, 99, 0) },
   };
   const material = new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.12 });
@@ -383,7 +409,6 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
       uniforms.uMix.value = mix;
       uniforms.uTime.value = time;
       uniforms.uPulse.value.set(a.pulse, b.pulse);
-      uniforms.uRipple.value.set(a.ripple, b.ripple);
 
       // On narrow landscape screens the sculpture moves in with the edge.
       const reach = Math.min(1.25, camera.aspect / 1.6);
@@ -394,7 +419,9 @@ export function createWorld(canvas: HTMLCanvasElement, small: boolean): World {
       const inSkyline = (from === "skyline" ? 1 - m : 0) + (to === "skyline" ? m : 0);
       sculpture.position.set(
         lerp(pa[0], pb[0], m) * (tall ? 1 : reach),
-        lerp(pa[1], pb[1], m) + Math.sin(time * 0.5) * 0.06 + (1 - room) * 1.7 * (1 - inSkyline),
+        lerp(pa[1], pb[1], m) +
+          Math.sin(time * 0.5) * 0.06 +
+          (1 - room) * lerp(a.rise, b.rise, m) * (1 - inSkyline),
         lerp(pa[2], pb[2], m),
       );
       const size = tall
