@@ -101,9 +101,7 @@ function AboutPage() {
                 <span className="h-px w-8 bg-[#ff5647]" aria-hidden="true" />
                 <p className="font-mono text-xs font-bold tracking-widest text-[#ff5647]">ABOUT</p>
               </div>
-              <h1 className="mt-5 font-portfolio text-5xl font-bold leading-[0.9] text-foreground sm:text-6xl md:text-7xl xl:text-8xl">
-                Rory Ulloa
-              </h1>
+              <h1 className="page-title mt-5 text-foreground">Rory Ulloa</h1>
               <p className="mt-6 max-w-2xl font-portfolio-body text-lg leading-relaxed text-foreground/75 md:text-xl">
                 I transform ideas into digital experiences that look the part and ask for the sale.
               </p>
@@ -152,7 +150,7 @@ function AboutPage() {
 
           <dl className="order-4 grid divide-y divide-border border-t border-border lg:flex lg:flex-col lg:justify-end lg:border-l lg:border-t-0">
             <div className="p-5 lg:p-6">
-              <dt className="font-mono text-[10px] font-bold tracking-widest text-[#ff5647]">
+              <dt className="font-mono text-[11px] font-bold tracking-widest text-[#ff5647]">
                 BASED IN
               </dt>
               <dd className="mt-2 font-portfolio text-lg font-semibold text-foreground">
@@ -160,7 +158,7 @@ function AboutPage() {
               </dd>
             </div>
             <div className="p-5 lg:p-6">
-              <dt className="font-mono text-[10px] font-bold tracking-widest text-[#ff5647]">
+              <dt className="font-mono text-[11px] font-bold tracking-widest text-[#ff5647]">
                 SPECIALIZING IN
               </dt>
               <dd className="mt-2 font-portfolio text-lg font-semibold text-foreground">
@@ -168,7 +166,7 @@ function AboutPage() {
               </dd>
             </div>
             <div className="p-5 lg:p-6">
-              <dt className="font-mono text-[10px] font-bold tracking-widest text-[#ff5647]">
+              <dt className="font-mono text-[11px] font-bold tracking-widest text-[#ff5647]">
                 FEATURED WORK
               </dt>
               <dd className="mt-2">
@@ -239,7 +237,7 @@ function AboutPage() {
                 key={tier.name}
                 className="group flex min-h-64 flex-col border-b border-border py-7 sm:border-r sm:px-6 sm:first:pl-0 lg:border-b-0 lg:last:border-r-0 lg:last:pr-0"
               >
-                <span className="font-mono text-[10px] tracking-widest text-muted-foreground">
+                <span className="font-mono text-[11px] tracking-widest text-muted-foreground">
                   0{index + 1}
                 </span>
                 <h3 className="mt-5 font-portfolio text-2xl font-bold text-foreground">

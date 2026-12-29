@@ -680,7 +680,7 @@ function PortalPage() {
 
                     {agreement && (
                       <div className={`p-4 ${panelGold}`}>
-                        <span className="font-mono text-[9px] tracking-[0.22em] text-[#F6DC9A]">
+                        <span className="font-mono text-[9px] tracking-[0.22em] text-[#ffd9d2]">
                           YOUR AGREEMENT
                         </span>
                         <p className="mt-2 font-mono text-[11px] leading-[1.8] text-white/65">

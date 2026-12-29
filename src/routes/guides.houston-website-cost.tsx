@@ -130,16 +130,16 @@ function HoustonWebsiteCostGuide() {
           <table className="w-full min-w-[560px] border-collapse text-left">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="py-3 pr-4 font-mono text-[11px] tracking-widest text-white/40">
+                <th className="py-3 pr-4 font-mono text-[11px] tracking-widest text-white/70">
                   APPROACH
                 </th>
-                <th className="py-3 pr-4 font-mono text-[11px] tracking-widest text-white/40">
+                <th className="py-3 pr-4 font-mono text-[11px] tracking-widest text-white/70">
                   TYPICAL COST
                 </th>
-                <th className="py-3 pr-4 font-mono text-[11px] tracking-widest text-white/40">
+                <th className="py-3 pr-4 font-mono text-[11px] tracking-widest text-white/70">
                   WHAT YOU GET
                 </th>
-                <th className="py-3 font-mono text-[11px] tracking-widest text-white/40">
+                <th className="py-3 font-mono text-[11px] tracking-widest text-white/70">
                   BEST FOR
                 </th>
               </tr>

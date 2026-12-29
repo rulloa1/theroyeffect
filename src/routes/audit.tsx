@@ -165,7 +165,7 @@ export function AuditPage() {
             The 5-minute audit &bull; complimentary teardown
           </span>
 
-          <h1 className="mt-6 font-portfolio text-[length:var(--type-display)] font-bold leading-[0.95] text-[var(--ink)]">
+          <h1 className="page-title page-title-long mt-6 text-[var(--ink)]">
             Free website audit <br />
             <span className="text-[var(--ink-muted)]">a 5-minute video teardown of your site.</span>
           </h1>

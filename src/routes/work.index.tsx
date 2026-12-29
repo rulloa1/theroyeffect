@@ -1,17 +1,14 @@
 import { useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus, ArrowUpRight } from "lucide-react";
-import { MEDIA } from "@/assets/media";
 import { SITE_URL } from "@/lib/site";
 import { REAL_PROJECTS } from "@/lib/real-work";
-import { STUDIES_NOTE } from "@/lib/showcase-work";
 import { WorkGrid } from "@/components/WorkGrid";
 import "@/components/work-page.css";
 
 const TITLE = "Selected Work — The Roy Effect";
 const DESCRIPTION =
   "Sites, platforms and AI systems I've designed and shipped for businesses in Houston and beyond, from the first sketch to the live product.";
-const OG_IMAGE = `${SITE_URL}${MEDIA.ogPreview}`;
 
 const LAB = [
   {
@@ -41,9 +38,7 @@ export const Route = createFileRoute("/work/")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/work` },
-      { property: "og:image", content: OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/work` }],
   }),
@@ -72,9 +67,9 @@ function WorkPage() {
         <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
           WORK
         </span>
-        <h1 className="mt-3 max-w-5xl font-display text-[clamp(2.5rem,6vw,5.25rem)] leading-[0.95]">
-          REAL BUILDS. <br />
-          REAL BUSINESSES.
+        <h1 className="page-title mt-3 max-w-5xl">
+          Real builds. <br />
+          Real businesses.
         </h1>
         <p className="mt-5 max-w-2xl font-mono text-base leading-[1.6] text-[var(--ink-muted)]">
           {DESCRIPTION}
@@ -87,6 +82,17 @@ function WorkPage() {
                   <span className="real-work-index">{project.index}</span>
                   <span className="font-display ">{project.name}</span>
                 </span>
+                {project.image ? (
+                  <img
+                    className="real-work-thumb"
+                    src={project.image.src}
+                    alt=""
+                    width={1200}
+                    height={675}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : null}
                 <span className="real-work-story">{project.story}</span>
                 <span className="real-work-label">{project.label}</span>
                 <Plus className="real-work-toggle size-5" aria-hidden="true" />
@@ -158,10 +164,7 @@ function WorkPage() {
           <h2 id="concepts-heading" className="font-display text-3xl leading-tight md:text-4xl">
             CONCEPT STUDIES
           </h2>
-          <p className="mt-3 max-w-2xl font-mono text-sm leading-[1.6] text-[var(--ink-muted)]">
-            {STUDIES_NOTE}
-          </p>
-          <div className="mt-8">
+          <div className="mt-3">
             <WorkGrid />
           </div>
         </section>

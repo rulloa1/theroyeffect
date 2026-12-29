@@ -93,7 +93,7 @@ const FIELD_IDS: Record<VisibleField, string> = {
 
 const inputClass =
   "w-full border-b border-[var(--line)] bg-transparent py-3 font-mono text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--gold)] focus:outline-none";
-const labelClass = "block font-mono text-[10px] tracking-widest text-[var(--ink-muted)]";
+const labelClass = "block font-mono text-[11px] tracking-widest text-[var(--ink-muted)]";
 
 function projectTypeFromScope(scopeType?: string) {
   if (!scopeType) return "";
@@ -392,12 +392,10 @@ function BriefPage() {
       >
         <Toaster />
         <div className="w-full max-w-lg border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8">
-          <span className="font-mono text-[10px] tracking-widest text-[var(--gold)]">
+          <span className="font-mono text-[11px] tracking-widest text-[var(--gold)]">
             BRIEF RECEIVED
           </span>
-          <h1 className="mt-4 text-[length:var(--type-display)] leading-[0.9] text-[var(--ink)]">
-            THANK YOU
-          </h1>
+          <h1 className="mt-4 page-title text-[var(--ink)]">THANK YOU</h1>
           <p className="mt-4 max-w-[68ch] text-[length:var(--type-lead)] leading-relaxed text-[var(--ink-muted)]">
             Your brief is with me. I&apos;ll review it and reply within one business day with scope,
             schedule and next steps.{copySent ? " A copy is in your inbox." : ""}
@@ -425,12 +423,12 @@ function BriefPage() {
       <Toaster />
       <div className="mx-auto max-w-2xl">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-mono text-[10px] tracking-widest text-[var(--gold)]">
+          <span className="font-mono text-[11px] tracking-widest text-[var(--gold)]">
             {sessionId ? "POST-PURCHASE INTAKE" : "PROJECT INTAKE"}
           </span>
           {lastSaved && (
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[10px] text-[var(--ink-faint)]">
+              <span className="font-mono text-[11px] text-[var(--ink-faint)]">
                 ● {lastSaved.startsWith("Draft") ? lastSaved : `Auto-saved at ${lastSaved}`}
               </span>
               <Button
@@ -439,16 +437,14 @@ function BriefPage() {
                 variant="ghost"
                 size="sm"
                 onClick={clearDraft}
-                className="h-auto min-h-11 rounded-none px-1 font-mono text-[10px] tracking-widest text-[var(--ink-muted)] hover:bg-transparent hover:text-[var(--gold)]"
+                className="h-auto min-h-11 rounded-none px-1 font-mono text-[11px] tracking-widest text-[var(--ink-muted)] hover:bg-transparent hover:text-[var(--gold)]"
               >
                 RESET DRAFT
               </Button>
             </div>
           )}
         </div>
-        <h1 className="mt-3 text-[length:var(--type-display)] leading-[0.9] text-[var(--ink)]">
-          PROJECT BRIEF
-        </h1>
+        <h1 className="mt-3 page-title text-[var(--ink)]">PROJECT BRIEF</h1>
         <p className="mt-4 max-w-[68ch] text-[length:var(--type-lead)] leading-relaxed text-[var(--ink-muted)]">
           Two short steps. Your progress is saved automatically. The more detail you share, the
           faster I can lock scope and kick off your build.
@@ -480,7 +476,7 @@ function BriefPage() {
             >
               {current.title}
             </h2>
-            <span className="font-mono text-[10px] tracking-widest text-[var(--ink-faint)]">
+            <span className="font-mono text-[11px] tracking-widest text-[var(--ink-faint)]">
               STEP {step + 1} OF {STEPS.length}
             </span>
           </div>
@@ -567,7 +563,7 @@ function BriefPage() {
                   <label className={labelClass} htmlFor="brief-goals">
                     WHAT DO YOU WANT TO ACHIEVE?
                   </label>
-                  <span className="shrink-0 font-mono text-[10px] text-[var(--ink-faint)]">
+                  <span className="shrink-0 font-mono text-[11px] text-[var(--ink-faint)]">
                     {form.goals.length}/2000
                   </span>
                 </div>
@@ -657,7 +653,7 @@ function BriefPage() {
           </div>
 
           {sessionId && (
-            <p className="break-all font-mono text-[10px] text-[var(--ink-faint)]">
+            <p className="break-all font-mono text-[11px] text-[var(--ink-faint)]">
               Linked to payment reference: {sessionId}
             </p>
           )}

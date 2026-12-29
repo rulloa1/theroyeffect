@@ -46,6 +46,12 @@ function groupByDay(slots: Slot[]): Record<string, Slot[]> {
   );
 }
 
+const FIELD_LABEL = "block text-sm font-semibold text-white";
+const FIELD =
+  "mt-2 block min-h-12 w-full border border-white/50 bg-[var(--ground-sunk)] px-3.5 py-3 text-base font-normal text-white focus:border-[#ff5647] focus:outline-2 focus:-outline-offset-2 focus:outline-[#ff5647]";
+
+const countLabel = (count: number) => `${count} ${count === 1 ? "slot" : "slots"}`;
+
 export function BookingCalendar() {
   const fetchAvailability = useServerFn(getDiscoveryAvailability);
   const bookCall = useServerFn(bookDiscoveryCall);
@@ -113,7 +119,7 @@ export function BookingCalendar() {
 
   if (result) {
     return (
-      <div className="rounded border border-white/10 bg-white/[0.02] p-8 text-center md:p-12">
+      <div className="border border-white/10 bg-white/[0.02] p-8 text-center md:p-12">
         <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-[#ff5647]/10">
           <Check className="size-8 text-[#ff5647]" />
         </div>
@@ -124,7 +130,7 @@ export function BookingCalendar() {
         </p>
         <a
           href="/brief"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#ff5647] px-6 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:bg-[#ff5647] hover:text-black"
+          className="mt-6 inline-flex items-center gap-2 min-h-11 border border-[#ff5647] px-6 py-3 font-mono text-xs tracking-widest text-white transition-colors hover:bg-[#ff5647] hover:text-black"
         >
           Complete your intake <ArrowLeft className="size-3 rotate-180" />
         </a>
@@ -143,7 +149,7 @@ export function BookingCalendar() {
 
   if (error || !data || data.slots.length === 0) {
     return (
-      <div className="rounded border border-white/10 bg-white/[0.02] p-8 text-center">
+      <div className="border border-white/10 bg-white/[0.02] p-8 text-center">
         <p className="font-mono text-sm text-white/70">
           No available slots right now. Please reach out directly and I&apos;ll find a time.
         </p>
@@ -158,7 +164,7 @@ export function BookingCalendar() {
   }
 
   return (
-    <div className="rounded border border-white/10 bg-white/[0.02] p-5 md:p-8">
+    <div className="border border-white/10 bg-white/[0.02] p-5 md:p-8">
       <div className="mb-6 flex items-center gap-3">
         <Calendar className="size-5 text-[#ff5647]" />
         <h2 className="font-display text-xl text-white">Pick a time</h2>
@@ -171,21 +177,22 @@ export function BookingCalendar() {
             <button
               key={day}
               type="button"
+              aria-pressed={active}
               onClick={() => {
                 setSelectedDay(day);
                 setSelectedSlot(null);
               }}
-              className={`rounded border px-3 py-3 text-left transition-all ${
+              className={`border px-3 py-3 text-left transition-all ${
                 active
-                  ? "border-[#ff5647] bg-[#ff5647]/10 text-black"
-                  : "border-white/10 bg-white/[0.02] text-white/60 hover:border-white/30 hover:text-white"
+                  ? "border-[#ff5647] bg-[#ff5647] text-[var(--ground)]"
+                  : "border-white/10 bg-white/[0.02] text-white/80 hover:border-white/40 hover:text-white"
               }`}
             >
-              <span className="block font-mono text-[10px] uppercase tracking-wider opacity-70">
+              <span className="block font-mono text-[11px] uppercase tracking-wider">
                 {formatDayLabel(day + "T00:00:00")}
               </span>
               <span className="block font-mono text-xs font-semibold">
-                {slotsByDay[day]?.length ?? 0} slots
+                {countLabel(slotsByDay[day]?.length ?? 0)}
               </span>
             </button>
           );
@@ -201,7 +208,7 @@ export function BookingCalendar() {
             exit={{ opacity: 0, y: -8 }}
             className="mb-8"
           >
-            <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-widest text-white/50">
+            <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-widest text-white/70">
               <Clock className="size-3" />
               AVAILABLE TIMES
             </div>
@@ -212,11 +219,12 @@ export function BookingCalendar() {
                   <button
                     key={slot.slot_start}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setSelectedSlot(slot.slot_start)}
-                    className={`rounded border px-3 py-3 font-mono text-xs transition-all ${
+                    className={`border px-3 py-3 font-mono text-xs transition-all ${
                       active
-                        ? "border-[#ff5647] bg-[#ff5647] text-black"
-                        : "border-white/10 bg-white/[0.02] text-white/70 hover:border-white/30 hover:text-white"
+                        ? "border-[#ff5647] bg-[#ff5647] text-[var(--ground)]"
+                        : "border-white/10 bg-white/[0.02] text-white/80 hover:border-white/40 hover:text-white"
                     }`}
                   >
                     {formatTimeLabel(slot.slot_start)}
@@ -242,38 +250,38 @@ export function BookingCalendar() {
               <User className="size-3" />
               YOUR DETAILS
             </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <input
-                name="full_name"
-                type="text"
-                placeholder="Full name"
-                required
-                maxLength={120}
-                className="w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
-              />
-              <input
-                name="email"
-                type="email"
-                placeholder="Email address"
-                required
-                maxLength={255}
-                className="w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
-              />
+            <div className="grid gap-5 md:grid-cols-2">
+              <label className={FIELD_LABEL}>
+                Full name
+                <input
+                  name="full_name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  maxLength={120}
+                  className={FIELD}
+                />
+              </label>
+              <label className={FIELD_LABEL}>
+                Email
+                <input
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  maxLength={255}
+                  className={FIELD}
+                />
+              </label>
             </div>
-            <input
-              name="phone"
-              type="tel"
-              placeholder="Phone (optional)"
-              maxLength={40}
-              className="w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
-            />
-            <textarea
-              name="notes"
-              rows={3}
-              placeholder="What would you like to discuss? (optional)"
-              maxLength={2000}
-              className="w-full resize-none border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#ff5647] focus:outline-none"
-            />
+            <label className={FIELD_LABEL}>
+              Phone (optional)
+              <input name="phone" type="tel" autoComplete="tel" maxLength={40} className={FIELD} />
+            </label>
+            <label className={FIELD_LABEL}>
+              What would you like to discuss? (optional)
+              <textarea name="notes" rows={3} maxLength={2000} className={FIELD} />
+            </label>
             <SmsConsent
               smsService={smsService}
               smsMarketing={smsMarketing}
@@ -286,7 +294,7 @@ export function BookingCalendar() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-[#ff5647] px-6 py-3 font-mono text-xs font-bold tracking-widest text-black transition-all hover:bg-[#F0D27A] disabled:opacity-50"
+                className="inline-flex items-center gap-2 min-h-12 bg-[#ff5647] px-6 py-3 font-mono text-xs font-bold tracking-widest text-[var(--ground)] transition-colors hover:bg-[var(--ink)] disabled:opacity-50"
               >
                 {submitting ? <Loader2 className="size-4 animate-spin" /> : null} CONFIRM MY CALL
               </button>

@@ -41,7 +41,7 @@ export function SpotlightCard({
         className="spotlight-overlay pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(500px circle at var(--x) var(--y), rgba(223,186,115,0.10), transparent 65%)",
+            "radial-gradient(500px circle at var(--x) var(--y), rgba(255,86,71,0.10), transparent 65%)",
         }}
       />
       <div className="z-10 h-full">{children}</div>

@@ -4,7 +4,6 @@ import { CinematicHome } from "@/components/cine/CinematicHome";
 import { SITE_URL } from "@/lib/site";
 import { MEDIA } from "@/assets/media";
 
-const OG_IMAGE = `${SITE_URL}${MEDIA.ogPreview}`;
 const TITLE = "The Roy Effect | Web development, 3D and AI studio in Houston";
 const DESCRIPTION =
   "Digital development, immersive design, and intelligent technology that move businesses forward. A creative technology studio in Houston, working nationwide.";
@@ -18,11 +17,9 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/` },
-      { property: "og:image", content: OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
-      { name: "twitter:image", content: OG_IMAGE },
       { name: "theme-color", content: "#1b1c1f" },
     ],
     links: [

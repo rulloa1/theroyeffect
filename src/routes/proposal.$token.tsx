@@ -182,7 +182,7 @@ function ProposalPage() {
         {/* Top Header */}
         <div className="flex flex-col items-center text-center">
           <Logo variant="stacked" size="lg" href="/" className="mb-6" />
-          <div className="inline-flex items-center gap-2 border border-[#ff5647]/30 bg-[#ff5647]/10 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.25em] text-[#F6DC9A] uppercase">
+          <div className="inline-flex items-center gap-2 border border-[#ff5647]/30 bg-[#ff5647]/10 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.25em] text-[#ffd9d2] uppercase">
             <FileCheck2 className="size-3.5" />
             PROJECT SCOPE &amp; PROPOSAL AGREEMENT
           </div>
@@ -438,7 +438,7 @@ function ProposalPage() {
                 <button
                   type="submit"
                   disabled={isSigning || !agreed || !signatureName.trim()}
-                  className="bg-[#ff5647] px-8 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-all hover:bg-[#F6DC9A] hover:shadow-[0_0_20px_rgba(223,186,115,0.4)] disabled:opacity-40"
+                  className="bg-[#ff5647] px-8 py-3.5 font-mono text-xs font-bold tracking-widest text-black transition-all hover:bg-[var(--ink)] hover:shadow-[0_0_20px_rgba(255,86,71,0.4)] disabled:opacity-40"
                 >
                   {isSigning ? "SIGNING…" : "SIGN & ACCEPT PROPOSAL →"}
                 </button>

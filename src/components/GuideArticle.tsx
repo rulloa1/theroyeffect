@@ -44,9 +44,7 @@ export function GuideArticle({
         <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
           {kicker}
         </span>
-        <h1 className="mt-3 font-display text-4xl leading-[0.95] text-[var(--ink)] md:text-6xl">
-          {title}
-        </h1>
+        <h1 className="page-title page-title-long mt-3 text-[var(--ink)]">{title}</h1>
         <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           {lede}
         </p>

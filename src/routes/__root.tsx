@@ -18,6 +18,8 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { FirebaseProvider } from "@/integrations/firebase/provider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { MEDIA } from "@/assets/media";
+import { SITE_URL } from "@/lib/site";
 import { LenisProvider } from "@/components/cinematic/LenisProvider";
 import { RouteCurtain } from "@/components/cinematic/RouteCurtain";
 
@@ -43,7 +45,7 @@ function NotFoundComponent() {
           >
             BACK TO THE WORK
           </Link>
-          <Link to="/audit" className={`${SQUARE_BUTTON} bg-[var(--furnace)] text-white`}>
+          <Link to="/audit" className={`${SQUARE_BUTTON} bg-[var(--furnace)] text-[var(--ground)]`}>
             GET YOUR FREE AUDIT
           </Link>
         </div>
@@ -81,7 +83,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           >
             TRY AGAIN
           </button>
-          <a href="/audit" className={`${SQUARE_BUTTON} bg-[var(--furnace)] text-white`}>
+          <a href="/audit" className={`${SQUARE_BUTTON} bg-[var(--furnace)] text-[var(--ground)]`}>
             GET YOUR FREE AUDIT
           </a>
         </div>
@@ -89,6 +91,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     </div>
   );
 }
+
+const OG_IMAGE = `${SITE_URL}${MEDIA.ogPreview}`;
 
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
@@ -122,7 +126,7 @@ const STRUCTURED_DATA = {
       "@id": "https://theroyeffect.com/#business",
       name: "The Roy Effect",
       url: "https://theroyeffect.com",
-      logo: "https://theroyeffect.com/favicon.png",
+      logo: "https://theroyeffect.com/brand/roy-effect-emblem-512.webp",
       email: "rory@theroyeffect.com",
       telephone: "+1-832-305-6583",
       founder: { "@id": "https://theroyeffect.com/#person" },
@@ -197,7 +201,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:site_name", content: "The Roy Effect" },
       { property: "og:type", content: "website" },
+      // Every page shares this card unless it sets its own.
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "The Roy Effect. Stand Out Online." },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE },
       { name: "google-site-verification", content: "77GixI64Yh4THH1-qNE6EXBc87IRpeA76Jo1KHyaTCA" },
       { name: "google-site-verification", content: "abyZ_limkEmpSFo8qAaXN9SRvACJ8wTWriZNi-XPtAI" },
     ],
