@@ -105,8 +105,8 @@ export const POSES: Record<FormName, Pose> = {
   },
   survey: {
     ...base,
-    scaleWide: 0.64,
-    wide: [4, 0.1, -1.5],
+    scaleWide: 0.52,
+    wide: [4.7, 0.1, -1.5],
     tall: [0, 1.7, -1],
     turn: [0.5, 0.62, 0],
     pulse: 0.8,
