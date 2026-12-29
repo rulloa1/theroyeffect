@@ -114,7 +114,7 @@ function StudioTermsPage() {
           <H2>4. Third-party services</H2>
           <P>
             The App relies on YouTube API Services, Meta APIs and other third-party platforms. I do
-            not control those services and are not responsible for their availability, changes or
+            not control those services and am not responsible for their availability, changes or
             decisions (for example removing a video or limiting an account).
           </P>
 
