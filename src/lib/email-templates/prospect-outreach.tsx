@@ -62,7 +62,7 @@ const Email = ({ businessName, body, reportUrl, topIssue }: Props) => (
           The Roy Effect · Houston, TX
         </Text>
         <Hr style={{ borderColor: "#eeeeee", margin: "20px 0" }} />
-        <Text style={small}>theroyeffect.com · rory@theroyeffect.com · (281) 323-0450</Text>
+        <Text style={small}>theroyeffect.com · rory@theroyeffect.com · (832) 305-6583</Text>
       </Container>
     </Body>
   </Html>

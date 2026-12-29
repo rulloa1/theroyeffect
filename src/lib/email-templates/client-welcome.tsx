@@ -79,7 +79,7 @@ const Email = ({
 
         <Hr style={hr} />
         <Text style={footer}>
-          Rory Ulloa — Creative Director, theroyeffect.com · rory@theroyeffect.com · (281) 323-0450
+          Rory Ulloa — Creative Director, theroyeffect.com · rory@theroyeffect.com · (832) 305-6583
         </Text>
       </Container>
     </Body>

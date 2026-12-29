@@ -101,7 +101,7 @@ const STRUCTURED_DATA = {
       url: "https://theroyeffect.com/about",
       worksFor: { "@id": "https://theroyeffect.com/#business" },
       email: "rory@theroyeffect.com",
-      telephone: "+1-281-323-0450",
+      telephone: "+1-832-305-6583",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Houston",
@@ -124,7 +124,7 @@ const STRUCTURED_DATA = {
       url: "https://theroyeffect.com",
       logo: "https://theroyeffect.com/favicon.png",
       email: "rory@theroyeffect.com",
-      telephone: "+1-281-323-0450",
+      telephone: "+1-832-305-6583",
       founder: { "@id": "https://theroyeffect.com/#person" },
       address: {
         "@type": "PostalAddress",

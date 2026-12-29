@@ -48,7 +48,7 @@ export const Route = createFileRoute("/")({
           url: SITE_URL,
           logo: `${SITE_URL}/brand/roy-effect-emblem-512.webp`,
           email: "rory@theroyeffect.com",
-          telephone: "+1-281-323-0450",
+          telephone: "+1-832-305-6583",
           founder: { "@type": "Person", name: "Rory Ulloa" },
           address: {
             "@type": "PostalAddress",

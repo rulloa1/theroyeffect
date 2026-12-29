@@ -79,7 +79,7 @@ export function CineFooter() {
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </li>
           <li>
-            <a href="tel:+12813230450">(281) 323-0450</a>
+            <a href="tel:+18323056583">(832) 305-6583</a>
           </li>
           <li className="cine-footer-wide">Houston, Texas</li>
           {LINKEDIN_URL ? (

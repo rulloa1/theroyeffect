@@ -39,4 +39,5 @@ fact needs rich structure (a table, a Why, several links).
 _Preferences and working style — nothing filed yet._
 
 ## New / Unsorted (filed by brain store — sort into a section when touched)
+- [Business Phone](reference_business_phone.md) — 2026-12-29 Rory's business phone number is (832) 305-6583. It replaced (281) 323-0450 on 2026-12-29.
 - [No Prices On Site](feedback_no_prices_on_site.md) — 2026-12-29 The website never lists prices. Every business, person and story is different, so the price is too: /pricin...
