@@ -145,7 +145,7 @@ export function BookingCalendar() {
     return (
       <div className="rounded border border-white/10 bg-white/[0.02] p-8 text-center">
         <p className="font-mono text-sm text-white/70">
-          No available slots right now. Please reach out directly and we&apos;ll find a time.
+          No available slots right now. Please reach out directly and I&apos;ll find a time.
         </p>
         <a
           href="mailto:rory@theroyeffect.com"

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/terms")({
       {
         name: "description",
         content:
-          "Terms of service for The Roy Effect, including project scope, payment terms and our text messaging program.",
+          "Terms of service for The Roy Effect, including project scope, payment terms and my text messaging program.",
       },
       { property: "og:title", content: "Terms of Service — The Roy Effect" },
       {
@@ -50,11 +50,11 @@ function TermsPage() {
             provided by {L.legalName}, doing business as {L.dba}.
           </P>
 
-          <H>Our services</H>
+          <H>My services</H>
           <P>
-            We provide website design, brand identity, and build services. Scope, price, and
-            timeline for any project are set out in the proposal or invoice we send you. Work begins
-            when payment or the agreed deposit clears.
+            I provide website design, brand identity, and build services. Scope, price, and timeline
+            for any project are set out in the proposal or invoice I send you. Work begins when
+            payment or the agreed deposit clears.
           </P>
 
           <H>Payment</H>
@@ -72,24 +72,24 @@ function TermsPage() {
               occasional marketing messages.
             </li>
             <li>
-              Consent: You receive messages only after opting in through a form on our website, by
-              giving us your number and asking us to text you, or by texting us first. Consent to
-              marketing texts is never a condition of buying anything from us.
+              Consent: You receive messages only after opting in through a form on my website, by
+              giving me your number and asking me to text you, or by texting me first. Consent to
+              marketing texts is never a condition of buying anything from me.
             </li>
             <li>Frequency: Message frequency varies.</li>
             <li>
-              Cost: Message and data rates may apply. We do not charge for the messages themselves.
+              Cost: Message and data rates may apply. I do not charge for the messages themselves.
             </li>
             <li>
               Opting out: Reply STOP to any message to stop receiving texts. You will get one
               confirmation, and no further messages after it.
             </li>
             <li>
-              Help: Reply HELP for help, or contact us at {L.email} or {L.phone}.
+              Help: Reply HELP for help, or contact me at {L.email} or {L.phone}.
             </li>
             <li>Carriers: Carriers are not liable for delayed or undelivered messages.</li>
             <li>
-              Privacy: Mobile numbers collected for text messaging are handled as described in our
+              Privacy: Mobile numbers collected for text messaging are handled as described in my
               Privacy Policy, and are never shared with third parties or affiliates for marketing or
               promotional purposes.
             </li>
@@ -97,23 +97,22 @@ function TermsPage() {
 
           <H>Your content</H>
           <P>
-            You keep ownership of the logos, photographs, text, and other materials you give us, and
-            you confirm you have the right to use them. You give us permission to use them to do the
-            work, and to show the finished work in our portfolio unless you ask us in writing not
-            to.
+            You keep ownership of the logos, photographs, text, and other materials you give me, and
+            you confirm you have the right to use them. You give me permission to use them to do the
+            work, and to show the finished work in my portfolio unless you ask me in writing not to.
           </P>
 
-          <H>Our work</H>
+          <H>My work</H>
           <P>
             Ownership of the final delivered design transfers to you once the project is paid in
-            full. Working files, unused concepts, and any tools or components we reuse across
-            projects remain ours.
+            full. Working files, unused concepts, and any tools or components I reuse across
+            projects remain mine.
           </P>
 
           <H>Limitation of liability</H>
           <P>
-            We are not liable for indirect or consequential losses. Our total liability for any
-            claim is limited to the amount you paid us for the project the claim relates to.
+            I am not liable for indirect or consequential losses. My total liability for any claim
+            is limited to the amount you paid me for the project the claim relates to.
           </P>
 
           <H>Governing law</H>

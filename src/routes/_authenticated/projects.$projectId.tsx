@@ -182,7 +182,7 @@ function ProjectDetailPage() {
         )}
         {isError && (
           <p className="mt-10 font-mono text-xs text-[#ff5647]">
-            We couldn&apos;t load this project. Please refresh and try again.
+            I couldn&apos;t load this project. Please refresh and try again.
           </p>
         )}
 

@@ -50,7 +50,7 @@ export function SmsConsent({
       </label>
 
       <p className="font-mono text-[11px] leading-relaxed text-white/50">
-        By submitting this form you agree to our{" "}
+        By submitting this form you agree to my{" "}
         <Link to="/privacy" className="underline hover:text-[#ff5647]">
           Privacy Policy
         </Link>{" "}
