@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { MEDIA } from "@/assets/media";
-import { PRICING_TIERS } from "@/lib/commerce-catalog";
+import { ENGAGEMENTS } from "@/lib/site-content";
 import { CONTACT_EMAIL, LINKEDIN_URL, RESUME_URL, SITE_URL, X_URL } from "@/lib/site";
 
 const TITLE = "About Rory Ulloa — Houston Creative Director";
@@ -230,11 +230,11 @@ function AboutPage() {
               to="/pricing"
               className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#ff5647] transition-colors hover:text-foreground"
             >
-              VIEW ALL PRICING <ArrowUpRight className="size-4" />
+              ASK FOR A PRICE <ArrowUpRight className="size-4" />
             </Link>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4">
-            {PRICING_TIERS.map((tier, index) => (
+            {ENGAGEMENTS.map((tier, index) => (
               <article
                 key={tier.name}
                 className="group flex min-h-64 flex-col border-b border-border py-7 sm:border-r sm:px-6 sm:first:pl-0 lg:border-b-0 lg:last:border-r-0 lg:last:pr-0"
@@ -245,9 +245,6 @@ function AboutPage() {
                 <h3 className="mt-5 font-portfolio text-2xl font-bold text-foreground">
                   {tier.name}
                 </h3>
-                <p className="mt-3 font-mono text-xs font-bold tracking-widest text-[#ff5647]">
-                  {tier.note === "/mo" ? `${tier.price}/mo` : `${tier.note} ${tier.price}`}
-                </p>
                 <p className="mt-4 line-clamp-2 font-portfolio-body text-sm leading-relaxed text-foreground/60">
                   {tier.description}
                 </p>
@@ -255,7 +252,7 @@ function AboutPage() {
                   to="/pricing"
                   className="mt-auto inline-flex min-h-11 items-end gap-2 pt-5 font-mono text-xs font-bold tracking-widest text-foreground transition-colors group-hover:text-[#ff5647]"
                 >
-                  VIEW PRICING <ArrowUpRight className="size-4" />
+                  ASK FOR A PRICE <ArrowUpRight className="size-4" />
                 </Link>
               </article>
             ))}

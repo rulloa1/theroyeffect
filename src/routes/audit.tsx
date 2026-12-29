@@ -498,7 +498,7 @@ export function AuditPage() {
               to="/pricing"
               className="inline-flex min-h-12 items-center gap-2 rounded-none border border-[var(--gold)] px-6 font-mono text-xs font-bold tracking-widest text-[var(--gold)] transition-colors hover:bg-[var(--gold)] hover:text-black"
             >
-              SEE PRICING <ArrowRight className="size-3.5" />
+              ASK FOR A PRICE <ArrowRight className="size-3.5" />
             </Link>
           </div>
         </section>

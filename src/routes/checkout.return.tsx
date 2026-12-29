@@ -73,7 +73,7 @@ function CheckoutReturn() {
             ? "Your commission is reserved. I'll reach out within one business day with the kickoff schedule and scope document. A receipt is on its way to your inbox — take two minutes to fill in the project brief below so I can lock scope and a start date."
             : isLoading
               ? "Confirming your payment with Stripe…"
-              : "We couldn't verify a completed checkout. If you just paid, check your email for a receipt — otherwise start again from the pricing section."}
+              : "We couldn't verify a completed checkout. If you just paid, check your email for a receipt — otherwise email rory@theroyeffect.com and I'll sort it out."}
         </p>
         {verified && summary && (
           <div className="mt-6 space-y-1 font-mono text-[11px] text-white/50">

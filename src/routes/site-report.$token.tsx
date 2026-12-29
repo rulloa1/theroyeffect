@@ -158,7 +158,7 @@ function SiteReportPage() {
               to="/pricing"
               className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-bold uppercase"
             >
-              See pricing
+              Ask for a price
             </Link>
           </div>
         </section>

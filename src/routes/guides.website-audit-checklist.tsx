@@ -158,7 +158,7 @@ function WebsiteAuditChecklistGuide() {
       related={[
         {
           title: "How much does a website cost in Houston?",
-          blurb: "Real 2026 prices — including mine — and what actually drives the number.",
+          blurb: "What the other options run, and what actually drives the number.",
           to: "/guides/houston-website-cost",
         },
         {

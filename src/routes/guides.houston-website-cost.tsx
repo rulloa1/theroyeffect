@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GuideArticle, GuideParagraph, GuideSection } from "@/components/GuideArticle";
 
-const TITLE = "Houston Website Cost in 2026: Real Prices | The Roy Effect";
+const TITLE = "Houston Website Cost in 2026: What Drives It | The Roy Effect";
 const DESCRIPTION =
-  "What a website really costs in Houston in 2026: DIY builders, freelancers and custom studios compared, with real published prices.";
+  "What decides the cost of a website in Houston in 2026: DIY builders, freelancers and custom work compared, and how to read a quote.";
 const URL = "https://theroyeffect.com/guides/houston-website-cost";
 const PUBLISHED = "2026-08-23";
 
@@ -57,7 +57,7 @@ const APPROACHES = [
   },
   {
     approach: "Custom design + build",
-    typical: "$5,000–$15,000+ one-time",
+    typical: "Quoted per project",
     youGet:
       "Strategy, custom design, copy shaped around your customers, and a build tuned for speed and search.",
     bestFor: "Businesses where the website is a primary source of leads.",
@@ -87,42 +87,19 @@ const DRIVERS = [
   },
 ];
 
-const MY_PRICES = [
-  {
-    name: "Brand Sprint",
-    price: "from $2,500",
-    note: "Logo system, palette, type and brand guidelines for early-stage teams.",
-  },
-  {
-    name: "Website / UI-UX design",
-    price: "from $5,000",
-    note: "Full visual design: wireframes, high-fidelity screens, clickable prototype.",
-  },
-  {
-    name: "Design + Build",
-    price: "from $8,000",
-    note: "Everything in design, plus the production build, CMS, and performance & SEO basics.",
-  },
-  {
-    name: "Retainer",
-    price: "$3,000 / month",
-    note: "Ongoing design capacity for teams shipping continuously.",
-  },
-];
-
 function HoustonWebsiteCostGuide() {
   return (
     <GuideArticle
       kicker="GUIDE — PRICING"
       title="How much does a website cost in Houston?"
-      lede="A straight answer with real numbers — including mine. What Houston businesses actually pay in 2026 for each approach, what drives the price up or down, and how to read a quote before you sign one."
+      lede="How the three approaches compare in 2026, what drives the price up or down, and how to read a quote before you sign one."
       dateLabel="AUG 23, 2026"
       readTime="7 MIN READ"
       cta={{
-        kicker: "NO-OBLIGATION NUMBERS",
-        heading: "See my exact pricing",
-        body: "Every tier I offer is published with deposits, add-ons and what's included — the same numbers quoted in this article. If it fits, you can start with a 50% deposit today.",
-        primary: { label: "SEE PRICING", to: "/pricing" },
+        kicker: "YOUR PRICE",
+        heading: "Find out what yours would cost",
+        body: "Every business and every story is different, so I price each project on its own. Tell me about yours and I'll reply with a price in writing.",
+        primary: { label: "ASK FOR A PRICE", to: "/pricing" },
         secondary: { label: "GET A FREE AUDIT FIRST", to: "/audit" },
       }}
       related={[
@@ -142,9 +119,9 @@ function HoustonWebsiteCostGuide() {
         <GuideParagraph>
           In Houston in 2026, a small-business website lands in one of three bands: a DIY builder
           subscription that costs little money but a lot of your time, a template-based freelancer
-          build in the low four figures, or a custom design and build from the mid four figures
-          upward. The right band depends on one question: is your website decoration, or is it
-          supposed to bring in business?
+          build in the low four figures, or a custom design and build priced around the project. The
+          right band depends on one question: is your website decoration, or is it supposed to bring
+          in business?
         </GuideParagraph>
       </GuideSection>
 
@@ -198,25 +175,11 @@ function HoustonWebsiteCostGuide() {
         </div>
       </GuideSection>
 
-      <GuideSection title="What I charge, in the open">
+      <GuideSection title="Why I don't list a price">
         <GuideParagraph>
-          Most designers hide pricing until a sales call. I'd rather you self-qualify, so here are
-          my real numbers — the same ones on my pricing page, with 50% deposits to start:
-        </GuideParagraph>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {MY_PRICES.map((p) => (
-            <div key={p.name} className="border border-white/10 bg-white/[0.02] p-6">
-              <h3 className="font-display text-lg text-white">{p.name}</h3>
-              <p className="mt-1 font-mono text-sm text-[#ff5647]">{p.price}</p>
-              <p className="mt-2 font-mono text-xs leading-relaxed text-white/50">{p.note}</p>
-            </div>
-          ))}
-        </div>
-        <GuideParagraph>
-          <span className="mt-6 block">
-            Add-ons are published too: extra revision round $350, rush delivery $750, extra landing
-            page $900. If a quote you're comparing against doesn't itemise like this, ask why.
-          </span>
+          Each business, each person and each story is different, so each price is too. Send an
+          inquiry, tell me what the site has to do, and I'll reply with a price for that project, in
+          writing, before any work starts.
         </GuideParagraph>
       </GuideSection>
 

@@ -26,14 +26,14 @@ export const FOLLOWUP_PLAYBOOKS = {
   post_call_no_proposal: {
     label: "Call happened, no proposal yet",
     goal: "Recap the call at a high level, confirm scope direction, and tell them a scoped proposal is coming — ask for anything still missing.",
-    ctaLabel: "See services and pricing",
+    ctaLabel: "Ask for a price",
     ctaPath: "/pricing",
   },
   abandoned_deposit: {
     label: "Checkout started, deposit unpaid",
-    goal: "Gentle nudge that their deposit checkout is still open, restate what the tier includes, and offer to answer questions before they pay.",
-    ctaLabel: "Finish your booking",
-    ctaPath: "/pricing",
+    goal: "Gentle nudge that they started a deposit checkout and did not finish, restate what the tier includes, and offer to answer questions before they pay.",
+    ctaLabel: "Book a call to finish",
+    ctaPath: "/book",
   },
   prospect_intro: {
     label: "Deal Finder prospect, first touch",
@@ -50,7 +50,7 @@ export const FOLLOWUP_PLAYBOOKS = {
   prospect_breakup: {
     label: "Deal Finder prospect, final touch",
     goal: "Last, respectful note: I will stop emailing, the offer stands, and they can reply any time. Under 50 words, no pressure.",
-    ctaLabel: "See services and pricing",
+    ctaLabel: "Ask for a price",
     ctaPath: "/pricing",
   },
 } as const;

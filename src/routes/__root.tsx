@@ -134,7 +134,6 @@ const STRUCTURED_DATA = {
       },
       areaServed: { "@type": "City", name: "Houston" },
       openingHours: "Mo-Fr 09:00-17:00",
-      priceRange: "$2,500–$8,000",
       sameAs: ["https://www.google.com/maps?cid=8301339460554210785"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -147,8 +146,6 @@ const STRUCTURED_DATA = {
               name: "Brand Sprint",
               description: "Brand strategy, logo system, and visual guidelines.",
             },
-            price: "2500",
-            priceCurrency: "USD",
           },
           {
             "@type": "Offer",
@@ -157,8 +154,6 @@ const STRUCTURED_DATA = {
               name: "Website / UI-UX",
               description: "Full visual design and clickable prototype for digital products.",
             },
-            price: "5000",
-            priceCurrency: "USD",
           },
           {
             "@type": "Offer",
@@ -168,8 +163,6 @@ const STRUCTURED_DATA = {
               description:
                 "End-to-end design paired with a production build on a modern React stack.",
             },
-            price: "8000",
-            priceCurrency: "USD",
           },
           {
             "@type": "Offer",
@@ -178,8 +171,6 @@ const STRUCTURED_DATA = {
               name: "Design Retainer",
               description: "Ongoing monthly creative direction and UI/UX partnership.",
             },
-            price: "3000",
-            priceCurrency: "USD",
           },
         ],
       },

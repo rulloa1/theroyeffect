@@ -66,12 +66,12 @@ function SquarespaceVsCustomGuide() {
         heading: "See what a build includes",
         body: "My services page lays out exactly what a custom engagement covers — strategy, design, build, and the conversion details a template can't give you.",
         primary: { label: "SEE SERVICES", to: "/services" },
-        secondary: { label: "CHECK PRICING", to: "/pricing" },
+        secondary: { label: "ASK FOR A PRICE", to: "/pricing" },
       }}
       related={[
         {
           title: "How much does a website cost in Houston?",
-          blurb: "Real 2026 prices — including mine — and what actually drives the number.",
+          blurb: "What the other options run, and what actually drives the number.",
           to: "/guides/houston-website-cost",
         },
         {
@@ -99,11 +99,10 @@ function SquarespaceVsCustomGuide() {
         </GuideParagraph>
         <GuideParagraph>
           <span className="mt-4 block">
-            Compare that with a custom design and build: my own published rate is from $8,000
-            one-time, with hosting and tooling typically under $50/month after that. On cash alone,
-            the builder is cheaper. Which is exactly why the subscription number is the wrong
-            comparison — the real cost of a DIY site is measured in your hours and in the customers
-            who bounced.
+            Compare that with a custom design and build, which is priced around the project and paid
+            once, plus hosting. On cash alone, the builder is cheaper. Which is exactly why the
+            subscription number is the wrong comparison — the real cost of a DIY site is measured in
+            your hours and in the customers who bounced.
           </span>
         </GuideParagraph>
       </GuideSection>

@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { PRICING_TIERS } from "@/lib/commerce-catalog";
+import { ENGAGEMENTS } from "@/lib/site-content";
+import { PRICING_NOTE } from "./pricing-note";
 
 export const registerGetService = (server: McpServer) =>
   server.registerTool(
@@ -16,7 +17,7 @@ export const registerGetService = (server: McpServer) =>
     },
     ({ name }) => {
       const needle = name.toLowerCase().replace(/[^a-z0-9]+/g, "");
-      const tier = PRICING_TIERS.find((t) =>
+      const tier = ENGAGEMENTS.find((t) =>
         t.name
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "")
@@ -24,12 +25,17 @@ export const registerGetService = (server: McpServer) =>
       );
       if (!tier) {
         throw new Error(
-          `No service named "${name}". Available: ${PRICING_TIERS.map((t) => t.name).join(", ")}.`,
+          `No service named "${name}". Available: ${ENGAGEMENTS.map((t) => t.name).join(", ")}.`,
         );
       }
       return {
-        content: [{ type: "text" as const, text: JSON.stringify(tier, null, 2) }],
-        structuredContent: { tier },
+        content: [
+          {
+            type: "text" as const,
+            text: JSON.stringify({ ...tier, pricing: PRICING_NOTE }, null, 2),
+          },
+        ],
+        structuredContent: { tier, pricing: PRICING_NOTE },
       };
     },
   );
