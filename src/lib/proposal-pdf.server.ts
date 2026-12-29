@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
-import { ROY_EFFECT_LOGO_PNG_BASE64 } from "@/lib/brand-logo";
+import { ROY_EFFECT_EMBLEM_PNG_BASE64 } from "@/lib/brand-logo";
 import { LEGAL_IDENTITY } from "@/lib/legal-identity";
 
 export interface ProposalPdfData {
@@ -25,9 +25,11 @@ const HEADER_H = 118;
 const CONT_HEADER_H = 54;
 const FOOTER_H = 44;
 
-const NIGHT = rgb(0.043, 0.051, 0.078);
-const GOLD = rgb(0.792, 0.635, 0.318);
-const CRIMSON = rgb(1, 0.2, 0.2);
+// Site palette (src/styles.css): charcoal #1b1c1f, red #ff5647, deep red #a80f09.
+const CHARCOAL = rgb(0.106, 0.11, 0.122);
+const RED = rgb(1, 0.337, 0.278);
+// For text on white, where the brighter red is too light to read at small sizes.
+const DEEP_RED = rgb(0.659, 0.059, 0.035);
 const INK = rgb(0.09, 0.09, 0.11);
 const MUTED = rgb(0.42, 0.42, 0.46);
 const EMERALD = rgb(0.06, 0.65, 0.42);
@@ -76,7 +78,7 @@ export async function buildSignedProposalPdf(data: ProposalPdfData): Promise<Uin
 
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
-  const logo = await pdf.embedPng(base64ToBytes(ROY_EFFECT_LOGO_PNG_BASE64));
+  const emblem = await pdf.embedPng(base64ToBytes(ROY_EFFECT_EMBLEM_PNG_BASE64));
   const maxWidth = PAGE_W - MARGIN * 2;
 
   const generatedOn = new Date().toLocaleDateString("en-US", {
@@ -86,8 +88,8 @@ export async function buildSignedProposalPdf(data: ProposalPdfData): Promise<Uin
   });
 
   const drawFooter = (target: PDFPage) => {
-    target.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: FOOTER_H, color: NIGHT });
-    target.drawRectangle({ x: 0, y: FOOTER_H - 2, width: PAGE_W, height: 2, color: GOLD });
+    target.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: FOOTER_H, color: CHARCOAL });
+    target.drawRectangle({ x: 0, y: FOOTER_H - 2, width: PAGE_W, height: 2, color: RED });
     target.drawText(`${LEGAL_IDENTITY.dba}  ·  ${LEGAL_IDENTITY.city}`, {
       x: MARGIN,
       y: FOOTER_H / 2 - 3,
@@ -107,34 +109,44 @@ export async function buildSignedProposalPdf(data: ProposalPdfData): Promise<Uin
 
   const drawLetterhead = (target: PDFPage, first: boolean) => {
     const h = first ? HEADER_H : CONT_HEADER_H;
-    target.drawRectangle({ x: 0, y: PAGE_H - h, width: PAGE_W, height: h, color: NIGHT });
-    target.drawRectangle({ x: 0, y: PAGE_H - h, width: PAGE_W, height: 2.5, color: GOLD });
+    target.drawRectangle({ x: 0, y: PAGE_H - h, width: PAGE_W, height: h, color: CHARCOAL });
+    target.drawRectangle({ x: 0, y: PAGE_H - h, width: PAGE_W, height: 2.5, color: RED });
 
-    const logoW = first ? 218 : 132;
-    const logoH = (logoW * logo.height) / logo.width;
-    target.drawImage(logo, {
+    const emblemSize = first ? 84 : 38;
+    const emblemH = (emblemSize * emblem.height) / emblem.width;
+    const centerY = PAGE_H - h / 2 + 1;
+    const textX = MARGIN + emblemSize + (first ? 16 : 10);
+    target.drawImage(emblem, {
       x: MARGIN,
-      y: PAGE_H - h + (first ? h - logoH - 34 : (h - logoH) / 2 + 1),
-      width: logoW,
-      height: logoH,
+      y: centerY - emblemH / 2,
+      width: emblemSize,
+      height: emblemH,
+    });
+    target.drawText("THE ROY EFFECT", {
+      x: textX,
+      y: first ? centerY + 1 : centerY - 4,
+      size: first ? 19 : 11,
+      font: bold,
+      color: rgb(1, 1, 1),
     });
 
     if (first) {
       target.drawText("CREATIVE DIRECTION  ·  WEB DESIGN  ·  BRAND SYSTEMS", {
-        x: MARGIN,
-        y: PAGE_H - h + 26,
+        x: textX,
+        y: centerY - 15,
         size: 7.5,
         font: regular,
         color: rgb(0.65, 0.65, 0.72),
       });
       const lines = [LEGAL_IDENTITY.site, LEGAL_IDENTITY.email, LEGAL_IDENTITY.phone];
       lines.forEach((line, i) => {
+        const font = i === 0 ? bold : regular;
         target.drawText(line, {
-          x: PAGE_W - MARGIN - regular.widthOfTextAtSize(line, 8.5),
+          x: PAGE_W - MARGIN - font.widthOfTextAtSize(line, 8.5),
           y: PAGE_H - 46 - i * 13,
           size: 8.5,
-          font: i === 0 ? bold : regular,
-          color: i === 0 ? GOLD : rgb(0.78, 0.78, 0.83),
+          font,
+          color: i === 0 ? RED : rgb(0.78, 0.78, 0.83),
         });
       });
     }
@@ -172,7 +184,7 @@ export async function buildSignedProposalPdf(data: ProposalPdfData): Promise<Uin
   // Document title block
   drawLines("PROJECT SCOPE AGREEMENT", bold, 22, INK, 30);
   y -= 4;
-  page.drawRectangle({ x: MARGIN, y, width: 46, height: 2.5, color: CRIMSON });
+  page.drawRectangle({ x: MARGIN, y, width: 46, height: 2.5, color: RED });
   y -= 18;
   drawLines(
     `Prepared for ${data.clientName}${data.clientCompany ? `, ${data.clientCompany}` : ""}  ·  ${generatedOn}  ·  Ref ${data.shareToken.slice(0, 12)}`,
@@ -186,7 +198,7 @@ export async function buildSignedProposalPdf(data: ProposalPdfData): Promise<Uin
   const section = (label: string, value?: string | null) => {
     const content = value && value.trim() ? value.trim() : "—";
     ensure(48);
-    drawLines(label.toUpperCase(), bold, 8.5, GOLD, 15);
+    drawLines(label.toUpperCase(), bold, 8.5, DEEP_RED, 15);
     drawLines(content, regular, 10, INK, 15);
     y -= 6;
     ensure(12);
@@ -209,7 +221,7 @@ export async function buildSignedProposalPdf(data: ProposalPdfData): Promise<Uin
 
   // Investment table
   ensure(96);
-  drawLines("INVESTMENT", bold, 8.5, GOLD, 16);
+  drawLines("INVESTMENT", bold, 8.5, DEEP_RED, 16);
   const rows: Array<[string, string]> = [
     ["Project total", money(data.totalPriceCents)],
     ["Deposit due to reserve start date", money(data.depositCents)],
@@ -233,7 +245,7 @@ export async function buildSignedProposalPdf(data: ProposalPdfData): Promise<Uin
       y: rowY + 2,
       size: 10,
       font: bold,
-      color: i === 0 ? INK : CRIMSON,
+      color: i === 0 ? INK : DEEP_RED,
     });
     y -= 22;
   });
