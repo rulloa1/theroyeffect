@@ -300,7 +300,7 @@
 
   /* For titles that run to a full sentence. */
   h1.page-title-long {
-    font-size: clamp(1.75rem, 3.8vw, 3.25rem);
+    font-size: max(clamp(1.5rem, 7.2vw, 1.75rem), min(3.8vw, 3.25rem));
   }
 
   pre,
@@ -717,9 +717,7 @@ html[data-motion="paused"] .hero-eyebrow-text,
 html[data-motion="paused"] .hero-word,
 html[data-motion="paused"] .hero-portrait-veil,
 html[data-motion="paused"] .hero-body,
-html[data-motion="paused"] .hero-cta,
-html[data-motion="paused"] .animate-marquee,
-html[data-motion="paused"] .animate-cta-marquee {
+html[data-motion="paused"] .hero-cta {
   animation: none !important;
 }
 
@@ -777,30 +775,36 @@ html[data-motion="paused"] .scroll-reveal-stagger > * {
   color: transparent;
 }
 
-@keyframes marquee-x {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+/* Client screenshots share one warm monochrome tone at rest, matching the portrait. */
+:root {
+  --shot-tint: grayscale(1) sepia(0.18) contrast(1.08) brightness(0.86);
+}
+.site-shot-tint {
+  filter: var(--shot-tint);
+  transition-property: filter, transform;
+}
+.group:is(:hover, :focus-visible) .site-shot-tint {
+  filter: none;
 }
 
-@utility animate-marquee {
-  animation: marquee-x 24s linear infinite;
+/* Scene renders share the page's charcoal; the mask hides what little edge is left. */
+.page-hero-art {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  justify-self: end;
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
 }
-
-@keyframes cta69-marquee {
-  from {
-    transform: translateX(0);
+@media (max-width: 1023px) {
+  .page-hero-art {
+    max-width: 17rem;
+    justify-self: start;
   }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@utility animate-cta-marquee {
-  animation: cta69-marquee 40s linear infinite;
 }
 
 .scroll-reveal {
@@ -879,11 +883,6 @@ html[data-motion="paused"] .scroll-reveal-stagger > * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-cta-marquee {
-    animation: none !important;
-  }
-
   .spotlight-overlay {
     display: none;
   }

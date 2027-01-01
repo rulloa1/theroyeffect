@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import cineCss from "@/components/cine/cine.css?url";
+import { PageHeroArt } from "@/components/PageHero";
 import { InquiryForm } from "@/components/cine/InquiryForm";
 
 const TITLE = "Pricing: Ask for Your Price | The Roy Effect";
@@ -35,6 +36,7 @@ function PricingPage() {
           Each business, each person and each story is different, so I don&apos;t list prices. Tell
           me about yours and I&apos;ll send you a price in writing before any work starts.
         </p>
+        <PageHeroArt art="storyboard" />
       </div>
       <InquiryForm />
     </main>

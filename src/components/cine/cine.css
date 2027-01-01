@@ -107,6 +107,13 @@
   font-stretch: 70%;
   letter-spacing: 0;
 }
+/* The opening line holds the quiet half on one row, so the headline stays at three. */
+.cine-arrival .cine-headline-quiet {
+  font-size: 0.82em;
+}
+.cine-arrival .cine-headline-quiet > span {
+  display: inline;
+}
 .cine-headline-loud {
   font-weight: 850;
   font-stretch: 118%;

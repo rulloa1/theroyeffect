@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
+import { PageHero } from "@/components/PageHero";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { BookingCalendar } from "@/components/BookingCalendar";
 
@@ -40,15 +41,14 @@ function BookPage() {
 
       <section className="relative z-10 flex-1 px-5 pt-28 pb-20 md:px-10 md:pt-36">
         <div className="mx-auto max-w-5xl">
-          <span className="font-mono text-xs tracking-widest text-[#ff5647]">
-            FREE 15-MINUTE DISCOVERY CALL
-          </span>
-          <h1 className="page-title mt-3 text-white">Book a time to talk</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
-            Pick a time that works. I&apos;ll call you then to talk through your project, scope,
-            budget and timeline. You&apos;ll leave with a written recommendation, and there&apos;s
-            no pitch.
-          </p>
+          <PageHero art="chat">
+            <h1 className="page-title text-white">Book a time to talk</h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
+              The call is free and takes 15 minutes. Pick a time that works. I&apos;ll call you then
+              to talk through your project, scope, budget and timeline. You&apos;ll leave with a
+              written recommendation, and there&apos;s no pitch.
+            </p>
+          </PageHero>
           <div className="mt-10">
             <BookingCalendar />
           </div>

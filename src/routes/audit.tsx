@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { PageHero } from "@/components/PageHero";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { SmsConsent } from "@/components/SmsConsent";
@@ -160,15 +161,11 @@ export function AuditPage() {
       <Toaster />
       <div className="mx-auto max-w-4xl">
         {/* Top Header */}
-        <div className="flex flex-col">
-          <span className="mt-2 font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--gold)]">
-            The 5-minute audit &bull; complimentary teardown
-          </span>
-
-          <h1 className="page-title page-title-long mt-6 text-[var(--ink)]">
-            Free website audit <br />
-            <span className="text-[var(--ink-muted)]">a 5-minute video teardown of your site.</span>
-          </h1>
+        <PageHero art="research">
+          <h1 className="page-title page-title-long text-[var(--ink)]">Free website audit</h1>
+          <p className="mt-4 font-portfolio text-[length:var(--type-h3)] font-bold leading-[1.15] text-[var(--ink-muted)]">
+            A 5-minute video teardown of your site.
+          </p>
 
           <p className="mt-5 max-w-[52ch] font-portfolio-body text-[length:var(--type-lead)] leading-relaxed text-[var(--ink-muted)]">
             Most local service websites in Houston look dated, load slowly on phones, and send
@@ -176,7 +173,7 @@ export function AuditPage() {
             5-minute video breaking down your UX bottlenecks and conversion leaks — no sales call,
             no obligation.
           </p>
-        </div>
+        </PageHero>
 
         {/* 3 Core Value Pillars */}
         <div className="mt-12 grid gap-4 sm:grid-cols-3">
@@ -218,7 +215,7 @@ export function AuditPage() {
         <div className="mt-12 border border-[var(--line)] bg-[var(--ground-raised)] p-6 md:p-10">
           {submitted ? (
             <div className="space-y-4 py-8">
-              <div className="flex size-14 items-center justify-center rounded-full border border-[var(--gold)] text-[var(--gold)]">
+              <div className="flex size-14 items-center justify-center border border-[var(--gold)] text-[var(--gold)]">
                 <Check className="size-7" />
               </div>
               <h2 className="font-portfolio text-[length:var(--type-h3)] font-bold leading-[1.1] text-[var(--ink)]">
