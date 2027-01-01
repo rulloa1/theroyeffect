@@ -797,13 +797,39 @@
   gap: 1.25rem;
   padding: clamp(4rem, 14svh, 9rem) var(--gutter);
   text-align: center;
+}
+.cine-emblem3d {
+  position: relative;
+  width: min(62vw, 22rem);
   perspective: 1200px;
 }
-.cine-endcard img {
-  width: min(62vw, 22rem);
+.cine-emblem3d img {
+  display: block;
+  width: 100%;
   height: auto;
 }
+/* 1.3 matches SPREAD in emblem3d.ts, so the 3D disc covers the flat one exactly. */
+.cine-emblem3d canvas {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.cine-emblem3d canvas[data-grabbed] {
+  cursor: grabbing;
+}
+.cine-emblem3d[data-live="true"] canvas {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.3s;
+}
 .cine-endcard-name {
+  /* Above the canvas, which reaches past the emblem so it has room to turn. */
+  position: relative;
   font-size: min(8.3vw, 11rem);
   font-weight: 850;
   font-stretch: 112%;
@@ -812,6 +838,7 @@
   white-space: nowrap;
 }
 .cine-endcard a {
+  position: relative;
   font-size: 1.3rem;
   font-weight: 600;
   text-decoration: underline;
@@ -943,6 +970,11 @@
   }
   html:not([data-motion="paused"]) .cine-endcard[data-seen="false"] .cine-endcard-name {
     font-stretch: 62%;
+  }
+  html:not([data-motion="paused"]) .cine-endcard .cine-emblem3d[data-live="true"] img {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0s 0.3s;
   }
 }
 @keyframes cine-emblem {

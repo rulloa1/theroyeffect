@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { MotionToggle } from "@/components/MotionToggle";
 import { CONTACT_EMAIL, LINKEDIN_URL, X_URL } from "@/lib/site";
+import { EndcardEmblem } from "./EndcardEmblem";
 
 const COLUMNS = [
   [
@@ -53,14 +54,7 @@ export function CineFooter() {
   return (
     <footer className="cine-footer">
       <div ref={card} className="cine-endcard">
-        <img
-          src="/brand/roy-effect-emblem.webp"
-          alt="The Roy Effect emblem: a white and red R inside a red ring"
-          width={1024}
-          height={1024}
-          loading="lazy"
-          decoding="async"
-        />
+        <EndcardEmblem />
         <p className="cine-endcard-name">The Roy Effect</p>
         <a href="https://theroyeffect.com">theroyeffect.com</a>
       </div>
