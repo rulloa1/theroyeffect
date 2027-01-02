@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-/** The homepage scene renders that sit on charcoal, so they blend into an inner page. */
-type HeroArt = "workflow" | "construction" | "research" | "chat" | "storyboard";
+/** Homepage scene renders on charcoal, which blend into inner pages. `chat-cutout` is transparent, for the black booking page. */
+type HeroArt = "workflow" | "construction" | "research" | "chat-cutout" | "storyboard";
 
 /** A scene render with its edges faded out. Decorative: the heading carries the meaning. */
 export function PageHeroArt({ art, className = "" }: { art: HeroArt; className?: string }) {
