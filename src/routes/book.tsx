@@ -41,7 +41,7 @@ function BookPage() {
 
       <section className="relative z-10 flex-1 px-5 pt-28 pb-20 md:px-10 md:pt-36">
         <div className="mx-auto max-w-5xl">
-          <PageHero art="chat">
+          <PageHero art="chat-cutout">
             <h1 className="page-title text-white">Book a time to talk</h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
               The call is free and takes 15 minutes. Pick a time that works. I&apos;ll call you then
