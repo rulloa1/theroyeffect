@@ -68,10 +68,7 @@ function ClientsPage() {
     >
       <div className="mx-auto max-w-4xl">
         <div className="text-center">
-          <span className="font-mono text-xs font-bold tracking-widest text-[var(--gold)]">
-            CLIENT PORTAL
-          </span>
-          <h1 className="mt-4 font-display text-5xl leading-[0.95] sm:text-6xl">
+          <h1 className="page-title page-title-long">
             YOUR PROJECT,
             <br />
             <span className="text-[var(--furnace)]">ONE DASHBOARD</span>

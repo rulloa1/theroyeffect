@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { KineticHeading } from "@/components/cinematic/KineticHeading";
 import { PROCESS_STEPS } from "@/lib/site-content";
 
@@ -29,17 +30,16 @@ function ProcessPage() {
       className="min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 md:px-10 md:pb-24 md:pt-36"
     >
       <div className="mx-auto max-w-5xl">
-        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
-          PROCESS
-        </span>
-        <KineticHeading
-          text="From brief to launch"
-          triggerOnMount
-          className="page-title mt-3 text-[var(--ink)]"
-        />
-        <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-          A straightforward, milestone-driven build process with zero handoff surprises.
-        </p>
+        <PageHero art="construction">
+          <KineticHeading
+            text="From brief to launch"
+            triggerOnMount
+            className="page-title text-[var(--ink)]"
+          />
+          <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
+            A straightforward, milestone-driven build process with zero handoff surprises.
+          </p>
+        </PageHero>
         <ol className="mt-12 grid gap-4 md:grid-cols-2">
           {PROCESS_STEPS.map((item) => (
             <li

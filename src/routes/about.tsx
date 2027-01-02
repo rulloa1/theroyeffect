@@ -97,11 +97,7 @@ function AboutPage() {
           <div className="relative order-1 flex flex-col justify-center px-5 py-12 sm:px-8 md:px-12 lg:order-2 lg:py-20 xl:px-16">
             <div aria-hidden="true" className="portfolio-dot-grid absolute inset-0 opacity-40" />
             <div className="relative">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-[#ff5647]" aria-hidden="true" />
-                <p className="font-mono text-xs font-bold tracking-widest text-[#ff5647]">ABOUT</p>
-              </div>
-              <h1 className="page-title mt-5 text-foreground">Rory Ulloa</h1>
+              <h1 className="page-title text-foreground">Rory Ulloa</h1>
               <p className="mt-6 max-w-2xl font-portfolio-body text-lg leading-relaxed text-foreground/75 md:text-xl">
                 I transform ideas into digital experiences that look the part and ask for the sale.
               </p>
@@ -185,12 +181,12 @@ function AboutPage() {
 
       <section className="relative z-20 border-y border-border bg-card px-5 py-24 md:px-10 md:py-36">
         <ScrollReveal
-          className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20"
+          className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:gap-20"
           respectEffectsGuard
         >
           <div>
             <p className="font-mono text-xs font-bold tracking-widest text-[#ff5647]">HOW I WORK</p>
-            <h2 className="mt-4 font-portfolio text-5xl font-bold leading-[0.92] text-foreground md:text-7xl">
+            <h2 className="mt-4 font-portfolio text-[clamp(1.8rem,9vw,2.25rem)] font-bold leading-[0.95] text-foreground md:text-6xl">
               One point of view, from first look to launch.
             </h2>
           </div>
@@ -220,7 +216,7 @@ function AboutPage() {
               <p className="font-mono text-xs font-bold tracking-widest text-[#ff5647]">
                 WHAT I DO
               </p>
-              <h2 className="mt-4 font-portfolio text-5xl font-bold leading-[0.92] text-foreground md:text-7xl">
+              <h2 className="mt-4 font-portfolio text-[clamp(2.25rem,12vw,3rem)] font-bold leading-[0.92] text-foreground md:text-7xl">
                 Four ways to work together.
               </h2>
             </div>
@@ -267,7 +263,7 @@ function AboutPage() {
         </div>
         <ScrollReveal className="relative mx-auto max-w-7xl" respectEffectsGuard>
           <p className="font-mono text-xs font-bold tracking-widest">LAST WORD</p>
-          <h2 className="mt-4 max-w-5xl font-portfolio text-5xl font-bold leading-[0.9] md:text-8xl">
+          <h2 className="mt-4 max-w-5xl font-portfolio text-[clamp(2.25rem,12vw,3rem)] font-bold leading-[0.9] md:text-8xl">
             See what your site could become.
           </h2>
           <div className="mt-10 flex flex-col gap-4 border-t border-background/20 pt-8 sm:flex-row sm:items-center">

@@ -44,7 +44,7 @@ function ReportMessage({ title }: { title: string }) {
       <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
       <Link
         to="/audit"
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold uppercase text-primary-foreground"
+        className="inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-bold uppercase text-primary-foreground"
       >
         Request a free audit <ArrowRight className="h-4 w-4" />
       </Link>
@@ -85,29 +85,24 @@ function SiteReportPage() {
           of view. Here is what I found, in plain English — nothing to sign up for.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-border px-4 py-2 text-sm font-bold uppercase tracking-wide">
-            {grade}
-          </span>
-          <span className="rounded-full border border-border px-4 py-2 text-sm text-muted-foreground">
-            {report.signals.length} issue{report.signals.length === 1 ? "" : "s"} found
-          </span>
-          {report.loadSeconds !== null && (
-            <span className="rounded-full border border-border px-4 py-2 text-sm text-muted-foreground">
-              Loads in {report.loadSeconds}s
-            </span>
-          )}
-          {report.website && (
-            <span className="truncate rounded-full border border-border px-4 py-2 text-sm text-muted-foreground">
-              {report.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-            </span>
-          )}
-        </div>
+        <p className="mt-8 border-l-2 border-primary pl-4 text-lg">
+          <strong>{grade}.</strong> I found {report.signals.length} issue
+          {report.signals.length === 1 ? "" : "s"}
+          {report.website ? (
+            <>
+              {" on "}
+              <span className="break-words">
+                {report.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+              </span>
+            </>
+          ) : null}
+          {report.loadSeconds !== null ? `, and it loads in ${report.loadSeconds}s` : ""}.
+        </p>
 
         <section className="mt-12 space-y-4">
           <h2 className="text-xl font-bold tracking-tight">What I found</h2>
           {report.signals.length === 0 ? (
-            <p className="flex items-start gap-3 rounded-xl border border-border p-5 text-muted-foreground">
+            <p className="flex items-start gap-3 border border-border p-5 text-muted-foreground">
               <Check className="mt-0.5 h-5 w-5 text-primary" />
               No blocking issues turned up in the automated pass. The next win is usually
               positioning and copy, which needs a human look.
@@ -117,7 +112,7 @@ function SiteReportPage() {
               const meta = SEVERITY[signal.severity] ?? SEVERITY.info;
               const Icon = meta.icon;
               return (
-                <article key={signal.code} className="rounded-xl border border-border p-5">
+                <article key={signal.code} className="border border-border p-5">
                   <div className="flex items-start gap-3">
                     <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${meta.className}`} />
                     <div>
@@ -134,7 +129,7 @@ function SiteReportPage() {
           )}
         </section>
 
-        <section className="mt-14 rounded-2xl border border-primary/40 bg-primary/5 p-8">
+        <section className="mt-14 border border-primary/40 bg-primary/5 p-8">
           <h2 className="text-2xl font-black tracking-tight">Want these fixed?</h2>
           <p className="mt-3 max-w-xl text-muted-foreground">
             I design and build sites for Houston businesses — usually live within two to three
@@ -144,19 +139,19 @@ function SiteReportPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/audit"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold uppercase text-primary-foreground"
+              className="inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-bold uppercase text-primary-foreground"
             >
               Get the free teardown <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/book"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-bold uppercase"
+              className="inline-flex items-center gap-2 border border-border px-6 py-3 text-sm font-bold uppercase"
             >
               Book a call
             </Link>
             <Link
               to="/pricing"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-bold uppercase"
+              className="inline-flex items-center gap-2 border border-border px-6 py-3 text-sm font-bold uppercase"
             >
               Ask for a price
             </Link>

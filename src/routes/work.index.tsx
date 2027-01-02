@@ -64,10 +64,7 @@ function WorkPage() {
       className="real-work-page min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 text-[var(--ink)] md:px-10 md:pb-24 md:pt-36"
     >
       <div className="mx-auto max-w-7xl">
-        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
-          WORK
-        </span>
-        <h1 className="page-title mt-3 max-w-5xl">
+        <h1 className="page-title max-w-5xl">
           Real builds. <br />
           Real businesses.
         </h1>

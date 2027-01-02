@@ -25,7 +25,7 @@ function SiteShot({ study, className }: { study: StudyCard; className?: string }
           height={750}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="site-shot-tint absolute inset-0 h-full w-full object-cover object-top duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
     </div>

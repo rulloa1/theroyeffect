@@ -53,6 +53,14 @@
   border: 1px solid var(--line);
   background: var(--ground-raised);
 }
+/* One tone for every thumbnail; the project's own colors come back on hover, focus or open. */
+.real-work-thumb {
+  filter: var(--shot-tint);
+  transition: filter 300ms ease;
+}
+.real-work-summary:is(:hover, :focus-visible) .real-work-thumb {
+  filter: none;
+}
 .real-work-project[open] .real-work-thumb {
   display: none;
 }
@@ -235,6 +243,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .real-work-summary,
+  .real-work-thumb,
   .real-work-toggle {
     transition: none;
   }

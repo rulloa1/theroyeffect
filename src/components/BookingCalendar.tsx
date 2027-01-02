@@ -120,7 +120,7 @@ export function BookingCalendar() {
   if (result) {
     return (
       <div className="border border-white/10 bg-white/[0.02] p-8 text-center md:p-12">
-        <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-[#ff5647]/10">
+        <div className="mx-auto mb-6 flex size-16 items-center justify-center bg-[#ff5647]/10">
           <Check className="size-8 text-[#ff5647]" />
         </div>
         <h3 className="font-display text-2xl text-white md:text-3xl">You&apos;re booked</h3>

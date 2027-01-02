@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { KineticHeading } from "@/components/cinematic/KineticHeading";
 import { SERVICES, PROCESS_STEPS, type ServiceEntry } from "@/lib/site-content";
 
@@ -66,20 +67,19 @@ function ServicesPage() {
       className="min-h-screen bg-[var(--ground)] px-5 pb-20 pt-28 md:px-10 md:pb-24 md:pt-36"
     >
       <div className="mx-auto max-w-6xl">
-        <span className="font-mono text-xs font-bold tracking-widest text-[var(--furnace)]">
-          SERVICES · THE ROY EFFECT
-        </span>
-        <KineticHeading
-          text="Websites, AI & automation built as one system"
-          triggerOnMount
-          className="page-title page-title-long mt-3 max-w-4xl text-[var(--ink)]"
-        />
-        <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-          Most businesses run on disconnected tools — a website here, an inbox there, follow-up in
-          someone&apos;s head. I design, build and wire together conversion websites, AI voice and
-          chat agents, CRM pipelines, and workflow automation so every lead moves forward on its
-          own.
-        </p>
+        <PageHero art="workflow">
+          <KineticHeading
+            text="Websites, AI & automation built as one system"
+            triggerOnMount
+            className="page-title page-title-long max-w-4xl text-[var(--ink)]"
+          />
+          <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
+            Most businesses run on disconnected tools — a website here, an inbox there, follow-up in
+            someone&apos;s head. I design, build and wire together conversion websites, AI voice and
+            chat agents, CRM pipelines, and workflow automation so every lead moves forward on its
+            own.
+          </p>
+        </PageHero>
 
         <div
           role="group"
