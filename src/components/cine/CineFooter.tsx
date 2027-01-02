@@ -16,7 +16,6 @@ const COLUMNS = [
     { label: "Free website audit", to: "/audit" },
     { label: "Book a discovery call", to: "/book" },
     { label: "Client sign in", to: "/portal/login" },
-    { label: "Studio tool", to: "/studio" },
   ],
   [
     { label: "Website audit checklist", to: "/guides/website-audit-checklist" },
@@ -27,7 +26,7 @@ const COLUMNS = [
 ] as const;
 
 /** On small screens: only what the menu does not already list. */
-const MORE = [COLUMNS[1][0], ...COLUMNS[2], COLUMNS[1][4]] as const;
+const MORE = [COLUMNS[1][0], ...COLUMNS[2]] as const;
 
 /** The closing title card: the emblem turns to face you, then the name. */
 export function CineFooter() {
